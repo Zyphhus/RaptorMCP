@@ -40,3 +40,31 @@ Combined play tests used real time for virtual keys and game time for recording.
 - The batch editor ended with no compilation or console errors and one warning. RAPTOR Focus Mode reported that Unity refused to maximize the editor panes. Interactive window behavior remains unverified.
 
 To repeat the clock checks, use a separate RaptorMcpQA project running the QA Walker in Assets/QA.unity at normal speed. Run `node tests/play-clock.mjs "<absolute QA project>" Assets/QA.unity <editor-pid>`. The test changes time scale and editor pause state temporarily, sends virtual input and restores normal speed. The recorded run used the fast QA transport for connector calls and Unity CLI for clock changes.
+
+## Round 3 — installation, map size and extended use
+
+The local development package and the original v1.4.0 ZIP were installed in separate Windows test projects using the Unity 6000.7.0f1 editor. The projects started with copied RAPTOR assets, URP project settings and QA fixtures. Neither started with Library, a lock file, an embedded bridge, or existing MCP history. The archived package also resolved Unity Pipeline 1.1.0 without an explicit entry in the project manifest. These runs shared the computer's Unity package cache.
+
+### Installation
+
+An empty destination directory previously looked like an existing installation. The updated installer checks manifests, versions and required files before registration, stages new copies outside Packages, and refuses to overwrite incomplete or mismatched installations. An existing registration that points elsewhere emits a warning. These changes are local. The published ZIP retains the earlier installer.
+
+- Run `node tests/install-check.mjs` to verify the package copy, preview mode, missing prerequisites, repeated installs, preservation of edits, incomplete installs and version mismatches. It uses an isolated temporary folder and PowerShell 7.
+- An isolated Codex profile verified that a dry run created no connector and two real installation requests created exactly one registration. A separate profile pointing at another copy was preserved.
+- After both editors finished importing, the archived server passed all 26 smoke checks. With both QA editors using Assets/QA.unity, the connector rejected an ambiguous request and matched six alternating reads to the expected projects.
+
+### Map and session checks
+
+Use a disposable project whose name begins with RaptorMcpQA. Start with the QA walker, a small floor and a wall in Assets/QA.unity, with no editable blocks. These commands exercise the actual MCP server and Unity CLI.
+
+1. Run `node tests/large-map.mjs "<project>" Assets/QA.unity 8`. This builds eight separate 20-room layouts. Check each layout independently. They are spatially separated and do not form a single connected level.
+2. Use spawn_set at [400,1,400] with snapToGround enabled. Validate and save only the scratch scene. Expect 1,914 editable blocks with the tested build. The four inventory pages must contain unique object IDs.
+3. Run `node tests/editor-soak.mjs "<project>" Assets/QA.unity 12`. Each round checks exact rollback on an invalid second edit, then applies opposite moves and checks the original position within one micrometre. The tolerance accounts for floating-point arithmetic. Geometry vertices, object count, triangle count and validation issue count must remain unchanged.
+4. Reload the saved scene to discard the test edits. Capture history, reopen the scene, then reload assemblies and compare again. Expect zero changes on the same saved map. Reacquire object IDs after each scene reload. Run a second soak with 40 rounds.
+5. For project selection, run `node tests/multi-editor.mjs "<large QA project>" "<second QA project>"` with different block counts and identical scene paths. It only reads editor state.
+
+The first exact comparison of two successful opposite moves showed a six-nanometre rounding difference. This was a test precision issue. Rollback checks still use exact equality. All eight layout checks reached every room within each layout. No traversal between layouts or player movement across the full map was tested.
+
+Five rendering passes produced identical panel measurements for three 20-room layouts at 1024 × 768. Four post-warm-up samples of Unity private memory ranged from 2,569 to 2,577 MiB. In two samples during and after repeated renders the engine reported 21 render textures, one camera, 477 textures, 122 materials and 15 meshes. These measurements cover a short session and cannot rule out slow leaks.
+
+Both runs passed all 52 rounds, with 439.5 seconds of timed edit runs in an editor session of about 13 minutes including initial import, map generation, reloads and verification. The median four-request round took 7.88 seconds and the slowest took 10.39 seconds including Unity CLI launch overhead. Maximum net displacement remained six nanometres. After reopening, all 1,914 blocks, 23,112 triangles and 160 reachable rooms across the eight layouts were present. Validation found zero issues, the console showed no errors or warnings, and history comparison found zero changes. This duration is too short to establish overnight stability.
