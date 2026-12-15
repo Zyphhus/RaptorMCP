@@ -1,8 +1,17 @@
-# RAPTOR MCP 1.4.0
+# RAPTOR MCP 1.4.1
 
-[**Install RAPTOR MCP**](INSTALL.md) · [All 15 versions](VERSIONS.md) · [Test evidence](evidence/README.md) · [Latest QA report](QA.md) · [Checksums](archives/SHA256SUMS)
+[**Install RAPTOR MCP**](https://github.com/Zyphhus/RaptorMCP/blob/v1.4.1/INSTALL.md) · [All 16 versions](https://github.com/Zyphhus/RaptorMCP/blob/v1.4.1/VERSIONS.md) · [Test evidence](https://github.com/Zyphhus/RaptorMCP/blob/v1.4.1/evidence/README.md) · [Latest QA report](QA.md) · [Checksums](https://github.com/Zyphhus/RaptorMCP/blob/v1.4.1/archives/SHA256SUMS)
 
 A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 240 Unity commands, two discovery tools and two offline recovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+
+## New in 1.4.1
+
+- Recover valid history after interrupted writes and report damaged entries.
+- Stop combined play tests when game speed changes or settling is interrupted.
+- Detect partial installs and preserve existing package files.
+- Add prolonged editor tests, recovery cleanup and shutdown diagnostics.
+
+The three-hour candidate run passed 467 phases. Unity reported an allocation in the RAPTOR renderer on shutdown. See [test results and limitations](QA.md#141-baseline).
 
 ## New in 1.4.0
 

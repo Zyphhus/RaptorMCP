@@ -1,6 +1,6 @@
 # RAPTOR MCP debugging pass, 15 December 2026
 
-Local candidate based on v1.4.0. The published archive remains unchanged. Testing used a disposable Windows Unity 6000.7.0f1 project with RAPTOR 1.1.0.
+Pre-release testing for v1.4.1 against the original v1.4.0 baseline. Testing used a disposable Windows Unity 6000.7.0f1 project with RAPTOR 1.1.0.
 
 ## Interrupted history writes
 

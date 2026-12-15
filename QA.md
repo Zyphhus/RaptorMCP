@@ -2,6 +2,12 @@
 
 Unity 6000.7.0f1, RAPTOR 1.1.0, Windows. The tests ran against a separate empty additive scene. The external runner closed each disposable scene and compared the original scene inventory before and after. That comparison covers inventory fields, not every serialized property. No user scene was saved.
 
+## 1.4.1 baseline
+
+The three-hour run on December 15, 2026 used source commit 0579589 before changing the version strings. On Windows with Unity 6000.7.0f1 and RAPTOR 1.1.0, 62 cycles passed across 467 completed phases, with zero failed phases and zero restarts. The timer stopped cycle 63 after reconnect. The run covered 128 districts, 372 edit rounds, 62 movement and recovery runs each, and 248,000 protocol responses.
+
+Private memory peaked at 2,784 MiB. The first and last half-hour medians were 2,694 and 2,720.5 MiB. Unity traced one persistent allocation at shutdown to RaptorAreaLights.BeginCamera in the separately installed RAPTOR renderer. D3D12 also reported an unreleased 256-byte buffer. The relationship between those diagnostics and the bridge remains unconfirmed. Test the same scene with and without the bridge before drawing conclusions about memory growth.
+
 ## Round 1
 
 - Server preflight tests caught nine failing checks. The server now advertises required arguments, rejects malformed requests, empty project selection, missing edit context, invalid owner filters, non-finite numbers and unsafe integers before forwarding. See tests/serverqa.mjs.
