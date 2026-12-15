@@ -1,0 +1,17 @@
+{
+  "name": "RaptorMcp.Editor",
+  "rootNamespace": "RaptorMcp",
+  "references": [
+    "GUID:38389940f44407c4c9afe23c03d52cef",
+    "GUID:be077b987e64af8408d00913e39c042c",
+    "GUID:052567469c0f04440adab5e63fe27e3c",
+    "GUID:397ea669cfa6fc641bea09678decab17",
+    "Unity.Mathematics",
+    "Unity.Pipeline.Attributes",
+    "Unity.Pipeline"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false
+}

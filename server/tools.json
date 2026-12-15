@@ -1,0 +1,248 @@
+[
+  {
+    "name": "batch",
+    "description": "Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via target or parent like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "block_create",
+    "description": "Create an editable RAPTOR block. Optional target model (else new), name, position world centre [x,y,z], rotation world Euler degrees, size [width,height,depth] metres, material asset path. shape box (default), stairs (+Z ascent, steps 2..64), or doorway (opening along Z, doorWidth, doorHeight, archHeight).",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "block_duplicate",
+    "description": "Copy a standalone target block within its model, optionally name, position or delta (world, default 1m along X), rotation (world Euler), scale (local absolute). Rebuilds the model.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "block_edit",
+    "description": "Move one vertex or all vertices of a face of a target block. Pass vertex or face index from block_geometry and local delta [x,y,z] metres. Optional revision guard.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "block_geometry",
+    "description": "Read local metre vertices, face handles, centres, normals and materials of target RAPTOR block. Optional offset (default 0) and limit (default 128, max 512) page both lists.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "block_transform",
+    "description": "Move/rotate/scale target block. Supply position (world) or delta (world), rotation (world Euler), or scale (absolute positive local xyz). Each vector is [x,y,z]. Rebuilds the model.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "face_extrude",
+    "description": "Extrude target block face index by positive distance metres along local outward normal. Optional revision guard. Requery handles after editing.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "face_material",
+    "description": "Set material asset path on target block face index or allFaces:true. Optional revision guard.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "face_uv",
+    "description": "Edit target block face UVs. Supply scale [u,v] multiplier, rotation degrees CCW about face UV centroid, offset [u,v] texture repeats. Optional fit:true normalizes bounds first. Optional revision guard.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "floor_probe",
+    "description": "Probe a walkable capsule at world position [x,y,z] near feet. Optional radius, height, maxDrop. Checks floor and clearance in Edit Mode.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "level_inspect",
+    "description": "Inventory active scene objects including inactive ones. Optional kind (all, model, block, light, prop, spawn, camera, controller), search (path substring), offset, limit (default 100, max 500). IDs identify GameObjects.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "level_validate",
+    "description": "Check active scene for missing scripts, missing model output/colliders/materials, multiple active controllers or audio listeners, duplicate markers and missing spawn support. Optional limit (max 500).",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "light_create",
+    "description": "Place a RAPTOR light through the active backend. Required position [x,y,z]. Optional target (parent), name, preset (asset path) OR type (point/spot/area), rotation (Euler degrees), intensity, color (#RRGGBB), range, coneAngle. Unity backend defaults to baked.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "light_edit",
+    "description": "Edit an existing RAPTOR point/spot Live or Unity light by target. Optional position, rotation (world), color (#RRGGBB), intensity, range, coneAngle (spot only). Does not edit preset assets.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "light_presets",
+    "description": "List RAPTOR light preset asset paths and parameters. Optional search, offset and limit.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "logic_catalog",
+    "description": "Inspect optional Logic node types, including input/output port IDs. Optional kind (exact), search (substring), ports bool, offset and limit (1-100).",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "logic_inspect",
+    "description": "Read graph nodes, links, variables and timers for one logicId or target. Optional offset and limit (1-100) page each list independently.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "logic_list",
+    "description": "List active-scene RAPTOR Logic owners, including inactive objects, stable Logic IDs and graph counts. Optional offset and limit (1-100).",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "logic_validate",
+    "description": "Run RAPTOR graph validation and ID checks against active scene only. Optional logicId or target filter, offset and limit (1-100) for issues.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "material_catalog",
+    "description": "Search material paths under Assets. Optional search substring, offset, limit (default 50, max 200).",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "model_rebuild",
+    "description": "Rebuild a RAPTOR mesh model from target model or child. Returns mesh and collider stats.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "prism_create",
+    "description": "Create an editable solid convex polygon prism. points ordered [[x,z],...] 3..64 local metres without closing duplicate, height metres upward from position (world base anchor), optional Euler rotation, material, name, target model.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "prop_catalog",
+    "description": "List available placeable prefab/model assets. Optional search (path substring), offset, limit (max 500).",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "prop_place",
+    "description": "Place linked prefab or imported model. Required path (project asset), position [x,y,z]. Optional target (parent), rotation (world Euler XYZ degrees), scale (local XYZ), name, staticProp (RAPTOR marker; default false).",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "room_create",
+    "description": "Create an editable room of RAPTOR blocks. position world floor centre, size interior [width,height,depth] metres, rotation Euler, thickness, ceiling bool, material asset path, target model optional. doorWidth > 0 adds a centred opening on -Z, optional doorHeight and archHeight.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "spawn_inspect",
+    "description": "Report active scene RAPTOR player references, world spawn poses and nearby ground hits. Optional maxDrop (default 3m).",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "spawn_set",
+    "description": "Place or move RAPTOR Player Reference. Required world position [x,y,z] at feet. Optional yaw in degrees, snapToGround (default false), maxDrop (default 3m). RAPTOR can generate its marker assets on first use.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "suite_catalog",
+    "description": "Find locally saved RAPTOR model prefabs in the active Models folder. Optional search text, offset, limit (1-100).",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "suite_frame",
+    "description": "Select and frame target in the RAPTOR scene view, falling back to Unity Scene view. UI change only.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "suite_free_spot",
+    "description": "Find unoccupied room center using RAPTOR footprints. size [width,height,depth], optional position [x,y,z], step, tries and proposed name.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "suite_model_check",
+    "description": "Read owning RAPTOR model output options, bake state, geometry counts and edit eligibility for target (optional, defaults to RAPTOR placement model).",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "suite_model_load",
+    "description": "Load an editable model at origin using RAPTOR or select an already loaded model. Pass path from suite_catalog. Local storage only.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "suite_model_output",
+    "description": "Update target model output and rebuild with native undo. options is an object of booleans: generateCollider, mergeCoplanar, optimizeTopology, singleMeshBake.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "suite_modules",
+    "description": "Inspect registered RAPTOR module status, extension tools and panel diagnostics.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "suite_open",
+    "description": "Open or focus the RAPTOR editor window. UI change only.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "suite_pick",
+    "description": "Raycast visible RAPTOR surfaces from world origin [x,y,z] along direction [x,y,z]. Returns closest occluder point and distance. No GPU or pointer required.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "suite_reparent",
+    "description": "Move target to parent preserving world pose via RAPTOR hierarchy and Undo. parent:null explicitly means scene root.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "suite_reparent_check",
+    "description": "Check RAPTOR hierarchy drop rules for target and parent. Use parent:null explicitly for scene root.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "suite_select",
+    "description": "Select a scene object in Unity and RAPTOR. Requires target. UI change only.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "suite_state",
+    "description": "Inspect active RAPTOR window, panels, viewport, selection and default model without opening anything.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "suite_view",
+    "description": "Set editor view pivot [x,y,z], optional rotation [pitch,yaw,roll] in degrees, size in metres and orthographic bool. Prefers RAPTOR window. UI only.",
+    "edit": false,
+    "ui": true
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "com.jayden.raptor-mcp",
+  "version": "0.1.0",
+  "displayName": "RAPTOR MCP Bridge",
+  "description": "Editor automation commands for RAPTOR. Install RAPTOR separately.",
+  "unity": "6000.7",
+  "dependencies": {
+    "com.unity.pipeline": "1.1.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
+  }
+}

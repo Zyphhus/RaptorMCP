@@ -1,0 +1,70 @@
+#!/usr/bin/env node
+// Local stdio MCP. The only subprocess is the Unity CLI, using an argument array.
+import { readFileSync } from 'node:fs';
+import { createInterface } from 'node:readline';
+import {parameters,validate} from './schema.mjs';
+import { instances,invoke } from './unity.mjs';
+const catalog=JSON.parse(readFileSync(new URL('./tools.json',import.meta.url),'utf8').replace(/^\uFEFF/,''));
+const registry = new Map([
+  {name:'projects',description:'List running main Unity editors and their full project paths.'},
+  {name:'catalog',description:'Inspect this editor’s active scene key, project, mode and live RAPTOR command catalog. Call before edits.'},
+  ...catalog
+].map(t=>[t.name,t]));
+
+function describe(t) {
+  const write=!!(t.edit||t.ui);
+  const properties={};
+  if(t.name!=='projects') properties.project={type:'string',description:'Full Unity project path. Required for changes or multiple editors.'};
+  if(write) properties.scene={type:'string',description:'Exact active scene key from catalog.'};
+  if(t.name!=='projects' && t.name!=='catalog')
+    properties.args=parameters(t.name);
+  return { name:t.name,description:t.description,
+    inputSchema:{type:'object',properties,additionalProperties:false,required:write?['project','scene']:[]},
+    annotations:{readOnlyHint:!write,destructiveHint:!!t.edit,openWorldHint:false} };
+}
+function fail(code,message){ throw Object.assign(new Error(message),{code}); }
+async function route(method,p={}) {
+  switch(method) {
+    case 'initialize': return {
+      protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(p.protocolVersion)?p.protocolVersion:'2025-06-18',
+      serverInfo:{name:'raptor',version:'0.1.0'},capabilities:{tools:{}},
+      instructions:'Use catalog, then level_inspect. Wrap operation fields in args. Pass exact project and scene for edits. Use model_rebuild after block edits and check level_validate. Do not auto-save scenes.'};
+    case 'ping': return {};
+    case 'tools/list': return {tools:[...registry.values()].map(describe)};
+    case 'tools/call': {
+      const t=registry.get(p.name);
+      if(!t) fail(-32602,'Unknown RAPTOR tool');
+      const input=p.arguments??{};
+      const schema=describe(t).inputSchema;
+      if(!input || typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!Object.hasOwn(schema.properties,k)))
+        fail(-32602,'Invalid tool fields. Put parameters inside args.');
+      for(const key of ['project','scene']) if(input[key]!==undefined && typeof input[key]!=='string')fail(-32602,'Invalid '+key);
+      if(input.args!==undefined && (!input.args || typeof input.args!=='object'||Array.isArray(input.args)))fail(-32602,'args must be an object');
+      try {
+        if(schema.properties.args)validate(schema.properties.args,input.args??{});
+        if(t.name==='batch')for(const step of input.args.steps){
+          const entry=registry.get(step.tool);
+          if(!entry?.edit||entry.name==='batch')throw Error('Invalid batch edit '+step.tool);
+          validate(parameters(step.tool),step.args??{},step.tool);
+        }
+        const data=t.name==='projects' ? await instances() : await invoke(t,input);
+        return {content:[{type:'text',text:JSON.stringify(data)}]};
+      } catch(e) {return {isError:true,content:[{type:'text',text:e.message}]};}
+    }
+    default: fail(-32601,'Method not found');
+  }
+}
+const send = data=>process.stdout.write(JSON.stringify({jsonrpc:'2.0',...data})+'\n');
+const lines=createInterface({input:process.stdin,crlfDelay:Infinity});
+// Serialize requests so edits cannot race each other or their verification.
+for await (const line of lines) {
+  let req;
+  try {
+    req=JSON.parse(line);
+    if(req?.jsonrpc!=='2.0'||typeof req.method!=='string') fail(-32600,'Invalid request');
+    if(!Object.hasOwn(req,'id')) continue;
+    const result=await route(req.method,req.params);
+    send({id:req.id,result});
+  } catch(e) {send({id:req?.id??null,error:{code:e instanceof SyntaxError?-32700:e.code??-32603,message:e.message}});}
+}
+

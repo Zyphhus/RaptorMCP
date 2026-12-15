@@ -1,0 +1,43 @@
+# Maintenance guide
+
+The connector runs locally. Each request goes through Codex stdio, Node, the Unity CLI and a Unity Pipeline command on the editor thread. The C# dispatch table permits only registered operations. No custom server port, npm installation, arbitrary script endpoint or third-party asset distribution is required.
+
+## Where to make changes
+
+| Folder or file | Responsibility |
+| --- | --- |
+| server/server.mjs | MCP handshake, discovery and serialized tool calls |
+| server/schema.mjs | Argument names, types and required fields |
+| server/unity.mjs | Unity process selection, timeouts and argument forwarding |
+| package/Editor/Core | Command routing, object identity, grouped Undo, batching, floor queries and materials |
+| package/Editor/Geometry | Construction, mesh edits, material and UV work, transforms, convex prisms |
+| package/Editor/Level | Scene inventory, validation, player marker, prop placement and lighting |
+| package/Editor/Suite | RAPTOR window, model options, hierarchy operations and optional Logic adapter |
+| tests | MCP client, connection checks and a reproducible scratch-room exercise |
+
+The source of truth for the portable edition is package/. The installer copies it to Packages/com.jayden.raptor-mcp. After modifying that source, sync the changes to the embedded copy you are testing, preserving .meta files. Do not edit Assets/RAPTOR. Recompile and check the Unity Console. Update the catalog snapshot and input schema together after adding or renaming operations.
+
+## Adding a command
+
+1. Choose one feature folder. Add a small handler returning only plain JSON values, arrays and anonymous objects. Register its name and help text in that feature's registration method.
+2. Set the edit flag for scene writes. Add purely visual editor actions to the UI set in Core/Bridge.cs. Record Undo before changes, reject foreign scenes and handle missing Unity references with Unity null checks.
+3. Add the argument contract in server/schema.mjs. Refresh the catalog from the installed project with the following command when just one editor is open.
+
+```powershell
+$catalog = unity command raptor catalog --json | ConvertFrom-Json
+if ($catalog.tools.Count -gt 0) {
+    $catalog.tools | ConvertTo-Json -Depth 8 | Set-Content server/tools.json -Encoding utf8
+}
+```
+
+4. Add a fixture to tests. Run smoke.mjs, then room.mjs in an empty unsaved scene. Restart the MCP client so it rereads the local schema.
+
+## Troubleshooting
+
+- If there are multiple projects, use projects to select the exact path. In the CLI, use `unity status` followed by `unity command --pid <pid> raptor catalog --json`.
+- If catalog is absent, check package resolution, Unity compilation, the RAPTOR assembly GUIDs and Pipeline version. A script failure in the project can prevent command discovery.
+- A project change, scene switch or script reload can invalidate IDs. Fetch a new catalog, inventory and block revision. Inspect the scene after an interrupted write before retrying.
+- Save decisions belong to the user. RAPTOR can create supporting assets during operations such as placing its first reference. Use a scratch scene for experiments. Undo rollback covers Undo-recorded scene operations only.
+- Geometry uses RAPTOR 1.1.0 editor code beyond its stability-guaranteed surface. After updates, recheck mesh loading, model rebuild, hierarchy handling and the optional Logic schema. Some older blocks need conversion inside RAPTOR first.
+- The tested light-edit path handles native Unity point and spot lights under Live and Unity backends. Logic access here reads, lists and validates graphs. It does not write graphs. Saved model loading assumes local storage. Full baking control, every interactive gesture, arbitrary CSG and multiplayer workflows remain outside this version.
+
