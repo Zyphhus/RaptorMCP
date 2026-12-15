@@ -55,7 +55,7 @@ namespace RaptorMcp
                 throw new ArgumentException("Provide 1 to 32 steps.");
             var calls=steps.Select(step=>{
                 string name=(string)step["tool"];
-                if(string.IsNullOrEmpty(name)||name=="batch"||!Tools.TryGetValue(name,out var op)||!op.edit)
+                if(string.IsNullOrEmpty(name)||name=="batch"||name=="blueprint_create"||!Tools.TryGetValue(name,out var op)||!op.edit)
                     throw new ArgumentException("Invalid edit in batch: "+name);
                 if(step["args"]!=null && step["args"] is not JObject)
                     throw new ArgumentException("Step args must be an object.");
@@ -68,7 +68,7 @@ namespace RaptorMcp
                 var call=calls[index];
                 try
                 {
-                    foreach(string field in new[]{"target","parent","logicId","node","nodeTarget","fromNode","toNode","wire","record"})
+                    foreach(string field in new[]{"target","parent","logicId","node","nodeTarget","fromNode","toNode","wire","record","mover"})
                     {
                         if (call.args[field]?.Type!=JTokenType.String) continue;
                         var value=(string)call.args[field];

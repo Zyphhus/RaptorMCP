@@ -1,6 +1,6 @@
-# RAPTOR MCP 0.6.0
+# RAPTOR MCP 0.7.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 104 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 115 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
 
 ## Using it
 
@@ -27,7 +27,45 @@ Pass the following as the `args` of `batch` in a scratch scene. Distances are me
 
 Batch accepts up to 32 scene edits. A target, parent or Logic ID may refer to a previous step's ID, including `$0.blocks.0.target`. Nested batches and queries are excluded. An error rolls back changes recorded through Unity Undo. File writes, generated assets and third-party side effects can survive Undo. The bridge does not explicitly save your scenes.
 
-## New in 0.6.0
+## New in 0.7.0
+
+### Sliding door with a switch
+
+Pass these args to batch in an empty disposable scene. Coordinates and movement are in metres. The moving block must be an active standalone editable mesh block. Converting it reparents its geometry into a RAPTOR moving assembly. Use the returned mover target for mover_inspect or mover_edit, and its logicId for switches and triggers. The switch is a plain cube.
+
+```json
+{
+  "steps": [
+    {"tool":"block_create","args":{"position":[0,1,0],"size":[2,2,0.3]}},
+    {"tool":"door_setup","args":{"target":"$0.target","delta":[2,0,0]}},
+    {"tool":"logic_switch_create","args":{"mover":"$1.logicId","position":[-1.5,1,0],"prompt":"Open","seconds":1.2}}
+  ]
+}
+```
+
+### Lift with a trigger
+
+```json
+{
+  "steps": [
+    {"tool":"block_create","args":{"position":[8,0.25,0],"size":[3,0.5,3]}},
+    {"tool":"elevator_setup","args":{"target":"$0.target","height":4}},
+    {"tool":"logic_trigger_create","args":{"mover":"$1.logicId","position":[8,3,0],"size":[3,6,3],"seconds":2}}
+  ]
+}
+```
+
+The trigger is stationary. Size its volume to cover the ride if leaving the platform should return it to the start. The first occupant commands the end and the last exit commands the start. Test travel clearance, controls and timing in Play Mode. Setup does not add a player, surrounding walls or a destination floor.
+
+### Logic checks and portable blueprints
+
+Use logic_compile to inspect the native compiler's problems, disabled nodes and program hash. Use logic_references for direct node and pin destinations in the active scene. Dynamic references are outside its scope. Both accept logicId or target and neither executes the graph.
+
+- Use blueprint_create with a standalone owner's logicId and a new path such as `Assets/MyInteraction.asset`. The destination folder must exist. Export creates a persistent asset outside scene Undo and cannot run inside batch. The original stays independent.
+- Use blueprint_apply with the returned guid and an empty matching owner. Use blueprint_instances to confirm the link. Use blueprint_detach with that guid to make the copy independently editable. Existing files and populated graphs are protected. Direct scene object links are unsuitable for portable templates.
+- Run `node tests/gameplay.mjs "<project>" "<unsaved scene key>"` in an empty disposable scene. Appending a fresh Unity asset path enables the optional blueprint test and leaves that asset for review. Close the scratch scene without saving.
+
+## Added in 0.6.0
 
 ### Inspect and swap materials
 
@@ -104,7 +142,7 @@ Walk checks use a sampled floor ray and a capsule sweep between samples. The sup
 
 ## Another Unity project
 
-Tested on Windows with Unity 6000.7.0f1, URP, RAPTOR 1.1.0, Unity Pipeline 1.1.0, Newtonsoft JSON 3.2.2 and Node 26. Use a recent Node LTS supporting ECMAScript modules. The package declares its Pipeline and JSON dependencies. You need Unity CLI and the RAPTOR assemblies including RaptorLogic.Core with their original GUIDs. RAPTOR and any paid content are excluded.
+Tested on Windows with Unity 6000.7.0f1, URP, RAPTOR 1.1.0, Unity Pipeline 1.1.0, Newtonsoft JSON 3.2.2 and Node 26. Use a recent Node LTS supporting ECMAScript modules. The package declares its Pipeline and JSON dependencies. You need Unity CLI and the RAPTOR assemblies including RaptorLogic.Core and Raptor.Logic.Editor with their original GUIDs. RAPTOR and any paid content are excluded.
 
 Keep this directory in a stable location. With RAPTOR imported under Assets/RAPTOR, run from PowerShell in this directory.
 

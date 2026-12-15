@@ -5,6 +5,10 @@ const create='target name position rotation material';
 const move='target position rotation scale delta revision';
 const graph='target logicId';
 const fields={
+  logic_compile:graph+' ticksPerSecond',logic_references:graph,blueprint_detach:graph+' guid',
+  blueprint_create:graph+' path',blueprint_apply:graph+' guid',
+  door_setup:'target delta revision',elevator_setup:'target height revision',mover_inspect:'target',mover_edit:'target delta',
+  logic_switch_create:'name position size rotation mover seconds prompt range',logic_trigger_create:'name position size rotation mover seconds',
   material_plan:'target mappings',material_apply:'target mappings token',
   material_inspect:'material',material_palette:'target wholeModel offset limit',
   uv_project:'target revision faces axis tileSize origin rotation offset',uv_inspect:'target revision faces resolution',
@@ -55,6 +59,9 @@ const fields={
   suite_view:'pivot rotation size orthographic'
 };
 const required={
+  blueprint_create:'path',blueprint_apply:'guid',blueprint_detach:'guid',
+  door_setup:'target delta',elevator_setup:'target height',mover_inspect:'target',mover_edit:'target delta',
+  logic_switch_create:'position mover',logic_trigger_create:'position mover',
   material_plan:'target mappings',material_apply:'target mappings token',
   material_inspect:'material',material_palette:'target',uv_project:'target faces',uv_inspect:'target faces',
   surface_preview:'target category',surface_paint:'target category revision expectedFaces selection material',
@@ -79,6 +86,7 @@ const required={
 };
 const vector=n=>({type:'array',items:{type:'number'},minItems:n,maxItems:n});
 function shape(name,key) {
+  if(['ticksPerSecond','seconds'].includes(key))return {type:'number'};
   if(key==='mappings')return {type:'array',minItems:1,maxItems:16,items:{type:'object',required:['source','material'],
     properties:{source:{type:'string'},material:{type:'string'}},additionalProperties:false}};
   if(key==='faces')return {type:'array',items:{type:'integer'},minItems:1,maxItems:128};

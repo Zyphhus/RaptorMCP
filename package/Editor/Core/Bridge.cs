@@ -54,6 +54,10 @@ namespace RaptorMcp
             RegisterCurves();
             RegisterCheckpoints();
             RegisterPalette();
+            RegisterBlueprintWrites();
+            RegisterMovers();
+            RegisterInteractions();
+            RegisterDiagnostics();
             RegisterRemap();
             RegisterWorldUV();
             RegisterSurfacePaint();
@@ -73,7 +77,7 @@ namespace RaptorMcp
         {
             Scene s=SceneManager.GetActiveScene();
             return new {
-                version="0.6.0", project=Directory.GetParent(Application.dataPath).FullName,
+                version="0.7.0", project=Directory.GetParent(Application.dataPath).FullName,
                 scene=SceneKey(s), dirty=s.isDirty, playing=Application.isPlaying,
                 unity=Application.unityVersion, toolCount=Tools.Count
             };
@@ -117,7 +121,7 @@ namespace RaptorMcp
                 }
                 if (payload.Length>200000) throw new ArgumentException("Payload too large");
                 var args=JObject.Parse(payload);
-                var result=entry.edit ? Grouped(tool,scene,()=>entry.execute(args)) : entry.execute(args);
+                var result=entry.edit && tool!="blueprint_create" ? Grouped(tool,scene,()=>entry.execute(args)) : entry.execute(args);
                 cmd.Result.Write(new {context=Context(), result});
                 return ExitCode.Success;
             }

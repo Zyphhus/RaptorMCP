@@ -66,9 +66,27 @@
     "ui": false
   },
   {
+    "name": "blueprint_apply",
+    "description": "Copy a current blueprint by guid to a completely empty standalone owner by target or logicId. Brain type must match. Links the new copy, preserving its Logic ID. Does not replace existing content.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "blueprint_catalog",
     "description": "List RAPTOR Logic blueprint assets and active-scene copy counts. Optional search by title or path, offset and limit (1..100).",
     "edit": false,
+    "ui": false
+  },
+  {
+    "name": "blueprint_create",
+    "description": "Export standalone Logic by target or logicId into a new .asset under an existing Assets folder. Use simple names. Leaves the source unlinked. Native self references become portable. External scene references are rejected. File creation persists outside Undo and cannot be batched.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "blueprint_detach",
+    "description": "Make one linked Logic instance independently editable without changing the asset or graph. Supply logicId or target and its current blueprint guid.",
+    "edit": true,
     "ui": false
   },
   {
@@ -120,6 +138,12 @@
     "ui": false
   },
   {
+    "name": "door_setup",
+    "description": "Convert one editable block target into a sliding door with a world delta [x,y,z] in metres. Optional revision. Returns mover target and logicId. Connect object.moveTo to drive it.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "edge_bevel",
     "description": "Round a target block edge [vertexA,vertexB] from block_geometry. distance local metres, segments 1..12 (default 2), profile 0..1 (default 0.5), optional revision.",
     "edit": true,
@@ -128,6 +152,12 @@
   {
     "name": "edge_split",
     "description": "Insert a vertex along target block edge [vertexA,vertexB] from block_geometry. fraction defaults to 0.5 and must be strictly between 0 and 1. Optional revision.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "elevator_setup",
+    "description": "Convert one editable block target into a lift moving vertically by signed height in metres. Optional revision. Returns mover target and logicId. Connect object.moveTo to drive it.",
     "edit": true,
     "ui": false
   },
@@ -288,6 +318,12 @@
     "ui": false
   },
   {
+    "name": "logic_compile",
+    "description": "Compile a copy of one graph with RAPTOR's native compiler. Supply logicId or target, optional ticksPerSecond 1..240 (default 30). Returns hash, problems and disabled node IDs without running gameplay.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "logic_connect",
     "description": "Create a validated wire without replacing existing inputs. Provide logicId or target, fromNode, fromPin, toNode and toPin. Returns id.",
     "edit": true,
@@ -348,8 +384,20 @@
     "ui": false
   },
   {
+    "name": "logic_references",
+    "description": "Inspect direct object links in node targets and inline Object pins for one Logic owner. Reports missing or ambiguous active-scene destinations. Excludes dynamic values and event routing.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "logic_set_input",
     "description": "Set an unwired input/property. Provide logicId or target, node, pin, type (Number, Truth, Text, Chip, Object, Player, Team, Item), value. Use clear:true to restore its default.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_switch_create",
+    "description": "Create a visible cube switch. Supply mover Logic ID and world centre position. Optional name, rotation, size, prompt, range in metres and seconds per move. Switching on sends the mover to end, off to start.",
     "edit": true,
     "ui": false
   },
@@ -362,6 +410,12 @@
   {
     "name": "logic_timer_edit",
     "description": "Edit timer by record ID. Supply logicId or target and one or more of name, length in seconds, direction (Up/Down). References retain their IDs.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_trigger_create",
+    "description": "Create a player detection volume. Supply mover Logic ID and world centre position. Optional name, rotation, size (box dimensions, default 2 m each) and seconds per move. First entry drives to end, last exit to start.",
     "edit": true,
     "ui": false
   },
@@ -429,6 +483,18 @@
     "name": "model_rebuild",
     "description": "Rebuild a RAPTOR mesh model from target model or child. Returns mesh and collider stats.",
     "edit": true,
+    "ui": false
+  },
+  {
+    "name": "mover_edit",
+    "description": "Set a moving part owner target's end offset delta [x,y,z] in world metres. Leaves the rest pose and graph unchanged.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "mover_inspect",
+    "description": "Read a moving part owner target, world start, world end, delta and collision hull count in Edit Mode.",
+    "edit": false,
     "ui": false
   },
   {

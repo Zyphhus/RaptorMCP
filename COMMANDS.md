@@ -4,7 +4,7 @@ Use projects to list open editors and catalog to get the active scene key. All t
 
 ## Verification on Unity 6000.7.0f1 and RAPTOR 1.1.0
 
-98 of 104 editor operations passed a live check across versions 0.1 through 0.6. Each result covers only the exercised case. The two MCP discovery tools are separate.
+109 of 115 editor operations passed a live check across versions 0.1 through 0.7. Each result covers only the exercised case. The two MCP discovery tools are separate.
 
 The 0.2 scratch scene covered a 27 m corridor route, a blocked sight line, PNG output, replacement of 54 material faces, an array of three props, block editing and Logic graph authoring. The original inventory matched after cleanup. Gameplay was not tested.
 
@@ -15,6 +15,8 @@ The 0.4 tests covered structure collision, face and bounds measurements, a route
 The 0.5 checks covered both QA rounds, curved wall and spiral stair collision, four-view PNG output and restoring a checkpoint while keeping later additions. See [QA.md](QA.md).
 
 The 0.6 checks covered palette inspection, orientation-based painting, stale selections, UV alignment on adjacent cubes, UV density and simultaneous swaps. The scene inventory matched after cleanup.
+
+The 0.7 tests exercised native moving parts, graph compilation, link targets and blueprint export, application and detachment. Runtime movement and player interaction still require Play Mode.
 
 | Tool | Effect | Live check | Usage |
 | --- | --- | --- | --- |
@@ -29,7 +31,10 @@ The 0.6 checks covered palette inspection, orientation-based painting, stale sel
 | `block_geometry` | Read | Passed | Read local metre vertices, face handles, centres, normals and materials of target RAPTOR block. Optional offset (default 0) and limit (default 128, max 512) page both lists. |
 | `block_radial` | Edit | Passed | Repeat a standalone editable target block around the world Y axis through pivot [x,y,z]. count 2..64 includes source. Optional signed yawStep in degrees per copy, default 360/count. Rotates each copy with the pattern. Rebuilds once. |
 | `block_transform` | Edit | Passed | Move/rotate/scale target block. Supply position (world) or delta (world), rotation (world Euler), or scale (absolute positive local xyz). Each vector is [x,y,z]. Rebuilds the model. |
+| `blueprint_apply` | Edit | Passed | Copy a current blueprint by guid to a completely empty standalone owner by target or logicId. Brain type must match. Links the new copy, preserving its Logic ID. Does not replace existing content. |
 | `blueprint_catalog` | Read | Passed | List RAPTOR Logic blueprint assets and active-scene copy counts. Optional search by title or path, offset and limit (1..100). |
+| `blueprint_create` | Asset creation | Passed | Export standalone Logic by target or logicId into a new .asset under an existing Assets folder. Use simple names. Leaves the source unlinked. Native self references become portable. External scene references are rejected. File creation persists outside Undo and cannot be batched. |
+| `blueprint_detach` | Edit | Passed | Make one linked Logic instance independently editable without changing the asset or graph. Supply logicId or target and its current blueprint guid. |
 | `blueprint_inspect` | Read | Passed | Read one RAPTOR Logic blueprint asset by guid from blueprint_catalog. Optional offset and limit (1..100) apply to each graph list. |
 | `blueprint_instances` | Read | Passed | Classify active-scene Logic objects, including inactive objects, as Linked, Modified, Missing or OneOff. behind flags stale linked copies. Optional guid filter, logicId or target, offset and limit. |
 | `bridge_create` | Edit | Passed | Build a horizontal deck with two solid side rails. from and to are world top-surface centreline endpoints. Clear width 3, rail height 1.1, thickness .2 by default. Optional target model, material and wallMaterial for rails. |
@@ -38,8 +43,10 @@ The 0.6 checks covered palette inspection, orientation-based painting, stale sel
 | `checkpoint_list` | Read | Passed | List temporary checkpoints in this active scene. |
 | `checkpoint_restore` | Edit | Passed | Restore existing blocks from checkpoint on target model. Preserves later additions. Rejects missing or reparented blocks. Does not restore Logic, props, model transform or assets. Rebuilds with Undo. |
 | `curved_wall` | Edit | Passed | Build an arc of editable wall sections. position is the world base centre of the circle. Centreline radius 4, thickness .2, height 3 metres. yaw starts at +Z, positive sweep turns toward +X (default 90 degrees, maximum one turn). segments 1..64, at most 45 degrees each. |
+| `door_setup` | Edit | Passed | Convert one editable block target into a sliding door with a world delta [x,y,z] in metres. Optional revision. Returns mover target and logicId. Connect object.moveTo to drive it. |
 | `edge_bevel` | Edit | Passed | Round a target block edge [vertexA,vertexB] from block_geometry. distance local metres, segments 1..12 (default 2), profile 0..1 (default 0.5), optional revision. |
 | `edge_split` | Edit | Passed | Insert a vertex along target block edge [vertexA,vertexB] from block_geometry. fraction defaults to 0.5 and must be strictly between 0 and 1. Optional revision. |
+| `elevator_setup` | Edit | Passed | Convert one editable block target into a lift moving vertically by signed height in metres. Optional revision. Returns mover target and logicId. Connect object.moveTo to drive it. |
 | `face_extrude` | Edit | Passed | Extrude target block face index by positive distance metres along local outward normal. Optional revision guard. Requery handles after editing. |
 | `face_inset` | Edit | Passed | Inset target block face index. Positive distance in local metres, steps 0..8 extra rings (default 0), optional revision. MeshCore may clamp the width. |
 | `face_material` | Edit | Passed | Set material asset path on target block face index or allFaces:true. Optional revision guard. |
@@ -66,6 +73,7 @@ The 0.6 checks covered palette inspection, orientation-based painting, stale sel
 | `logic_catalog` | Read | Passed | Inspect optional Logic node types, including input/output port IDs. Optional kind (exact), search (substring), ports bool, offset and limit (1-100). |
 | `logic_comment_add` | Edit | Passed | Add graph comment. Provide logicId or target, text, optional x, y, width and height in graph units. Returns id. |
 | `logic_comment_edit` | Edit | Passed | Edit a comment by record ID. Supply logicId or target and one or more of text, x, y, width, height in graph units. |
+| `logic_compile` | Read | Passed | Compile a copy of one graph with RAPTOR's native compiler. Supply logicId or target, optional ticksPerSecond 1..240 (default 30). Returns hash, problems and disabled node IDs without running gameplay. |
 | `logic_connect` | Edit | Passed | Create a validated wire without replacing existing inputs. Provide logicId or target, fromNode, fromPin, toNode and toPin. Returns id. |
 | `logic_disconnect` | Edit | Passed | Remove one wire by wire ID and keep automatic nodes. Provide logicId or target and wire. |
 | `logic_inputs` | Read | Passed | Inspect resolved types, default values, current overrides, choices and limits. Provide logicId or target and node. |
@@ -76,9 +84,12 @@ The 0.6 checks covered palette inspection, orientation-based painting, stale sel
 | `logic_node_move` | Edit | Passed | Move one node by dx, dy in graph units. Provide logicId or target, node, dx and dy. |
 | `logic_node_target` | Edit | Passed | Change a node reference. Provide logicId or target, node and nodeTarget (message, variable/timer ID or object logicId). |
 | `logic_owner_create` | Edit | Passed | Create a standalone Logic brain with name and optional position [x,y,z], or add a Logic owner to an existing target. Optional displayName. Returns logicId. |
+| `logic_references` | Read | Passed | Inspect direct object links in node targets and inline Object pins for one Logic owner. Reports missing or ambiguous active-scene destinations. Excludes dynamic values and event routing. |
 | `logic_set_input` | Edit | Passed | Set an unwired input/property. Provide logicId or target, node, pin, type (Number, Truth, Text, Chip, Object, Player, Team, Item), value. Use clear:true to restore its default. |
+| `logic_switch_create` | Edit | Passed | Create a visible cube switch. Supply mover Logic ID and world centre position. Optional name, rotation, size, prompt, range in metres and seconds per move. Switching on sends the mover to end, off to start. |
 | `logic_timer_add` | Edit | Passed | Declare a timer. Provide logicId or target, name, length in seconds, optional direction (Up/Down). Returns id. |
 | `logic_timer_edit` | Edit | Passed | Edit timer by record ID. Supply logicId or target and one or more of name, length in seconds, direction (Up/Down). References retain their IDs. |
+| `logic_trigger_create` | Edit | Passed | Create a player detection volume. Supply mover Logic ID and world centre position. Optional name, rotation, size (box dimensions, default 2 m each) and seconds per move. First entry drives to end, last exit to start. |
 | `logic_validate` | Read | Passed | Run RAPTOR graph validation and ID checks against active scene only. Optional logicId or target filter, offset and limit (1-100) for issues. |
 | `logic_variable_add` | Edit | Passed | Declare a variable. Provide logicId or target, name, type (Number, Truth, Text, Object, Player, Team), optional scope (Graph/Object/Level/Player) and value. Returns id. |
 | `logic_variable_edit` | Edit | Passed | Edit variable by record ID. Supply logicId or target and one or more of name, value (initial value of existing type), shown, exposed. References retain their IDs. |
@@ -90,6 +101,8 @@ The 0.6 checks covered palette inspection, orientation-based painting, stale sel
 | `material_replace` | Edit | Passed | Change matching faces in target block or model. source is a key from material_usage or a Unity asset path. material is the replacement asset path. Optional wholeModel, expectedFaces count guard. |
 | `material_usage` | Read | Passed | Count faces by material on target block or entire model. Optional wholeModel true for a child. |
 | `model_rebuild` | Edit | Passed | Rebuild a RAPTOR mesh model from target model or child. Returns mesh and collider stats. |
+| `mover_edit` | Edit | Passed | Set a moving part owner target's end offset delta [x,y,z] in world metres. Leaves the rest pose and graph unchanged. |
+| `mover_inspect` | Read | Passed | Read a moving part owner target, world start, world end, delta and collision hull count in Edit Mode. |
 | `object_bounds` | Read | Passed | World axis-aligned bounds in metres. For a RAPTOR block or model uses editable vertices including inactive child blocks. For other objects uses child mesh renderer bounds. |
 | `object_gap` | Read | Passed | Measure world axis-aligned bounds separation between target and other. Signed gap vector points toward other. Intersecting boxes do not prove mesh contact. Uses object_bounds sources. |
 | `prism_create` | Edit | Passed | Create an editable solid convex polygon prism. points ordered [[x,z],...] 3..64 local metres without closing duplicate, height metres upward from position (world base anchor), optional Euler rotation, material, name, target model. |

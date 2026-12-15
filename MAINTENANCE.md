@@ -33,6 +33,10 @@ if ($catalog.tools.Count -gt 0) {
 
 4. Add a fixture to tests. Run smoke.mjs, then room.mjs, advanced.mjs, expansion.mjs and routes.mjs in separate empty unsaved scenes. Restart the MCP client so it rereads the local schema.
 
+## 0.7 feature files
+
+Suite/Movers.cs converts a block through the RAPTOR Logic editor assembly. Interaction.cs wires a control to the returned mover ID. LogicIdentity.cs temporarily uses RAPTOR’s ID preservation hook for new owners to avoid reminting during nested creation notifications. LogicDiagnostics.cs compiles graph copies, inspects direct references and detaches links. BlueprintWrites.cs checks export paths and empty destinations. Keep blueprint_create outside Undo grouping and batch validation on both sides of the bridge.
+
 ## 0.6 feature files
 
 Layouts/Palette.cs reads shader and material bindings. Layouts/MaterialRemap.cs plans and applies simultaneous swaps. Geometry/SurfacePaint.cs selects faces from transformed normals. Geometry/WorldUV.cs projects UV coordinates and measures density.
@@ -56,5 +60,5 @@ BlockPatterns.cs owns arrays and alignment. Walkability.cs uses the collider fil
 - A project change, scene switch or script reload can invalidate IDs. Fetch a new catalog, inventory and block revision. Inspect the scene after an interrupted write before retrying.
 - Save decisions belong to the user. RAPTOR can create supporting assets during operations such as placing its first reference. Use a scratch scene for experiments. Undo rollback covers Undo-recorded scene operations only.
 - Geometry uses RAPTOR 1.1.0 editor code beyond its stability-guaranteed surface. After updates, recheck mesh loading, model rebuild, hierarchy handling and the Logic schema. Some older blocks need conversion inside RAPTOR first.
-- The tested light-edit path handles native Unity point and spot lights under Live and Unity backends. Logic edits target standalone scene graphs. Blueprint editing and runtime execution were outside the test. Refresh the Logic window if it shows stale graph data. Saved model loading assumes local storage. Full baking control, every interactive gesture, arbitrary CSG and multiplayer workflows remain outside this version.
+- The tested light-edit path handles native Unity point and spot lights under Live and Unity backends. Logic edits target standalone scene graphs. Blueprint export, apply and detach were tested in Edit Mode. Runtime execution remains unverified. Refresh the Logic window if it shows stale graph data. Saved model loading assumes local storage. Full baking control, every interactive gesture, arbitrary CSG and multiplayer workflows remain outside this version.
 

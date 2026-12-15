@@ -28,3 +28,9 @@ A four-view preview passed in the disposable scene but the original map reproduc
 ## Materials and UV checks in 0.6
 
 The materials fixture used adjacent two-metre cubes and separate red and blue material assets. One top face was painted while the other five faces retained their assignments and UVs. The face selection rejected a bad token and a stale revision. The projected top faces shared both UV coordinates along the seam. A two-metre repeat returned 512 texels per metre at 1024 resolution. Repeated IDs and a projection that would flatten the UV polygon were rejected. Swapping the original material assignments yielded seven blue faces and five red, and reusing the prior plan was refused. The original scene inventory matched after cleanup.
+
+## Gameplay Logic in 0.7
+
+The first scratch test exposed regenerated Logic IDs on nested objects. After applying the RAPTOR ID preservation hook to fresh owners, the four returned IDs matched those read in a later request. The two moving assemblies each had a collision hull. Lift travel was edited from four to three metres. The switch and volume each compiled with four nodes, two wires, two resolved direct object references, no disabled nodes and no compiler problems. The validator reported zero issues.
+
+A standalone graph exported into a new temporary blueprint. A second export to that path and an attempt to apply to a populated owner were rejected. The empty copy linked, compiled and detached. Editing it left the asset unchanged. The scratch scene and verified test asset were removed. The original level inventory matched. These checks did not simulate a player or enter Play Mode.
