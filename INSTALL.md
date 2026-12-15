@@ -1,8 +1,8 @@
 # Install RAPTOR MCP v1.4.1
 
-[Download the verified ZIP](https://github.com/Zyphhus/RaptorMCP/raw/82f068660635f212329e8bc5ff57a99279316642/archives/RaptorMCP-1.4.1.zip) · [All versions](VERSIONS.md) · [Checksums](archives/SHA256SUMS)
+[Download the verified ZIP](https://raw.githubusercontent.com/Zyphhus/RaptorMCP/82f068660635f212329e8bc5ff57a99279316642/archives/RaptorMCP-1.4.1.zip) · [All versions](VERSIONS.md) · [Checksums](archives/SHA256SUMS)
 
-While the repository is private, use a signed-in GitHub account with read access. For automated downloads, use the GitHub CLI method below. Never paste a token into chat.
+The ZIP is public. You can download it without a GitHub account, token or GitHub CLI.
 
 ## Instructions for an AI agent
 
@@ -12,16 +12,14 @@ Use the Unity project root the user specifies. If there are multiple candidates,
 
 ## 1. Download and verify
 
-Run the following blocks in the same PowerShell session. For a manual download, sign in on GitHub, save the ZIP from the link above and set `$zip` to its path instead of running the first block.
+Run the following blocks in the same PowerShell session. For a manual download, save the ZIP from the link above and set `$zip` to its path instead of running the first block.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
 $zip = Join-Path $env:TEMP ("RaptorMCP-1.4.1-" + [guid]::NewGuid() + ".zip")
 $ref = '82f068660635f212329e8bc5ff57a99279316642'
-$file = "Zyphhus/RaptorMCP/contents/archives/RaptorMCP-1.4.1.zip?ref=$ref"
-$encoded = gh api "repos/$file" --jq .content
-if ($LASTEXITCODE -ne 0 -or !$encoded) { throw 'Check gh auth status and repository access.' }
-[IO.File]::WriteAllBytes($zip, [Convert]::FromBase64String(($encoded -join '')))
+$url = "https://raw.githubusercontent.com/Zyphhus/RaptorMCP/$ref/archives/RaptorMCP-1.4.1.zip"
+Invoke-WebRequest -Uri $url -OutFile $zip
 ```
 
 ```powershell
