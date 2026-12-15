@@ -156,6 +156,9 @@ export function validate(schema,value,path='args') {
   const type=Array.isArray(value)?'array':value===null?'null':typeof value;
   if(type==='number'&&!Number.isFinite(value))throw Error(path+' expects a finite number');
   if(![schema.type].flat().includes(type) && !(schema.type==='integer'&&Number.isSafeInteger(value)))throw Error(path+' expects '+schema.type);
+  // Fixed numeric parameters are Unity Single or Int32. Logic's union values may be doubles.
+  if(schema.type==='number'&&!Number.isFinite(Math.fround(value)))throw Error(path+' exceeds finite Unity float range');
+  if(schema.type==='integer'&&(value< -2147483648||value>2147483647))throw Error(path+' exceeds Unity integer range');
   if(type==='object') {
     for(const k of schema.required??[])if(!Object.hasOwn(value,k))throw Error('Missing '+path+'.'+k);
     const contains=rule=>rule.required.every(key=>Object.hasOwn(value,key));

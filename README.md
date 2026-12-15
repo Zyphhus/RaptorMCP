@@ -1,6 +1,12 @@
-# RAPTOR MCP 1.0.0
+# RAPTOR MCP 1.0.1
 
 A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 146 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+
+## Fixes in 1.0.1
+
+Undoable edits now require that no other loaded scene contains RAPTOR models. Unity can run global Undo callbacks even on failed edits and rebuild meshes in other scenes. Queries remain available. Save your work before unloading any scene.
+
+Interrupted combined movement tests now fail the completion check. Use `play_cancel` to end both recording and input. Long flat routes drop redundant points when they exceed 128 entries. Split winding or changing-height paths if they still exceed the walking limit. Material replacement supports package paths and checks every matching block for protection before painting. The server rejects malformed request IDs and out-of-range Unity numeric fields.
 
 ## Using it
 

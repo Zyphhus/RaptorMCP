@@ -44,6 +44,7 @@ namespace RaptorMcp
 
         sealed class ControllerCapture
         {
+            internal KeyboardRun input;
             internal CharacterController body;
             internal Scene scene;
             internal string target,reason;
@@ -103,6 +104,8 @@ namespace RaptorMcp
             activeCapture.reason=reason;
             activeCapture.body=null;
             if(activeCapture.traceTime<activeCapture.previous)activeCapture.Point();
+            if(reason!="stopped" && activeCapture.input?.active==true && activeCapture.input==keyboardRun)
+                EndKeyboardRun("capture ended");
         }
 
         static void SampleController()
@@ -141,7 +144,8 @@ namespace RaptorMcp
             c.previous=now;
             c.frame=Time.frameCount;
             c.samples++;
-            if(c.previous-c.begin>=c.duration)EndCapture("complete");
+            // A combined test cannot succeed before its final input update.
+            if(c.previous-c.begin>=c.duration && c.input?.active!=true)EndCapture("complete");
             else if(c.trace.Count<119 && now-c.traceTime>=c.duration/118.0)c.Point();
         }
 

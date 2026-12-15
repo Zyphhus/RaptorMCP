@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {client} from './client.mjs';
 import {parameters,validate} from '../server/schema.mjs';
 
@@ -25,6 +27,22 @@ try{
   await test('empty project must not default',()=>assert.rejects(m.call('level_inspect',{project:' '}),/Invalid project/));
   await test('nested numeric overflow',()=>assert.throws(()=>check('block_create',JSON.parse('{"position":[1e999,0,0]}')),/finite/));
   await test('unsafe integer',()=>assert.throws(()=>check('level_inspect',{offset:1e19}),/integer/));
+  await test('Unity numeric conversion bounds',async()=>{
+    for(const n of [-2147483648,2147483647])check('layout_plan',{position:[0,0,0],seed:n});
+    for(const offset of [-2147483649,2147483648])assert.throws(()=>check('level_inspect',{offset}),/integer range/);
+    for(const n of [-1e100,1e100])await assert.rejects(m.call('batch',{...ctx,args:{steps:[
+      {tool:'block_create',args:{position:[0,n,0]}}
+    ]}}),/float range/);
+  });
+  await test('malformed IDs cannot start tools, stream recovers',()=>{
+    const invalid=[null,true,{},[],0.25,1e20];
+    const input=invalid.map(id=>JSON.stringify({jsonrpc:'2.0',id,method:'tools/call',params:{name:'projects'}}));
+    input.push('{', JSON.stringify({jsonrpc:'2.0',id:'ok',method:'ping'}));
+    const out=execFileSync(process.execPath,[fileURLToPath(new URL('../server/server.mjs',import.meta.url))],
+      {windowsHide:true,input:input.join('\n')+'\n',encoding:'utf8'}).trim().split('\n').map(s=>JSON.parse(s));
+    assert.deepEqual(out.map(r=>[r.id,r.error?.code]),[...invalid.map(()=>[null,-32600]),[null,-32700],['ok',undefined]]);
+    assert.deepEqual(out.at(-1).result,{});
+  });
   await test('Logic requires one owner',()=>{
     assert.throws(()=>check('logic_inspect',{}),/target.*logicId/);
     assert.throws(()=>check('logic_node_add',{target:'x',logicId:'y',kind:'wait'}),/target.*logicId/);

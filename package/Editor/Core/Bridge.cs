@@ -83,7 +83,7 @@ namespace RaptorMcp
         {
             Scene s=SceneManager.GetActiveScene();
             return new {
-                version="1.0.0", project=Directory.GetParent(Application.dataPath).FullName,
+                version="1.0.1", project=Directory.GetParent(Application.dataPath).FullName,
                 scene=SceneKey(s), dirty=s.isDirty, playing=Application.isPlaying,
                 unity=Application.unityVersion, toolCount=Tools.Count
             };
@@ -147,6 +147,16 @@ namespace RaptorMcp
 
         static object Grouped(string name,Scene scene,Func<object> action)
         {
+            // Unity's rollback fires global Undo callbacks even for an empty group.
+            // RAPTOR can regenerate serialized meshes in other loaded scenes.
+            for(int i=0;i<SceneManager.sceneCount;i++)
+            {
+                var other=SceneManager.GetSceneAt(i);
+                if(other==scene || !other.isLoaded)continue;
+                if(other.GetRootGameObjects().Any(root=>root.GetComponentInChildren<Raptor.Components.RaptorModel>(true)))
+                    throw new InvalidOperationException("Another loaded scene contains RAPTOR models ("+
+                        SceneKey(other)+"). Unload that scene before editing to prevent cross-scene mesh changes during Undo.");
+            }
             Undo.IncrementCurrentGroup();
             int group=Undo.GetCurrentGroup();
             Undo.SetCurrentGroupName("RAPTOR MCP: "+name);

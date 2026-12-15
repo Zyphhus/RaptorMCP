@@ -45,13 +45,14 @@ namespace RaptorMcp
                 model.GetComponentsInChildren<RaptorMesh>(true);
             string source=args.Value<string>("source");
             if(apply && string.IsNullOrWhiteSpace(source)) throw new ArgumentException("Pick a source key from material_usage.");
-            if(apply && source.StartsWith("Assets/",StringComparison.Ordinal))
+            if(apply && (source.StartsWith("Assets/",StringComparison.Ordinal) ||
+                         source.StartsWith("Packages/",StringComparison.Ordinal)))
                 source=Adapter.FaceMaterialFor(GeoMaterial(new JObject{["material"]=source}))?.Name??"(default)";
             var counts=new Dictionary<string,int>(StringComparer.Ordinal);
             var matches=new List<RaptorMesh>();
             foreach(var item in blocks)
             {
-                if(item.GetComponentInParent<RaptorModel>()!=model)continue;
+                if(item.GetComponentInParent<RaptorModel>(true)!=model)continue;
                 var mesh=Adapter.LoadCopy(GeoBlock(new JObject{["target"]=Id(item.gameObject)},false));
                 bool found=false;
                 foreach(var face in mesh.FaceHandles)
@@ -70,9 +71,15 @@ namespace RaptorMcp
             Material replacement=GeoMaterial(args);
             if(!replacement)throw new ArgumentException("Provide replacement material asset path.");
             var paint=Adapter.FaceMaterialFor(replacement);
+            // Check all matching blocks before committing the first material change.
             foreach(var item in matches)
             {
-                var writable=GeoBlock(new JObject{["target"]=Id(item.gameObject)},true);
+                GeoBlock(new JObject{["target"]=Id(item.gameObject)},true);
+                if(((item.hideFlags|item.gameObject.hideFlags)&HideFlags.NotEditable)!=0)
+                    throw new ArgumentException("A matching block is protected.");
+            }
+            foreach(var writable in matches)
+            {
                 var mesh=Adapter.LoadCopy(writable);
                 foreach(var face in mesh.FaceHandles.ToArray())
                     if((mesh.GetFaceMaterial(face)?.Name??"(default)")==source)mesh.SetFaceMaterial(face,paint);

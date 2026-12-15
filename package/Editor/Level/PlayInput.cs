@@ -27,7 +27,7 @@ namespace RaptorMcp
             internal double created,started=-1,elapsed;
             internal int index=-1;
             internal string reason="running";
-            internal bool active;
+            internal bool active,missedStep;
             internal double Duration=>ends[ends.Length-1];
         }
 
@@ -45,6 +45,8 @@ namespace RaptorMcp
             if(!Application.isPlaying || EditorApplication.isPaused || !EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Run the game and unpause first.");
             if(keyboardRun?.active==true)throw new InvalidOperationException("Stop the current sequence first.");
+            if(activeCapture?.input!=null && activeCapture.reason==null)
+                throw new InvalidOperationException("Wait for the combined test to finish settling or use play_cancel.");
             if(a["sequence"] is not JArray steps || steps.Count<1 || steps.Count>32)
                 throw new ArgumentException("Provide 1..32 steps.");
             var keys=new Key[steps.Count][];
@@ -77,6 +79,7 @@ namespace RaptorMcp
                 if(!run.device.added || !run.device.enabled)throw new InvalidOperationException("Test keyboard unavailable.");
                 InputSystem.onAfterUpdate+=DriveTestKeyboard;
                 EditorApplication.update+=WatchTestKeyboard;
+                EditorApplication.playModeStateChanged-=KeyboardModeChange;
                 EditorApplication.playModeStateChanged+=KeyboardModeChange;
                 AssemblyReloadEvents.beforeAssemblyReload+=KeyboardReload;
                 return KeyboardStatus();
@@ -88,7 +91,11 @@ namespace RaptorMcp
         static void KeyboardModeChange(PlayModeStateChange change)
         {
             if(change==PlayModeStateChange.ExitingPlayMode || change==PlayModeStateChange.EnteredEditMode)
+            {
+                EditorApplication.playModeStateChanged-=KeyboardModeChange;
                 EndKeyboardRun("play ended");
+                keyboardRun=null;
+            }
         }
 
         static void WatchTestKeyboard()
@@ -99,7 +106,7 @@ namespace RaptorMcp
             else if(EditorApplication.isPaused)EndKeyboardRun("paused");
             else if(run.scene!=SceneManager.GetActiveScene())EndKeyboardRun("scene changed");
             else if(!run.device.added || !run.device.enabled)EndKeyboardRun("device unavailable");
-            else if(run.index==run.keys.Length)EndKeyboardRun("completed");
+            else if(run.index==run.keys.Length)EndKeyboardRun(run.missedStep?"missed input step":"completed");
             else if(EditorApplication.timeSinceStartup-run.created>run.Duration+5)EndKeyboardRun("input update timeout");
         }
 
@@ -115,6 +122,7 @@ namespace RaptorMcp
             run.elapsed=Math.Min(run.Duration,Math.Max(0,now-run.started));
             int next=0;
             while(next<run.keys.Length && run.elapsed>=run.ends[next])next++;
+            if(next>run.index+1)run.missedStep=true;
             run.index=next;
             run.device.MakeCurrent();
             // Apply only to this virtual keyboard in the game update. Queued events can be routed to the editor when unfocused.
@@ -127,9 +135,10 @@ namespace RaptorMcp
             if(run?.active!=true)return;
             run.active=false;
             run.reason=reason;
+            if(activeCapture?.input==run && activeCapture.reason==null && reason!="completed")
+                EndCapture(reason=="cancelled"?reason:"input "+reason);
             InputSystem.onAfterUpdate-=DriveTestKeyboard;
             EditorApplication.update-=WatchTestKeyboard;
-            EditorApplication.playModeStateChanged-=KeyboardModeChange;
             AssemblyReloadEvents.beforeAssemblyReload-=KeyboardReload;
             var device=run.device;
             var previous=run.previous;

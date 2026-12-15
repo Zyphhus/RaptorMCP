@@ -34,6 +34,7 @@ namespace RaptorMcp
             {
                 var seconds=Math.Max(.25,keyboardRun.Duration+settle);
                 BeginTelemetry(new JObject{["target"]=Id(body.gameObject),["seconds"]=seconds});
+                activeCapture.input=keyboardRun;
                 return new {target=Id(body.gameObject),input,seconds};
             }
             catch {EndKeyboardRun("capture unavailable");throw;}
@@ -63,7 +64,9 @@ namespace RaptorMcp
                 if(LevelFlag(a,"grounded")!=c.grounded)failures.Add("grounded");
             }
             if(observed.Count==0)throw new ArgumentException("Supply at least one check.");
-            if(c.reason!="complete"&&c.reason!="stopped")failures.Add("incomplete");
+            // Manual captures may be deliberately stopped. Combined tests need the whole sequence.
+            if(c.samples<2 || (c.reason!="complete" && (c.reason!="stopped" || c.input!=null)))
+                failures.Add("incomplete");
             return new {passed=failures.Count==0,failures,observed,c.reason,c.samples};
         }
     }

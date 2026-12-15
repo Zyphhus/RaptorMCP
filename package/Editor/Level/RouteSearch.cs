@@ -89,10 +89,18 @@ namespace RaptorMcp
             if(found)
             {
                 var last=ground[goal];
+                // Keep the full sampled path for short routes. For longer ones
+                // omit redundant flat interior nodes so level_walk can replay
+                // a long straight corridor within its 128-point limit.
+                int count=1;
+                for(int i=goal;i!=start;i=parent[i])count++;
+                int next=goal;
                 for(int i=goal;;i=parent[i])
                 {
                     marks[i]='*';
-                    if(i==goal || (ground[i]-last).sqrMagnitude>=1e-6f)
+                    bool redundant=count>128 && i!=goal && i!=start &&
+                        next-i==i-parent[i] && ground[next].y==ground[i].y && ground[i].y==ground[parent[i]].y;
+                    if(!redundant && (i==goal || (ground[i]-last).sqrMagnitude>=1e-6f))
                     {
                         points.Add(V(ground[i]));
                         last=ground[i];
@@ -100,6 +108,7 @@ namespace RaptorMcp
                     else if(i==start)points[points.Count-1]=V(ground[i]);
                     if(i==start)break;
                     distance+=Vector3.Distance(ground[i],ground[parent[i]]);
+                    next=i;
                 }
                 points.Reverse();
             }

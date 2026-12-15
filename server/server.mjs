@@ -30,7 +30,7 @@ async function route(method,p={}) {
   switch(method) {
     case 'initialize': return {
       protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(p.protocolVersion)?p.protocolVersion:'2025-06-18',
-      serverInfo:{name:'raptor',version:'1.0.0'},capabilities:{tools:{}},
+      serverInfo:{name:'raptor',version:'1.0.1'},capabilities:{tools:{}},
       instructions:'Use catalog, then level_inspect. Wrap operation fields in args. Pass exact project and scene for edits. Use model_rebuild after block edits and check level_validate. Do not auto-save scenes.'};
     case 'ping': return {};
     case 'tools/list': return {tools:[...registry.values()].map(describe)};
@@ -69,13 +69,15 @@ const send = data=>process.stdout.write(JSON.stringify({jsonrpc:'2.0',...data})+
 const lines=createInterface({input:process.stdin,crlfDelay:Infinity});
 // Serialize requests so edits cannot race each other or their verification.
 for await (const line of lines) {
-  let req;
+  let id=null;
   try {
-    req=JSON.parse(line);
+    const req=JSON.parse(line);
     if(req?.jsonrpc!=='2.0'||typeof req.method!=='string') fail(-32600,'Invalid request');
     if(!Object.hasOwn(req,'id')) continue;
+    if(typeof req.id!=='string'&&!Number.isSafeInteger(req.id))fail(-32600,'Invalid request id');
+    id=req.id;
     const result=await route(req.method,req.params);
-    send({id:req.id,result});
-  } catch(e) {send({id:req?.id??null,error:{code:e instanceof SyntaxError?-32700:e.code??-32603,message:e.message}});}
+    send({id,result});
+  } catch(e) {send({id,error:{code:e instanceof SyntaxError?-32700:e.code??-32603,message:e.message}});}
 }
 
