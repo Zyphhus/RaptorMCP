@@ -4,6 +4,10 @@
 
 A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 240 Unity commands, two discovery tools and two offline recovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
 
+## License
+
+RAPTOR MCP is available under the [MIT License](LICENSE). The RAPTOR Unity asset is distributed separately under its own license.
+
 ## Contributing
 
 [Fork RAPTOR MCP](https://github.com/Zyphhus/RaptorMCP/fork), create a branch in your fork, and open a pull request against `main`. Include the Unity and RAPTOR versions you tested and how to reproduce the change. Keep licensed RAPTOR assets and personal project files out of your pull request.
