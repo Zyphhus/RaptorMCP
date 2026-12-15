@@ -1,6 +1,6 @@
-# Install RAPTOR MCP v1.4.0
+# Install RAPTOR MCP v1.4.1
 
-[Download the original ZIP](https://github.com/Zyphhus/RaptorMCP/raw/e2af1a222a6d04158fd18f2a9ea2c0958bdbb9eb/archives/RaptorMCP-1.4.0.zip) · [All versions](VERSIONS.md) · [Checksums](archives/SHA256SUMS)
+[Download the verified ZIP](https://github.com/Zyphhus/RaptorMCP/raw/82f068660635f212329e8bc5ff57a99279316642/archives/RaptorMCP-1.4.1.zip) · [All versions](VERSIONS.md) · [Checksums](archives/SHA256SUMS)
 
 While the repository is private, use a signed-in GitHub account with read access. For automated downloads, use the GitHub CLI method below. Never paste a token into chat.
 
@@ -16,9 +16,9 @@ Run the following blocks in the same PowerShell session. For a manual download, 
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$zip = Join-Path $env:TEMP ("RaptorMCP-1.4.0-" + [guid]::NewGuid() + ".zip")
-$ref = 'e2af1a222a6d04158fd18f2a9ea2c0958bdbb9eb'
-$file = "Zyphhus/RaptorMCP/contents/archives/RaptorMCP-1.4.0.zip?ref=$ref"
+$zip = Join-Path $env:TEMP ("RaptorMCP-1.4.1-" + [guid]::NewGuid() + ".zip")
+$ref = '82f068660635f212329e8bc5ff57a99279316642'
+$file = "Zyphhus/RaptorMCP/contents/archives/RaptorMCP-1.4.1.zip?ref=$ref"
 $encoded = gh api "repos/$file" --jq .content
 if ($LASTEXITCODE -ne 0 -or !$encoded) { throw 'Check gh auth status and repository access.' }
 [IO.File]::WriteAllBytes($zip, [Convert]::FromBase64String(($encoded -join '')))
@@ -26,11 +26,11 @@ if ($LASTEXITCODE -ne 0 -or !$encoded) { throw 'Check gh auth status and reposit
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$expected = 'fcf79147148a1079ac9168cc3fe487a80084759ee1d4009ac417377f36589d43'
+$expected = '847d6137124b72eb30055b5f6467c206bac0668df0cf631d0a2d016fbd2b4d19'
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) {
     throw 'Checksum mismatch. Stop and download the original ZIP again.'
 }
-$folder = Join-Path $env:LOCALAPPDATA 'RaptorMCP\1.4.0'
+$folder = Join-Path $env:LOCALAPPDATA 'RaptorMCP\1.4.1'
 $root = Join-Path $folder 'RaptorMCP'
 if (Test-Path -LiteralPath $folder) { throw "Already present. Inspect $folder before continuing." }
 Expand-Archive -LiteralPath $zip -DestinationPath $folder
@@ -73,7 +73,7 @@ Merge the generated entry into clients that use `mcpServers`. For other clients,
 Open or refresh the project in Unity and wait for compilation to finish. Call these tools through the client in order.
 
 1. `projects` lists open editors. Match the full project path.
-2. `catalog` with `{"project":"D:\\Unity\\My Project"}` should report version `1.4.0` and 240 Unity commands. The connector also provides four server tools.
+2. `catalog` with `{"project":"D:\\Unity\\My Project"}` should report version `1.4.1` and 240 Unity commands. The connector also provides four server tools.
 3. `level_inspect` and `level_validate` each accept `{"project":"D:\\Unity\\My Project","args":{}}`. Report scene issues separately from installation errors.
 
-**Existing installs** — The installer skips existing package folders and Codex registrations. Check `Packages/com.jayden.raptor-mcp/package.json` and the registered server path before upgrading. See the [upgrade notes](README.md) and [recovery guide](RECOVERY.md). If the editor is missing from discovery, check `unity status` and the Unity Console.
+**Existing installs** — The installer checks existing package files and stops on version conflicts. It preserves existing Codex registrations. Check `Packages/com.jayden.raptor-mcp/package.json` and the registered server path before upgrading. See the [upgrade notes](README.md) and [recovery guide](RECOVERY.md). If the editor is missing from discovery, check `unity status` and the Unity Console.
