@@ -24,3 +24,7 @@ Run `node tests/serverqa.mjs` offline. For each Unity test use a fresh empty uns
 ## Feature verification
 
 A four-view preview passed in the disposable scene but the original map reproduced an idle-camera rejection twice. The editor had retained a SceneView camera outside a GUI event with no active render target. The revised guard allows this state. Two subsequent map captures succeeded after recompilation. The fixtures also passed the arc collision, stair tread height and checkpoint restore tests, including refusal of a mismatched model and preservation of a later addition.
+
+## Materials and UV checks in 0.6
+
+The materials fixture used adjacent two-metre cubes and separate red and blue material assets. One top face was painted while the other five faces retained their assignments and UVs. The face selection rejected a bad token and a stale revision. The projected top faces shared both UV coordinates along the seam. A two-metre repeat returned 512 texels per metre at 1024 resolution. Repeated IDs and a projection that would flatten the UV polygon were rejected. Swapping the original material assignments yielded seven blue faces and five red, and reusing the prior plan was refused. The original scene inventory matched after cleanup.

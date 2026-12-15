@@ -4,7 +4,7 @@ Use projects to list open editors and catalog to get the active scene key. All t
 
 ## Verification on Unity 6000.7.0f1 and RAPTOR 1.1.0
 
-90 of 96 editor operations passed a live check across versions 0.1 through 0.5. Each result covers only the exercised case. The two MCP discovery tools are separate.
+98 of 104 editor operations passed a live check across versions 0.1 through 0.6. Each result covers only the exercised case. The two MCP discovery tools are separate.
 
 The 0.2 scratch scene covered a 27 m corridor route, a blocked sight line, PNG output, replacement of 54 material faces, an array of three props, block editing and Logic graph authoring. The original inventory matched after cleanup. Gameplay was not tested.
 
@@ -13,6 +13,8 @@ The 0.3 checks covered floor support, a gap, a clearance grid, linear and radial
 The 0.4 tests covered structure collision, face and bounds measurements, a route around a wall, a blocked search, read-only batches, an empty temporary blueprint and a standalone Logic owner. Linked or modified blueprint copies were not exercised.
 
 The 0.5 checks covered both QA rounds, curved wall and spiral stair collision, four-view PNG output and restoring a checkpoint while keeping later additions. See [QA.md](QA.md).
+
+The 0.6 checks covered palette inspection, orientation-based painting, stale selections, UV alignment on adjacent cubes, UV density and simultaneous swaps. The scene inventory matched after cleanup.
 
 | Tool | Effect | Live check | Usage |
 | --- | --- | --- | --- |
@@ -80,7 +82,11 @@ The 0.5 checks covered both QA rounds, curved wall and spiral stair collision, f
 | `logic_validate` | Read | Passed | Run RAPTOR graph validation and ID checks against active scene only. Optional logicId or target filter, offset and limit (1-100) for issues. |
 | `logic_variable_add` | Edit | Passed | Declare a variable. Provide logicId or target, name, type (Number, Truth, Text, Object, Player, Team), optional scope (Graph/Object/Level/Player) and value. Returns id. |
 | `logic_variable_edit` | Edit | Passed | Edit variable by record ID. Supply logicId or target and one or more of name, value (initial value of existing type), shown, exposed. References retain their IDs. |
+| `material_apply` | Edit | Passed | Apply the exact target and mappings from material_plan with its token. Swaps use original assignments. Rejects stale plans. Rebuilds with Undo. |
 | `material_catalog` | Read | Passed | Search material paths under Assets. Optional search substring, offset, limit (default 50, max 200). |
+| `material_inspect` | Read | Passed | Read a Unity material asset by material path under Assets/ or Packages/. Reports shader, raw RGBA color properties, texture paths, dimensions, tiling and offsets. |
+| `material_palette` | Read | Passed | Read RAPTOR material keys, bindings and face counts for a model or block target. Optional wholeModel, offset and limit (1..100). Missing faces count non-default keys without a bound material. Use material_inspect on an item path for shader properties. |
+| `material_plan` | Read | Passed | Preview simultaneous material swaps for one block or model target. Supply mappings [{source,material}] with distinct source keys from material_usage or asset paths and replacement asset paths. Returns token and counts. Up to 16 rules and 64 affected blocks. |
 | `material_replace` | Edit | Passed | Change matching faces in target block or model. source is a key from material_usage or a Unity asset path. material is the replacement asset path. Optional wholeModel, expectedFaces count guard. |
 | `material_usage` | Read | Passed | Count faces by material on target block or entire model. Optional wholeModel true for a child. |
 | `model_rebuild` | Edit | Passed | Rebuild a RAPTOR mesh model from target model or child. Returns mesh and collider stats. |
@@ -110,5 +116,9 @@ The 0.5 checks covered both QA rounds, curved wall and spiral stair collision, f
 | `suite_select` | UI | Untested | Select a scene object in Unity and RAPTOR. Requires target. UI change only. |
 | `suite_state` | Read | Passed | Inspect active RAPTOR window, panels, viewport, selection and default model without opening anything. |
 | `suite_view` | UI | Untested | Set editor view pivot [x,y,z], optional rotation [pitch,yaw,roll] in degrees, size in metres and orthographic bool. Prefers RAPTOR window. UI only. |
+| `surface_paint` | Edit | Passed | Paint the matching faces of one block. Supply target, category, material asset path and the latest surface_preview revision, selection and count as expectedFaces. Rejects stale selections. Preserves other faces. |
+| `surface_preview` | Read | Passed | Find faces of one editable block by world normal. category floor (+Y), ceiling (-Y) or wall (horizontal normal) uses a 5 degree tolerance. slope covers the remaining inclined faces in either direction. Returns count, face IDs, materials, revision and selection token. |
+| `uv_inspect` | Read | Passed | Measure UV area, bounds and equivalent repeatsPerMeter on 1..128 distinct faces of a target block. Optional revision and square resolution in pixels (default 1024) for estimated texelsPerMeter. Assumes planar faces and ignores material tiling. |
+| `uv_project` | Edit | Passed | World planar UVs for 1..128 distinct faces on one editable block. Optional revision guard. axis auto uses the dominant normal per face. x projects ZY, y projects XZ, z projects XY. tileSize metres per repeat (1). Optional world origin, rotation degrees CCW and offset [u,v] repeats. Use the same settings across neighboring blocks. |
 | `vertex_bevel` | Edit | Passed | Bevel a target block vertex index from block_geometry by positive distance in local metres. Optional revision. |
 | `wall_path` | Edit | Passed | Build a continuous editable wall along 2..17 level world points at the base centreline. Use right-angle bends and an open, non-crossing path. Optional height (3), thickness (.2), material and target model. |

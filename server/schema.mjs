@@ -5,6 +5,10 @@ const create='target name position rotation material';
 const move='target position rotation scale delta revision';
 const graph='target logicId';
 const fields={
+  material_plan:'target mappings',material_apply:'target mappings token',
+  material_inspect:'material',material_palette:'target wholeModel offset limit',
+  uv_project:'target revision faces axis tileSize origin rotation offset',uv_inspect:'target revision faces resolution',
+  surface_preview:'target category revision',surface_paint:'target category revision expectedFaces selection material',
   level_views:'target width height studio',curved_wall:'target position radius thickness height yaw sweep segments material',
   spiral_stairs:'target position radius width height yaw sweep steps material',
   checkpoint_create:'target',checkpoint_list:'',checkpoint_diff:'target checkpoint',checkpoint_restore:'target checkpoint',
@@ -51,6 +55,9 @@ const fields={
   suite_view:'pivot rotation size orthographic'
 };
 const required={
+  material_plan:'target mappings',material_apply:'target mappings token',
+  material_inspect:'material',material_palette:'target',uv_project:'target faces',uv_inspect:'target faces',
+  surface_preview:'target category',surface_paint:'target category revision expectedFaces selection material',
   curved_wall:'position',spiral_stairs:'position',checkpoint_create:'target',checkpoint_diff:'target checkpoint',checkpoint_restore:'target checkpoint',
   object_bounds:'target',object_gap:'target other',face_measure:'target face',blueprint_inspect:'guid',
   bridge_create:'from to',ramp_create:'from to',wall_path:'points',query_batch:'steps',level_route:'from to',
@@ -72,6 +79,13 @@ const required={
 };
 const vector=n=>({type:'array',items:{type:'number'},minItems:n,maxItems:n});
 function shape(name,key) {
+  if(key==='mappings')return {type:'array',minItems:1,maxItems:16,items:{type:'object',required:['source','material'],
+    properties:{source:{type:'string'},material:{type:'string'}},additionalProperties:false}};
+  if(key==='faces')return {type:'array',items:{type:'integer'},minItems:1,maxItems:128};
+  if(key==='tileSize')return {type:'number'};
+  if(key==='resolution')return {type:'integer'};
+  if(name==='uv_project'&&key==='rotation')return {type:'number'};
+  if(name==='uv_project'&&key==='offset')return vector(2);
   if(key==='value')return {type:['string','number','boolean']};
   if(['enabled','shown','exposed'].includes(key))return {type:'boolean'};
   if(key==='side')return {type:'integer'};

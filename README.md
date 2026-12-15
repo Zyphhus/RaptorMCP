@@ -1,6 +1,6 @@
-# RAPTOR MCP 0.5.0
+# RAPTOR MCP 0.6.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 96 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 104 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
 
 ## Using it
 
@@ -27,7 +27,33 @@ Pass the following as the `args` of `batch` in a scratch scene. Distances are me
 
 Batch accepts up to 32 scene edits. A target, parent or Logic ID may refer to a previous step's ID, including `$0.blocks.0.target`. Nested batches and queries are excluded. An error rolls back changes recorded through Unity Undo. File writes, generated assets and third-party side effects can survive Undo. The bridge does not explicitly save your scenes.
 
-## New in 0.5.0
+## New in 0.6.0
+
+### Inspect and swap materials
+
+Use `material_palette` on a block or a model root to count its face assignments and find missing material bindings. Use `material_inspect` with the returned material path for texture dimensions, shader properties, tiling and offsets.
+
+For simultaneous swaps, send the following args to `material_plan` after substituting your target and material paths. Inspect the face counts, then pass the same args plus the returned token to `material_apply`. Each original face changes once. This edits scene assignments and leaves source material assets untouched.
+
+```json
+{
+  "target":"<model ID>",
+  "mappings":[
+    {"source":"Assets/Materials/Blue.mat","material":"Assets/Materials/Red.mat"},
+    {"source":"Assets/Materials/Red.mat","material":"Assets/Materials/Blue.mat"}
+  ]
+}
+```
+
+### Paint by orientation and align textures
+
+Use `surface_preview` with a block target and floor, wall, ceiling or slope as category. Review the selected face IDs. Pass the same target and category with revision, selection, count as expectedFaces and a material asset path to `surface_paint`. Classification uses world normals. An upward-facing tabletop also qualifies as a floor.
+
+Use `uv_project` on selected face IDs with the same world origin, axis, rotation, offset and tileSize across neighboring blocks. A tileSize of 2 means one texture repeat every two metres along the projection plane. Use axis y for horizontal surfaces. Read `uv_inspect` for equivalent density assuming a square texture. The estimate excludes shader tiling and is most useful for planar faces. Reproject after moving a block if you want its texture realigned with neighboring geometry.
+
+In a fresh disposable empty scene, run `node tests/materials.mjs "<project>" "<unsaved scene key>" "<material A path>" "<material B path>"` with two distinct Unity material asset paths.
+
+## Added in 0.5.0
 
 Read [the two-round test report](QA.md) for fixed failure cases and remaining limitations.
 

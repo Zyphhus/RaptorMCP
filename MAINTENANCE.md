@@ -33,6 +33,10 @@ if ($catalog.tools.Count -gt 0) {
 
 4. Add a fixture to tests. Run smoke.mjs, then room.mjs, advanced.mjs, expansion.mjs and routes.mjs in separate empty unsaved scenes. Restart the MCP client so it rereads the local schema.
 
+## 0.6 feature files
+
+Layouts/Palette.cs reads shader and material bindings. Layouts/MaterialRemap.cs plans and applies simultaneous swaps. Geometry/SurfacePaint.cs selects faces from transformed normals. Geometry/WorldUV.cs projects UV coordinates and measures density.
+
 ## 0.5 feature files
 
 Layouts/Curves.cs constructs editable arcs. Level/LevelViews.cs combines four renders. Geometry/Checkpoints.cs stores bounded in-memory snapshots. The bridge classifies checkpoint creation as an editor action to require the exact scene without making it dirty. Only restore is a scene edit. Keep both preview commands out of query batches.

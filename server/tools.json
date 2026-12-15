@@ -384,8 +384,32 @@
     "ui": false
   },
   {
+    "name": "material_apply",
+    "description": "Apply the exact target and mappings from material_plan with its token. Swaps use original assignments. Rejects stale plans. Rebuilds with Undo.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "material_catalog",
     "description": "Search material paths under Assets. Optional search substring, offset, limit (default 50, max 200).",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "material_inspect",
+    "description": "Read a Unity material asset by material path under Assets/ or Packages/. Reports shader, raw RGBA color properties, texture paths, dimensions, tiling and offsets.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "material_palette",
+    "description": "Read RAPTOR material keys, bindings and face counts for a model or block target. Optional wholeModel, offset and limit (1..100). Missing faces count non-default keys without a bound material. Use material_inspect on an item path for shader properties.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "material_plan",
+    "description": "Preview simultaneous material swaps for one block or model target. Supply mappings [{source,material}] with distinct source keys from material_usage or asset paths and replacement asset paths. Returns token and counts. Up to 16 rules and 64 affected blocks.",
     "edit": false,
     "ui": false
   },
@@ -562,6 +586,30 @@
     "description": "Set editor view pivot [x,y,z], optional rotation [pitch,yaw,roll] in degrees, size in metres and orthographic bool. Prefers RAPTOR window. UI only.",
     "edit": false,
     "ui": true
+  },
+  {
+    "name": "surface_paint",
+    "description": "Paint the matching faces of one block. Supply target, category, material asset path and the latest surface_preview revision, selection and count as expectedFaces. Rejects stale selections. Preserves other faces.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "surface_preview",
+    "description": "Find faces of one editable block by world normal. category floor (+Y), ceiling (-Y) or wall (horizontal normal) uses a 5 degree tolerance. slope covers the remaining inclined faces in either direction. Returns count, face IDs, materials, revision and selection token.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "uv_inspect",
+    "description": "Measure UV area, bounds and equivalent repeatsPerMeter on 1..128 distinct faces of a target block. Optional revision and square resolution in pixels (default 1024) for estimated texelsPerMeter. Assumes planar faces and ignores material tiling.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "uv_project",
+    "description": "World planar UVs for 1..128 distinct faces on one editable block. Optional revision guard. axis auto uses the dominant normal per face. x projects ZY, y projects XZ, z projects XY. tileSize metres per repeat (1). Optional world origin, rotation degrees CCW and offset [u,v] repeats. Use the same settings across neighboring blocks.",
+    "edit": true,
+    "ui": false
   },
   {
     "name": "vertex_bevel",
