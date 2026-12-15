@@ -20,7 +20,7 @@ try{
  assert.equal(context.scene,scene);assert(!context.playing);
  const first=async()=> (await call('level_inspect',{kind:'block',limit:1})).items[0];
  if(phase==='spawn'){
-   await call('spawn_set',{position:[400,1,400],snapToGround:true});
+   await call('spawn_set',{position:[0,1,0],snapToGround:true});
  }else if(phase==='undo'){
    const {id:target,position}=await first();
    await call('block_transform',{target,delta:[0,.25,0]});
