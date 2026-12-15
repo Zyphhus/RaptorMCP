@@ -1,6 +1,6 @@
-# RAPTOR MCP 0.8.0
+# RAPTOR MCP 0.9.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 130 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 142 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
 
 ## Using it
 
@@ -27,7 +27,38 @@ Pass the following as the `args` of `batch` in a scratch scene. Distances are me
 
 Batch accepts up to 32 scene edits. A target, parent or Logic ID may refer to a previous step's ID, including `$0.blocks.0.target`. Nested batches and queries are excluded. An error rolls back changes recorded through Unity Undo. File writes, generated assets and third-party side effects can survive Undo. The bridge does not explicitly save your scenes.
 
-## New in 0.8.0
+## New in 0.9.0
+
+### Automated Play Mode checks
+
+Enter Play Mode in a disposable local scene. Read catalog and verify the scene key. These commands can trigger game saves via gameplay. They do not rewind gameplay.
+
+1. Use play_player to check the CharacterController is grounded. Specify target for multiple controllers. The target selects the recording subject. Keyboard input goes to the game globally.
+2. Call play_test with the args below at normal game speed. This records movement and sends a sequence through a temporary Unity keyboard. It uses game bindings and sends no OS keystrokes.
+3. Poll play_input_status and play_report until both stop. Use play_check with `{"minJumps":1,"minLandings":1,"minRise":1,"grounded":true}`. Use play_logic to inspect live controls and moving objects. play_use taps the control in the player's view through RAPTOR's local host.
+
+```json
+{
+  "sequence": [
+    {"seconds":0.34,"keys":["D"]},
+    {"seconds":0.25,"keys":["W"]},
+    {"seconds":0.16,"keys":["W","Space"]},
+    {"seconds":1.4,"keys":["W"]},
+    {"seconds":0.25,"keys":[]}
+  ],
+  "settle":0.4
+}
+```
+
+Use play_record and play_stop for separate measurements. Use play_input and play_input_stop for input alone. play_cancel ends both. Supported keys are W, A, S, D, Space, LeftShift, LeftCtrl and E. The limit is 32 steps and 30 seconds total. Input uses wall time. Recording uses game time. A jump is a grounded-to-airborne upward transition. Blocked time requires side contact and little horizontal movement. External forces and teleports can affect these estimates.
+
+### Reproducing the movement test
+
+Use `node tests/play.mjs "<project>" "<scene key>" "<new report path>"` after entering Play Mode in the following dedicated test scene. The last argument is optional.
+
+At 90 fps use a +Z-facing QA Walker with a 1.8 m CharacterController, radius 0.35 m, centre Y 0.9, camera at 1.6 m and a 1.35 m jump. Start at the origin on a flat floor. Place a 0.5 m thick wall centred at Z 5. Set up a switch at [0,1.6,1.5] linked to a door at [6,1,1] with delta [2,0,0]. Place a trigger at [2,1,3] of size [3,3,5] linked to a lift at [10,0.25,0] with height 2. Use default control names and bindings. The project-specific walker and commercial assets are excluded.
+
+## Added in 0.8.0
 
 Inspect the active scene with atmosphere_inspect, sun_inventory, reflection_inventory and volume_inventory before changing lighting. The sun field identifies an explicit assignment. The effectiveSun field can still identify a directional light after the assignment is cleared. The following batch creates and assigns a directional light, sets a gradient ambient sky and enables linear fog. It changes scene settings. Run it in a scratch scene first.
 
@@ -165,7 +196,7 @@ Walk checks use a sampled floor ray and a capsule sweep between samples. The sup
 
 ## Another Unity project
 
-Tested on Windows with Unity 6000.7.0f1, URP, RAPTOR 1.1.0, Unity Pipeline 1.1.0, Newtonsoft JSON 3.2.2 and Node 26. Use a recent Node LTS supporting ECMAScript modules. The package declares Unity Pipeline, Render Pipelines Core 17.7.0 and JSON dependencies. You need Unity CLI and the RAPTOR assemblies including RaptorLogic.Core and Raptor.Logic.Editor with their original GUIDs. RAPTOR and any paid content are excluded.
+Tested on Windows with Unity 6000.7.0f1, URP, RAPTOR 1.1.0, Unity Pipeline 1.1.0, Newtonsoft JSON 3.2.2 and Node 26. Use a recent Node LTS supporting ECMAScript modules. The package declares Unity Pipeline, Render Pipelines Core 17.7.0, Input System 6.7.0 and JSON dependencies. You need Unity CLI and the RAPTOR assemblies including RaptorLogic.Core, Raptor.Logic.Runtime and Raptor.Logic.Editor with their original GUIDs. RAPTOR and any paid content are excluded.
 
 Keep this directory in a stable location. With RAPTOR imported under Assets/RAPTOR, run from PowerShell in this directory.
 

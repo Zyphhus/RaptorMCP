@@ -528,6 +528,78 @@
     "ui": false
   },
   {
+    "name": "play_cancel",
+    "description": "Stop both the current controller recording and virtual keyboard sequence. Does not rewind gameplay.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "play_check",
+    "description": "Evaluate a completed movement recording. Supply any of minDistance, maxDistance (horizontal path), minRise, maxDrop (metres), minJumps, minLandings, maxBlocked (seconds), grounded (final). Returns observed values and failures.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "play_input",
+    "description": "Play Mode only. Run 1..32 virtual keyboard steps in Unity. Each step has seconds (0.02..30) and keys (W,A,S,D,Space,LeftShift,LeftCtrl,E, or [] to release). Up to 30 seconds total. Drives current game bindings. Stops on scene changes or pause.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "play_input_status",
+    "description": "Read virtual keyboard progress and stop reason. Index is zero-based and elapsed is measured in real seconds.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "play_input_stop",
+    "description": "Release and remove this bridge's Unity test keyboard immediately. Leaves physical devices alone.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "play_logic",
+    "description": "Play Mode only. Read RAPTOR local host status and active-scene Logic objects with world poses. isOn, occupied and moving are null when the corresponding live capability is absent. Optional offset and limit 1..100.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "play_player",
+    "description": "Play Mode. Inspect active CharacterController position, velocity, grounded state and last movement collisions. Optional target defaults to the sole enabled controller.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "play_record",
+    "description": "Play Mode. Begin one controller capture in the active scene. Optional target and seconds of game time (0.25..60, default 5). Overwrites the previous completed report. Stops after 120 real seconds.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "play_report",
+    "description": "Play Mode. Read current or completed controller capture. Jumps are upward takeoffs. Blocked seconds estimate side collisions with little planar movement, not player intent. Reports up to 120 trace points.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "play_stop",
+    "description": "Play Mode. Stop the active capture and return its report. Leaves input and gameplay unchanged.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "play_test",
+    "description": "Start a movement recording and Unity virtual keyboard sequence together in unpaused Play Mode at normal time scale. Optional target controller and settle (0..5 seconds after input, default .4). Use play_report then play_check.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "play_use",
+    "description": "Play Mode only. Tap the local RAPTOR host use button once for the control in the player's view. Requires a running, unpaused local host. No hold duration or target override. Read play_logic afterward for state.",
+    "edit": false,
+    "ui": true
+  },
+  {
     "name": "prism_create",
     "description": "Create an editable solid convex polygon prism. points ordered [[x,z],...] 3..64 local metres without closing duplicate, height metres upward from position (world base anchor), optional Euler rotation, material, name, target model.",
     "edit": true,

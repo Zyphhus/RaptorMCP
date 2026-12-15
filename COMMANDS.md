@@ -4,7 +4,7 @@ Use projects to list open editors and catalog to get the active scene key. All t
 
 ## Verification on Unity 6000.7.0f1 and RAPTOR 1.1.0
 
-124 of 130 editor operations passed a live check across versions 0.1 through 0.8. Each result covers only the exercised case. The two MCP discovery tools are separate.
+136 of 142 editor operations passed a live check across versions 0.1 through 0.9. Each result covers only the exercised case. The two MCP discovery tools are separate.
 
 The 0.2 scratch scene covered a 27 m corridor route, a blocked sight line, PNG output, replacement of 54 material faces, an array of three props, block editing and Logic graph authoring. The original inventory matched after cleanup. Gameplay was not tested.
 
@@ -19,6 +19,8 @@ The 0.6 checks covered palette inspection, orientation-based painting, stale sel
 The 0.7 tests exercised native moving parts, graph compilation, link targets and blueprint export, application and detachment. Runtime movement and player interaction still require Play Mode.
 
 The 0.8 tests exercised scene lighting, fog rollback, skybox and sun assignment, reflection probe properties and shared volume profiles. Baked output and Play Mode visuals remain untested.
+
+The 0.9 tests exercised movement, jumping, collision, switch and trigger interactions, reports, checks and cancellation in a separate running project.
 
 | Tool | Effect | Live check | Usage |
 | --- | --- | --- | --- |
@@ -110,6 +112,18 @@ The 0.8 tests exercised scene lighting, fog rollback, skybox and sun assignment,
 | `mover_inspect` | Read | Passed | Read a moving part owner target, world start, world end, delta and collision hull count in Edit Mode. |
 | `object_bounds` | Read | Passed | World axis-aligned bounds in metres. For a RAPTOR block or model uses editable vertices including inactive child blocks. For other objects uses child mesh renderer bounds. |
 | `object_gap` | Read | Passed | Measure world axis-aligned bounds separation between target and other. Signed gap vector points toward other. Intersecting boxes do not prove mesh contact. Uses object_bounds sources. |
+| `play_cancel` | Play action | Passed | Stop both the current controller recording and virtual keyboard sequence. Does not rewind gameplay. |
+| `play_check` | Read | Passed | Evaluate a completed movement recording. Supply any of minDistance, maxDistance (horizontal path), minRise, maxDrop (metres), minJumps, minLandings, maxBlocked (seconds), grounded (final). Returns observed values and failures. |
+| `play_input` | Play action | Passed | Play Mode only. Run 1..32 virtual keyboard steps in Unity. Each step has seconds (0.02..30) and keys (W,A,S,D,Space,LeftShift,LeftCtrl,E, or [] to release). Up to 30 seconds total. Drives current game bindings. Stops on scene changes or pause. |
+| `play_input_status` | Read | Passed | Read virtual keyboard progress and stop reason. Index is zero-based and elapsed is measured in real seconds. |
+| `play_input_stop` | Play action | Passed | Release and remove this bridge's Unity test keyboard immediately. Leaves physical devices alone. |
+| `play_logic` | Read | Passed | Play Mode only. Read RAPTOR local host status and active-scene Logic objects with world poses. isOn, occupied and moving are null when the corresponding live capability is absent. Optional offset and limit 1..100. |
+| `play_player` | Read | Passed | Play Mode. Inspect active CharacterController position, velocity, grounded state and last movement collisions. Optional target defaults to the sole enabled controller. |
+| `play_record` | Play action | Passed | Play Mode. Begin one controller capture in the active scene. Optional target and seconds of game time (0.25..60, default 5). Overwrites the previous completed report. Stops after 120 real seconds. |
+| `play_report` | Read | Passed | Play Mode. Read current or completed controller capture. Jumps are upward takeoffs. Blocked seconds estimate side collisions with little planar movement, not player intent. Reports up to 120 trace points. |
+| `play_stop` | Play action | Passed | Play Mode. Stop the active capture and return its report. Leaves input and gameplay unchanged. |
+| `play_test` | Play action | Passed | Start a movement recording and Unity virtual keyboard sequence together in unpaused Play Mode at normal time scale. Optional target controller and settle (0..5 seconds after input, default .4). Use play_report then play_check. |
+| `play_use` | Play action | Passed | Play Mode only. Tap the local RAPTOR host use button once for the control in the player's view. Requires a running, unpaused local host. No hold duration or target override. Read play_logic afterward for state. |
 | `prism_create` | Edit | Passed | Create an editable solid convex polygon prism. points ordered [[x,z],...] 3..64 local metres without closing duplicate, height metres upward from position (world base anchor), optional Euler rotation, material, name, target model. |
 | `prop_array` | Edit | Passed | Place count (1–64) linked prefabs along world step [x,y,z] from position. Supply path, optional rotation, yawStep degrees per item, scale, target parent, staticProp. |
 | `prop_catalog` | Read | Passed | List available placeable prefab/model assets. Optional search (path substring), offset, limit (max 500). |

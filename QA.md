@@ -38,3 +38,9 @@ A standalone graph exported into a new temporary blueprint. A second export to t
 ## Lighting and atmosphere in 0.8
 
 The original map's serialized RenderSettings hash matched before and after both additive-scene runs. An intentionally invalid ambient mode rolled back the preceding fog edit. The first run exposed a difference between the explicit sun slot and the effective light returned by Unity. The second run verified that clearing the slot left the directional light enabled and eligible for automatic selection. Scene sun and skybox assignment, gradient ambient colors, linear fog, probe resolution and box projection, profile inspection and volume blending settings passed. Invalid fog ranges, probe resolutions and volume weights were refused. The temporary skybox material was removed. No bake or Play Mode rendering test ran.
+
+## Runtime tests in 0.9
+
+A separate headless Unity editor used copies of PlaygroundWalker and WalkerMenu in a disposable scene. RAPTOR surface-cache rendering logged a missing compute kernel under the null graphics device. Movement and Logic tests ran independently of rendering. The test used a 90 fps cap to avoid unusually small physics displacements in headless mode.
+
+Initially, queued input reached the unfocused editor but the player did not move. The bridge now changes the virtual keyboard state in the game input update. Both subsequent runs recorded one jump, a rise of approximately 1.35 metres, a landing, and approximately 0.8 seconds of wall contact with little movement. The repeated MCP run measured 6.10 metres of horizontal path length. The native switch moved the door two metres. Walking into the trigger raised the platform two metres. A deliberately impossible jump assertion returned false. Manual stop and cancellation released the temporary keyboard. These results apply to the test scene. They do not establish performance, rendering quality or collision coverage on the user's map.

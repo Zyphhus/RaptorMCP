@@ -24,7 +24,7 @@ namespace RaptorMcp
             internal Func<JObject,object> execute;
         }
         static readonly SortedDictionary<string,Entry> Tools = new(StringComparer.Ordinal);
-        static readonly HashSet<string> UI = new() {"suite_open","suite_select","suite_frame","suite_view","checkpoint_create"};
+        static readonly HashSet<string> UI = new() {"suite_open","suite_select","suite_frame","suite_view","checkpoint_create","play_record","play_stop","play_use","play_input","play_input_stop","play_test","play_cancel"};
         static partial void RegisterAdvancedGeometry();
         static partial void RegisterVisuals();
         static partial void RegisterLogicWrites();
@@ -54,6 +54,7 @@ namespace RaptorMcp
             RegisterCurves();
             RegisterCheckpoints();
             RegisterPalette();
+            RegisterPlayTests();
             RegisterAtmosphere();
             RegisterSunTools();
             RegisterVolumeTools();
@@ -81,7 +82,7 @@ namespace RaptorMcp
         {
             Scene s=SceneManager.GetActiveScene();
             return new {
-                version="0.8.0", project=Directory.GetParent(Application.dataPath).FullName,
+                version="0.9.0", project=Directory.GetParent(Application.dataPath).FullName,
                 scene=SceneKey(s), dirty=s.isDirty, playing=Application.isPlaying,
                 unity=Application.unityVersion, toolCount=Tools.Count
             };
@@ -116,7 +117,14 @@ namespace RaptorMcp
                 if (!Tools.TryGetValue(tool,out var entry)) throw new ArgumentException("Unknown operation: "+tool);
                 if (write != (entry.edit||UI.Contains(tool))) throw new ArgumentException("Wrong command mode. Check raptor catalog.");
                 Scene scene=SceneManager.GetActiveScene();
-                if (write)
+                bool runtime=tool.StartsWith("play_",StringComparison.Ordinal);
+                if(runtime)
+                {
+                    if(!Application.isPlaying||!EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating)
+                        throw new InvalidOperationException("Requires an active Play Mode session.");
+                    if(write && SceneKey(scene)!=expected)throw new ArgumentException("Active scene changed. Read catalog again.");
+                }
+                else if (write)
                 {
                     if (SceneKey(scene)!=expected) throw new ArgumentException("Active scene changed. Read catalog again.");
                     if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling ||
