@@ -16,7 +16,7 @@ namespace RaptorMcp
                     && h.normal.y>.99f && Mathf.Abs(h.point.y-p.y)<.015f);
         }
 
-        static object BuildingCheck(Vector3 p,int n,bool furnish)
+        static object BuildingCheck(Vector3 p,int n,bool furnish,ArchitectureSpec extension=null)
         {
             int lanes=0,treads=0;
             var scene=SceneManager.GetActiveScene();
@@ -35,10 +35,18 @@ namespace RaptorMcp
                     new Vector3(4.5f,0,-4.6f),new Vector3(-2,0,-4.6f),new Vector3(-2,0,4.6f),
                     new Vector3(4.5f,0,4.6f),new Vector3(1.6f,0,4.6f),new Vector3(1.6f,0,-4.6f));
                 if(!(bool)hall["clear"])return new {clear=false,level=i+1,hall};
-                if(i==0&&!furnish)
+                if(i==(extension?.ground??0)&&!furnish)
                 {
                     var entrance=Walk(Vector3.back*5.9f,Vector3.back*4.6f);
                     if(!(bool)entrance["clear"])return new {clear=false,level=i+1,entrance};
+                }
+                if(extension!=null && i==extension.ground)
+                {
+                    foreach(int sign in extension.Wings)
+                    {
+                        var wing=Walk(new Vector3(-2,0,sign*4.6f),new Vector3(-5,0,sign*4.2f),new Vector3(-13,0,sign*4.2f));
+                        if(!(bool)wing["clear"])return new {clear=false,level=i+1,sign,wing};
+                    }
                 }
                 if(i+1>=n)continue;
                 // A walking sphere would clip the next riser on each tread.
@@ -55,6 +63,8 @@ namespace RaptorMcp
                     if(j>=0 && j<16)treads++;
                 }
             }
+            if(extension!=null)return new {clear=true,lanes,treads,storeys=extension.above,wings=extension.Wings.Length,
+                basement=extension.ground==1,roofAccess=extension.roof,rise=.2f,run=.4f};
             return new {clear=true,lanes,treads,storeys=n,rise=.2f,run=.4f};
         }
     }

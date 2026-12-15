@@ -90,3 +90,17 @@ Exploratory tests caught a native four-edge bridge failure and a creation-event 
 The scratch editor also exercised Undo and Redo, a paired grid adjustment with restoration, the menu for opening the editor, physics preview and settlement, creation and reloading of a local editable prefab, mesh export, and scene copy recovery. The 130 action IDs resolved to registered menus or shortcuts. The action tests checked dispatch of grid commands and opening the editor. Destructive maintenance was refused without acknowledgment. Dispatch did not verify every possible resulting editor state.
 
 PowerShell and MCP project recovery tests used synthetic files. Tests covered restored content, refusal of existing output, missing confirmation, invalid names, traversal and damaged files. No real project archive, maintenance, scene write or Play Mode run was performed on the live project. All write tests used isolated fixtures.
+## 1.4.0 verification
+
+Unity 6000.7.0f1 and RAPTOR 1.1.0 on Windows. The live catalog contains 240 Unity operations, plus four server tools. The main project stayed in Edit Mode with its unsaved scene open. The live smoke test passed 26 checks, including catalog-backed reads and rejected writes with missing or stale scene context. Inventory comparisons cover the fields exposed by level_inspect.
+
+The isolated project used temporary additive scenes for 37 suites with 137 passing checks per round. These tests went through MCP schemas and actual Unity handlers using a scratch transport for speed. The release omits that transport. Separate checks used the production Unity CLI, including history comparison from a fresh client, maintenance guards and the live smoke test.
+
+- Architecture tests covered a U courtyard, basement, connected wings, roof access, a blocked wing door, an L plan and a below-grade obstruction. A simple linked cube prefab exercised layout rejection, alternative slots and an open aisle. Other prefab types and generated building gameplay need separate testing.
+- Review tests covered four views, image measurements, budget warnings, duplicate locations, a blocked shortcut, a detour and lateral door clearance. Pixel warnings are heuristics. Rendering estimates do not measure frame time.
+- Three consecutive Play Mode trials passed movement, switch, door, lift, trigger, interruption, route completion, one recovery jump at a wall, stuck detection, cancellation and release. An earlier three-point path intermittently stalled close to the switch. The final test uses a fourth waypoint around it. The controller follows provided legs and cannot automatically navigate every obstacle. The fixture used PlaygroundWalker and a CharacterController in the scratch project.
+- History tests covered capture, movement, repeat guards and comparison. A new MCP client compared a saved-scene capture with zero changes. History is local, with no scene restoration.
+- Displacement tests checked invalid inputs, perimeter locks, falloff, stale revisions and rebuilding. A dedicated PNG and material exercised tiling, stale tokens and overwrite refusal. Tests caught a numeric patch schema mismatch. After Unity warned about enumerating assemblies, direct provider lookup passed an installed-provider check.
+- Maintenance preview, confirmation refusal, stale token refusal and an empty sync ran in a single-scene scratch project. No obsolete files were deleted, no actual component changes were synchronized and no repair operation was performed. Cleanup can require a native confirmation dialog.
+
+

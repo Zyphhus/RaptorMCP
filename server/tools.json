@@ -6,6 +6,24 @@
     "ui": false
   },
   {
+    "name": "architecture_build",
+    "description": "Create editable building using architecture_plan specification and token. Optional material, floorMaterial, wallMaterial and furnitureMaterial. Refuses occupied volumes and rolls back failed probes. Ground-floor centre position, footprint L or U (default L), 1..4 above-ground storeys (default 2), optional basement and roofAccess booleans, style mixed/workshop/lounge/empty. West wings extend 8 m. Clear the basement volume before building.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "architecture_plan",
+    "description": "Preview connected buildings with optional basement and walkable parapet roof. Ground-floor centre position, footprint L or U (default L), 1..4 above-ground storeys (default 2), optional basement and roofAccess booleans, style mixed/workshop/lounge/empty. West wings extend 8 m. Clear the basement volume before building.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "architecture_verify",
+    "description": "Probe the original specification in Edit Mode for supported, clear stair treads, entrances, wing lanes and roof access. Does not verify rail integrity or excavate terrain. Ground-floor centre position, footprint L or U (default L), 1..4 above-ground storeys (default 2), optional basement and roofAccess booleans, style mixed/workshop/lounge/empty. West wings extend 8 m. Clear the basement volume before building.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "atmosphere_inspect",
     "description": "Read active scene fog, ambient colors, ambient intensity, skybox material and assigned sun and effectiveSun. Colors are #RRGGBB.",
     "edit": false,
@@ -330,6 +348,18 @@
     "ui": false
   },
   {
+    "name": "face_displace",
+    "description": "Displace editable cage vertices along the local face normal. Rebuild the model afterward. Supply target, revision, planar quad face and an interior grid vertex from block_geometry, signed amplitude and positive radius in local metres. Smooth radial falloff holds the perimeter fixed. One pass per flat patch. Amplitude limited to 75% of the shortest patch edge.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "face_displace_preview",
+    "description": "Calculate displacement without changing the block. Supply target, revision, planar quad face and an interior grid vertex from block_geometry, signed amplitude and positive radius in local metres. Smooth radial falloff holds the perimeter fixed. One pass per flat patch. Amplitude limited to 75% of the shortest patch edge.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "face_extract",
     "description": "Copy one face of a standalone target into an editable sibling block in place. Pass face index and optional revision, name and detach flag. Default detach=false leaves overlapping polygons until moved. detach=true opens the original at an interior face. Requery geometry.",
     "edit": true,
@@ -456,6 +486,30 @@
     "ui": false
   },
   {
+    "name": "history_capture",
+    "description": "Record a labeled inventory fingerprint for the active scene across sessions. Requires name. No scene file or recovery data is written.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "history_compare",
+    "description": "Compare current scene with a capture id from history_list. Tracks hierarchy, active state, transforms, component types, mesh revisions, material assignments and lights. Optional limit 1..100.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "history_list",
+    "description": "Recent successful connector changes and named captures in UserSettings/RaptorMcpHistory. Optional limit (1..100), offset. Includes repeatable command for this session.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "history_repeat",
+    "description": "Repeat the last eligible MCP edit on an explicitly named target in this scene. Pass the exact tool name as action and confirm=true. Not arbitrary history replay.",
+    "edit": false,
+    "ui": true
+  },
+  {
     "name": "hole_fill",
     "description": "Cap a boundary loop containing edge using the adjacent material and native grid UVs. Use target and optional revision from block_geometry. Edge IDs are pairs of vertex indices. Requery after edits.",
     "edit": true,
@@ -477,6 +531,18 @@
     "name": "hotspot_fit",
     "description": "Fit one sheet patch to a face or each of faces independently using current UV bounds. Pass guid, patch (zero-based), target, face or faces and optional revision. Writes static UVs without procedural locks.",
     "edit": true,
+    "ui": false
+  },
+  {
+    "name": "hotspot_tile_build",
+    "description": "Repeat hotspot_tile_plan fields with token and confirm=true. Creates new sheet, material and native tiled companion assets outside Undo. No replacement or source sheet edits. Failed writes may leave partial files.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "hotspot_tile_plan",
+    "description": "Preview native tiling for one rectangular sheet patch using guid, zero-based patch and fresh name. Output uses a new isolated master sheet and material in Assets/RaptorTiles.",
+    "edit": false,
     "ui": false
   },
   {
@@ -510,6 +576,18 @@
     "ui": false
   },
   {
+    "name": "level_connections",
+    "description": "Check consecutive world feet points (2..12) for traversability. Checks a direct capsule walk then searches same-storey detours for blocked segments. Optional spacing for detours, margin, radius, height, maxStep, maxDrop and maxSlope.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "level_cost",
+    "description": "Estimate active scene rendering cost. Lists heaviest meshes, duplicate placements, material slots and real-time shadow lights. Optional target subtree, limit 1..50, triangleBudget, shadowBudget. Estimates, not profiler timings.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "level_grid",
     "description": "Map standing clearance around position [x,y,z] in rows toward +Z, columns toward +X. Odd side 1..41 (default 11), spacing .5. Same floor settings as level_walk. No connectivity test.",
     "edit": false,
@@ -524,6 +602,12 @@
   {
     "name": "level_preview",
     "description": "PNG preview of the active scene. Optional target ID/path frames its rendered subtree in context, view iso/top/front/side (orthographic); position [x,y,z] instead uses perspective and optional lookAt [x,y,z] and vertical fov 20–110. Width and height keys width,height 64–1024. studio bool defaults to true for inspection lights. Requires graphics and built meshes.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "level_review",
+    "description": "Render four views with automatic pixel checks for blank, dark, clipped highlights and magenta. Includes missing material and mesh overlap diagnostics. Optional target, studio, width and height. Returns annotated JSON and PNG.",
     "edit": false,
     "ui": false
   },
@@ -816,6 +900,18 @@
     "ui": false
   },
   {
+    "name": "maintenance_plan",
+    "description": "Preview candidate paths for obsolete-file cleanup, tiling repair and component sync. No writes. Review targets and obtain approval before running.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "maintenance_run",
+    "description": "Pass action cleanup, tiles or sync with the current maintenance_plan token, acknowledge equal to action and confirm=true. Confine to one scene. Cleanup opens RAPTOR's own confirmation dialog. Project writes outside Undo.",
+    "edit": false,
+    "ui": true
+  },
+  {
     "name": "material_apply",
     "description": "Apply the exact target and mappings from material_plan with its token. Swaps use original assignments. Rejects stale plans. Rebuilds with Undo.",
     "edit": true,
@@ -906,6 +1002,12 @@
     "ui": false
   },
   {
+    "name": "passage_check",
+    "description": "Sweep the player through a doorway between two feet positions from and to, then test lateral lanes across width (0.1..6 metres). Returns first obstructions, passable lane offsets and walkable span. Uses level_walk player dimensions.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "play_cancel",
     "description": "Stop both the current controller recording and virtual keyboard sequence. Does not rewind gameplay.",
     "edit": false,
@@ -960,6 +1062,18 @@
     "ui": false
   },
   {
+    "name": "play_route",
+    "description": "In unpaused Play Mode, follow 2..128 world feet points using live CharacterController feedback and virtual WASD. Starts at current position. Optional target, seconds (1..30 default 15), tolerance (.15..1 m default .45), stuckSeconds (.4..5 default 1.2), jumpAt (zero-based destination index for a required jump), autoJump (one recovery attempt per stalled leg). Assumes standard controls and player-relative movement. Use play_route_status, play_report or play_cancel.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "play_route_status",
+    "description": "Inspect current or latest autonomous route on the bridge keyboard. Reports passed, reason, last position, current destination and progress, jump attempts and measured jumps. Starting another keyboard run replaces it.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "play_stop",
     "description": "Play Mode. Stop the active capture and return its report. Leaves input and gameplay unchanged.",
     "edit": false,
@@ -1008,6 +1122,18 @@
     "ui": false
   },
   {
+    "name": "props_build",
+    "description": "Repeat props_plan specification with token to place linked instances. Reject changed or insufficient layouts. Supply a static mesh prefab or imported model path and position at floor centre. Width across X (4..30), length along Z (3..30), count 1..32. Keeps a 1.4 m Z aisle. Assumes local +Z faces forward. Supports box and mesh colliders.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "props_plan",
+    "description": "Preview inward-facing linked props along a zone's sides. Check floor samples, existing obstacles and fit. Supply a static mesh prefab or imported model path and position at floor centre. Width across X (4..30), length along Z (3..30), count 1..32. Keeps a 1.4 m Z aisle. Assumes local +Z faces forward. Supports box and mesh colliders.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "query_batch",
     "description": "Run 1..12 read-only steps {tool,args} in order on the same active scene. No previews, edits, UI or nesting.",
     "edit": false,
@@ -1034,6 +1160,12 @@
   {
     "name": "reflection_inventory",
     "description": "List active-scene reflection probes, including inactive objects. Optional search by path, offset and limit. Shows texture assignment and influence volume, not bake freshness.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "render_preview_state",
+    "description": "Inspect installed RAPTOR preview provider, viewport preview status and current post-processing toggles without creating a renderer.",
     "edit": false,
     "ui": false
   },

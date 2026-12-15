@@ -36,7 +36,7 @@ Editor/Core/RaptorCredits.cs,27,0,0
 Editor/Core/RaptorDataFolderRow.cs,0,0,0
 Editor/Core/RaptorDrawBounds.cs,0,0,0
 Editor/Core/RaptorFonts.cs,0,0,0
-Editor/Core/RaptorHotspotApi.cs,15,2,0
+Editor/Core/RaptorHotspotApi.cs,15,4,0
 Editor/Core/RaptorLibrary.cs,41,0,0
 Editor/Core/RaptorLibraryEdits.cs,0,0,0
 Editor/Core/RaptorLibrarySettings.cs,0,0,0

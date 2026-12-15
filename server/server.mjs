@@ -25,7 +25,7 @@ function describe(t) {
   if(properties.args?.required.length||properties.args?.oneOf)required.push('args');
   return { name:t.name,description:t.description,
     inputSchema:{type:'object',properties,additionalProperties:false,required},
-    annotations:{readOnlyHint:!write,destructiveHint:!!t.edit||["suite_grid_step","hotspot_create","suite_action", "suite_history", "model_export", "scene_snapshot", "scene_recover", "model_save_as", "light_bake_start", "light_bake_cancel"].includes(t.name),openWorldHint:false} };
+    annotations:{readOnlyHint:!write,destructiveHint:!!t.edit||["maintenance_run","hotspot_tile_build","history_repeat","play_route","suite_grid_step","hotspot_create","suite_action", "suite_history", "model_export", "scene_snapshot", "scene_recover", "model_save_as", "light_bake_start", "light_bake_cancel"].includes(t.name),openWorldHint:false} };
 }
 function fail(code,message){ throw Object.assign(new Error(message),{code}); }
 async function route(method,p={}) {
@@ -33,7 +33,7 @@ async function route(method,p={}) {
   switch(method) {
     case 'initialize': return {
       protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(p.protocolVersion)?p.protocolVersion:'2025-06-18',
-      serverInfo:{name:'raptor',version:'1.3.0'},capabilities:{tools:{}},
+      serverInfo:{name:'raptor',version:'1.4.0'},capabilities:{tools:{}},
       instructions:'Use catalog, then level_inspect. Wrap operation fields in args. Pass exact project and scene for edits. Use model_rebuild after block edits and check level_validate. Do not auto-save scenes.'};
     case 'ping': return {};
     case 'tools/list': return {tools:[...registry.values()].map(describe)};
@@ -53,12 +53,12 @@ async function route(method,p={}) {
         if(t.name==='batch'||t.name==='query_batch')for(const step of input.args.steps){
           const entry=registry.get(step.tool);
           const valid=t.name==='batch'?entry?.edit&&!['batch','blueprint_create'].includes(step.tool):
-            entry&&!entry.offline&&!entry.edit&&!entry.ui&&!['catalog','projects','query_batch','level_preview','level_views'].includes(step.tool);
+            entry&&!entry.offline&&!entry.edit&&!entry.ui&&!['catalog','projects','query_batch','level_preview','level_views','level_review'].includes(step.tool);
           if(!valid)throw Error('Invalid '+t.name+' step '+step.tool);
           validate(parameters(step.tool),step.args??{},step.tool);
         }
         const data=t.name==='projects' ? await instances() : await invoke(t,input);
-        if(['level_views','level_preview'].includes(t.name) && data.result?.pngBase64) {
+        if(['level_views','level_preview','level_review'].includes(t.name) && data.result?.pngBase64) {
           const {pngBase64,...info}=data.result;
           return {content:[{type:'text',text:JSON.stringify({context:data.context,result:info})},
             {type:'image',mimeType:'image/png',data:pngBase64}]};
@@ -84,5 +84,6 @@ for await (const line of lines) {
     send({id,result});
   } catch(e) {send({id,error:{code:e instanceof SyntaxError?-32700:e.code??-32603,message:e.message}});}
 }
+
 
 

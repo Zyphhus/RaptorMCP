@@ -1,6 +1,16 @@
-# RAPTOR MCP 1.3.0
+# RAPTOR MCP 1.4.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 218 Unity commands, two discovery tools and two offline recovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 240 Unity commands, two discovery tools and two offline recovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+
+## New in 1.4.0
+
+- In Play Mode, use play_route and play_route_status to follow waypoints with a compatible controller. Check jumps, landings and stalled movement. Use a disposable test scene.
+- Plan L or U buildings with architecture_plan, then use architecture_build and architecture_verify. Each supports a fixed family of connected wings with optional basement and roof access. Clear space below ground first.
+- Use props_plan and props_build with a linked prefab. Review floor support, occupied slots and the central aisle before committing.
+- Use level_connections for short routes and passage_check for doorway clearance. These local probes cannot establish that an entire map is playable.
+- Use level_review for four rendered views and warnings about image exposure, missing materials and overlaps. Use level_cost for mesh and material estimates. Verify performance separately in the Unity Profiler.
+- Call history_capture before editing, then history_list and history_compare. Local fingerprints in UserSettings/RaptorMcpHistory survive client restarts. They cannot restore scene contents. Use project_backup for recovery. history_repeat requires an eligible edit in the current session.
+- Preview displacement and new tiling assets before applying them. Use render_preview_state for inspection. Maintenance requires a fresh plan token, matching acknowledgment and confirmation. Project writes can bypass Undo. Review candidates and back up first.
 
 ## New in 1.3.0
 

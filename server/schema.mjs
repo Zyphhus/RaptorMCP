@@ -329,6 +329,135 @@ const expansion={
  "scene_recover": {
   "fields": "name confirm",
   "required": "name confirm"
+ },
+ "architecture_plan": {
+  "fields": "position storeys footprint basement roofAccess style",
+  "required": "position",
+  "types": {
+   "storeys": "integer",
+   "basement": "boolean",
+   "roofAccess": "boolean"
+  }
+ },
+ "architecture_build": {
+  "fields": "position storeys footprint basement roofAccess style token material floorMaterial wallMaterial furnitureMaterial",
+  "required": "position token",
+  "types": {
+   "storeys": "integer",
+   "basement": "boolean",
+   "roofAccess": "boolean"
+  }
+ },
+ "architecture_verify": {
+  "fields": "position storeys footprint basement roofAccess style",
+  "required": "position",
+  "types": {
+   "storeys": "integer",
+   "basement": "boolean",
+   "roofAccess": "boolean"
+  }
+ },
+ "play_route": {
+  "fields": "target points seconds tolerance stuckSeconds jumpAt autoJump",
+  "required": "points",
+  "types": {
+   "tolerance": "number",
+   "stuckSeconds": "number",
+   "autoJump": "boolean",
+   "jumpAt": "integer"
+  }
+ },
+ "play_route_status": {
+  "fields": "",
+  "required": ""
+ },
+ "face_displace": {
+  "fields": "target revision face vertex amplitude radius",
+  "required": "target revision face vertex amplitude radius",
+  "types": {
+   "amplitude": "number"
+  }
+ },
+ "face_displace_preview": {
+  "fields": "target revision face vertex amplitude radius",
+  "required": "target revision face vertex amplitude radius",
+  "types": {
+   "amplitude": "number"
+  }
+ },
+ "props_plan": {
+  "fields": "position path width length count",
+  "required": "position path"
+ },
+ "props_build": {
+  "fields": "position path width length count token",
+  "required": "position path token"
+ },
+ "level_cost": {
+  "fields": "target limit triangleBudget shadowBudget",
+  "required": "",
+  "types": {
+   "triangleBudget": "integer",
+   "shadowBudget": "integer"
+  }
+ },
+ "level_review": {
+  "fields": "target width height studio limit triangleBudget shadowBudget",
+  "required": "",
+  "types": {
+   "width": "integer",
+   "height": "integer",
+   "triangleBudget": "integer",
+   "shadowBudget": "integer"
+  }
+ },
+ "level_connections": {
+  "fields": "points spacing margin radius height maxDrop maxStep maxSlope",
+  "required": "points",
+  "types": {}
+ },
+ "passage_check": {
+  "fields": "from to width radius height maxDrop maxStep maxSlope",
+  "required": "from to",
+  "types": {}
+ },
+ "history_list": {
+  "fields": "offset limit",
+  "required": ""
+ },
+ "history_compare": {
+  "fields": "id limit",
+  "required": "id"
+ },
+ "history_capture": {
+  "fields": "name",
+  "required": "name"
+ },
+ "history_repeat": {
+  "fields": "target action confirm revision",
+  "required": "target action confirm"
+ },
+ "maintenance_plan": {
+  "fields": "",
+  "required": ""
+ },
+ "maintenance_run": {
+  "fields": "action token confirm acknowledge",
+  "required": "action token confirm acknowledge"
+ },
+ "render_preview_state": {
+  "fields": "",
+  "required": ""
+ },
+ "hotspot_tile_plan": {
+  "types":{"patch":"integer"},
+  "fields": "guid patch name",
+  "required": "guid patch name"
+ },
+ "hotspot_tile_build": {
+  "types":{"patch":"integer"},
+  "fields": "guid patch name token confirm",
+  "required": "guid patch name token confirm"
  }
 };
 for(const [name,t] of Object.entries(expansion)){ fields[name]=t.fields; if(t.required)required[name]=t.required; }

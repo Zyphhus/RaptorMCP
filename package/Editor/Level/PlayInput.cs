@@ -28,6 +28,7 @@ namespace RaptorMcp
             internal int index=-1;
             internal string reason="running";
             internal bool active,missedStep;
+            internal AutoPath route;
             internal double Duration=>ends[ends.Length-1];
         }
 
@@ -106,6 +107,7 @@ namespace RaptorMcp
             else if(EditorApplication.isPaused)EndKeyboardRun("paused");
             else if(run.scene!=SceneManager.GetActiveScene())EndKeyboardRun("scene changed");
             else if(!run.device.added || !run.device.enabled)EndKeyboardRun("device unavailable");
+            else if(run.route?.result!=null)EndKeyboardRun(run.route.result);
             else if(run.index==run.keys.Length)EndKeyboardRun(run.missedStep?"missed input step":"completed");
             else if(EditorApplication.timeSinceStartup-run.created>run.Duration+5)EndKeyboardRun("input update timeout");
         }
@@ -120,6 +122,19 @@ namespace RaptorMcp
             double now=EditorApplication.timeSinceStartup;
             if(run.started<0)run.started=now;
             run.elapsed=Math.Min(run.Duration,Math.Max(0,now-run.started));
+            if(run.route!=null)
+            {
+                if(run.route.result!=null)return;
+                run.index=0;
+                run.device.MakeCurrent();
+                try{InputState.Change(run.device,SteerPath(run));}
+                catch(Exception e)
+                {
+                    run.route.result="input error: "+e.GetBaseException().Message;
+                    InputState.Change(run.device,new KeyboardState());
+                }
+                return;
+            }
             int next=0;
             while(next<run.keys.Length && run.elapsed>=run.ends[next])next++;
             if(next>run.index+1)run.missedStep=true;
@@ -135,8 +150,11 @@ namespace RaptorMcp
             if(run?.active!=true)return;
             run.active=false;
             run.reason=reason;
-            if(activeCapture?.input==run && activeCapture.reason==null && reason!="completed")
-                EndCapture(reason=="cancelled"?reason:"input "+reason);
+            if(activeCapture?.input==run && activeCapture.reason==null)
+            {
+                if(reason!="completed")EndCapture(reason=="cancelled"?reason:"input "+reason);
+                else if(run.route!=null)EndCapture("complete");
+            }
             InputSystem.onAfterUpdate-=DriveTestKeyboard;
             EditorApplication.update-=WatchTestKeyboard;
             AssemblyReloadEvents.beforeAssemblyReload-=KeyboardReload;

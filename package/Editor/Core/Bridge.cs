@@ -24,7 +24,7 @@ namespace RaptorMcp
             internal Func<JObject,object> execute;
         }
         static readonly SortedDictionary<string,Entry> Tools = new(StringComparer.Ordinal);
-        static readonly HashSet<string> UI = new() {"suite_grid_step", "hotspot_create", "suite_action", "suite_history", "model_export", "scene_snapshot", "scene_recover", "model_save_as","light_bake_start","light_bake_cancel","suite_open","suite_select","suite_frame","suite_view","checkpoint_create","play_record","play_stop","play_use","play_input","play_input_stop","play_test","play_cancel"};
+        static readonly HashSet<string> UI = new() {"maintenance_run", "hotspot_tile_build", "play_route", "history_capture", "history_repeat","suite_grid_step", "hotspot_create", "suite_action", "suite_history", "model_export", "scene_snapshot", "scene_recover", "model_save_as","light_bake_start","light_bake_cancel","suite_open","suite_select","suite_frame","suite_view","checkpoint_create","play_record","play_stop","play_use","play_input","play_input_stop","play_test","play_cancel"};
         static partial void RegisterAdvancedGeometry();
         static partial void RegisterVisuals();
         static partial void RegisterLogicWrites();
@@ -94,6 +94,13 @@ namespace RaptorMcp
             RegisterArchAll();
             RegisterOriginAll();
             RegisterExports();
+            RegisterArchitecture14();
+            RegisterProps14();
+            RegisterAutoplay14();
+            RegisterReview14();
+            RegisterProviders14();
+            RegisterDisplace14();
+            RegisterHistory14();
         }
         static void Add(string name, string description, bool edit, Func<JObject,object> handler)
             => Tools.Add(name, new Entry { description=description, edit=edit, execute=handler });
@@ -105,7 +112,7 @@ namespace RaptorMcp
         {
             Scene s=SceneManager.GetActiveScene();
             return new {
-                version="1.3.0", project=Directory.GetParent(Application.dataPath).FullName,
+                version="1.4.0", project=Directory.GetParent(Application.dataPath).FullName,
                 scene=SceneKey(s), dirty=s.isDirty, playing=Application.isPlaying,
                 unity=Application.unityVersion, toolCount=Tools.Count
             };
@@ -157,6 +164,7 @@ namespace RaptorMcp
                 if (payload.Length>200000) throw new ArgumentException("Payload too large");
                 var args=JObject.Parse(payload);
                 var result=entry.edit && tool!="blueprint_create" ? Grouped(tool,scene,()=>entry.execute(args)) : entry.execute(args);
+                AfterOperation(tool,args);
                 cmd.Result.Write(new {context=Context(), result});
                 return ExitCode.Success;
             }
