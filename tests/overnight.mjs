@@ -1,4 +1,5 @@
 // Windows-only unattended QA. No Codex, network calls or writes to other projects.
+import {review} from './overnight-report.mjs';
 import {spawn,execFileSync} from 'node:child_process';
 import {setTimeout as wait} from 'node:timers/promises';
 import fs from 'node:fs';
@@ -159,8 +160,16 @@ finally{
      ownsEditor();await exitPlay();
      evaluate('if(EditorApplication.isPlaying)throw new System.Exception();');
      cli(['command','--pid',String(pid),'editor','quit','--discard']);
+     const until=Date.now()+60000;
+     while(alive()&&Date.now()<until)await wait(500);
+     if(alive())throw Error('Editor still running after 60 seconds. Shutdown log may be incomplete.');
    }
  }catch(e){log('cleanup warning',{error:e.message});}
+ state.stopReason=state.status==='halted'?'halted':fs.existsSync(file('STOP'))?'stop file':'deadline';
+ try{
+   state.review=await review(out);
+   if(state.review.warnings.length && state.status==='finished')state.status='finished with warnings';
+ }catch(e){state.reviewError=e.message;if(state.status==='finished')state.status='finished with warnings';}
  state.phase='done';log('end');
  fs.writeFileSync(file('summary.json'),JSON.stringify(state,null,2));
 }
