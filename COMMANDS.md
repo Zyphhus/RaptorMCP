@@ -4,7 +4,7 @@ Use projects to list open editors and catalog to get the active scene key. All t
 
 ## Verification on Unity 6000.7.0f1 and RAPTOR 1.1.0
 
-136 of 142 editor operations passed a live check across versions 0.1 through 0.9. Each result covers only the exercised case. The two MCP discovery tools are separate.
+140 of 146 editor operations passed a live check across versions 0.1 through 1.0. Each result covers only the exercised case. The two MCP discovery tools are separate.
 
 The 0.2 scratch scene covered a 27 m corridor route, a blocked sight line, PNG output, replacement of 54 material faces, an array of three props, block editing and Logic graph authoring. The original inventory matched after cleanup. Gameplay was not tested.
 
@@ -21,6 +21,8 @@ The 0.7 tests exercised native moving parts, graph compilation, link targets and
 The 0.8 tests exercised scene lighting, fog rollback, skybox and sun assignment, reflection probe properties and shared volume profiles. Baked output and Play Mode visuals remain untested.
 
 The 0.9 tests exercised movement, jumping, collision, switch and trigger interactions, reports, checks and cancellation in a separate running project.
+
+The 1.0 tests covered three grid styles, repeatability, site conflicts, routes, blocked passage detection and a separate player reference placement.
 
 | Tool | Effect | Live check | Usage |
 | --- | --- | --- | --- |
@@ -62,6 +64,10 @@ The 0.9 tests exercised movement, jumping, collision, switch and trigger interac
 | `floor_probe` | Read | Passed | Probe a walkable capsule at world position [x,y,z] near feet. Optional radius, height, maxDrop. Checks floor and clearance in Edit Mode. |
 | `fog_edit` | Edit | Passed | Change scene fog. Optional enabled, color #RRGGBB, mode linear/exp/exp2, density 0..1, start and end distances in metres. Does not affect volumetric fog. |
 | `hallway_create` | Edit | Passed | Build a level corridor with editable walls and open ends. points: 2–17 world [x,y,z] positions on the floor centreline, right-angle bends on the same level. Optional target model, width, height, thickness, ceiling, material, floorMaterial, wallMaterial. |
+| `layout_build` | Edit | Passed | Create editable rooms and corridors in a new RAPTOR model. Repeat layout_plan args and token. Optional material, floorMaterial, wallMaterial, roofMaterial. Refuses solid overlaps. Checks every passage and rolls back on failure. Does not place a player. |
+| `layout_plan` | Read | Passed | Preview a seeded single-floor layout at position (room 0 floor centre). style compact/branching/linear, rooms 2..20, seed, loops, roomSize, corridorLength, width, height, thickness, ceiling. Returns token, approximate solid overlaps, room IDs, links and suggested spawn. No edits. |
+| `layout_route` | Read | Passed | Repeat layout_plan arguments and optional integer startRoom/endRoom to find the shortest planned route. Defaults to room 0 and the farthest room. Returns world feet points for level_walk. Does not test physics. |
+| `layout_verify` | Read | Passed | Repeat layout_plan arguments to test all expected centre-to-centre paths against active scene physics. Optional radius and playerHeight. Checks current walkability, not model identity. |
 | `level_clearance` | Read | Passed | Sweep an upright player capsule along points (2–128 world feet [x,y,z]). Optional radius (0.35), height (1.8), skin (0.02), includeControllers (false). Reports first solid obstacle. Does not check floor support, stepping or navigation. |
 | `level_grid` | Read | Passed | Map standing clearance around position [x,y,z] in rows toward +Z, columns toward +X. Odd side 1..41 (default 11), spacing .5. Same floor settings as level_walk. No connectivity test. |
 | `level_inspect` | Read | Passed | Inventory active scene objects including inactive ones. Optional kind (all, model, block, light, prop, spawn, camera, controller), search (path substring), offset, limit (default 100, max 500). IDs identify GameObjects. |

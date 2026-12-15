@@ -1,6 +1,6 @@
 {
   "name": "com.jayden.raptor-mcp",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "displayName": "RAPTOR MCP Bridge",
   "description": "Editor automation commands for RAPTOR. Install RAPTOR separately.",
   "unity": "6000.7",

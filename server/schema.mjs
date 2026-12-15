@@ -4,7 +4,10 @@ const light='position rotation intensity color range coneAngle';
 const create='target name position rotation material';
 const move='target position rotation scale delta revision';
 const graph='target logicId';
+const layout='position rooms seed loops style roomSize corridorLength width height thickness ceiling';
 const fields={
+  layout_plan:layout,layout_build:layout+' token material floorMaterial wallMaterial roofMaterial',
+  layout_route:layout+' startRoom endRoom',layout_verify:layout+' radius playerHeight',
   play_input:'sequence',play_input_stop:'',play_input_status:'',play_player:'target',play_record:'target seconds',play_report:'',play_stop:'',
   play_logic:'offset limit',play_use:'',play_test:'target sequence settle',play_cancel:'',
   play_check:'minDistance maxDistance minRise maxDrop minJumps minLandings maxBlocked grounded',
@@ -67,6 +70,7 @@ const fields={
   suite_view:'pivot rotation size orthographic'
 };
 const required={
+  layout_plan:'position',layout_build:'position token',layout_verify:'position',layout_route:'position',
   play_input:'sequence',play_test:'sequence',
   volume_create:'path',volume_edit:'target',volume_profile:'path',sun_edit:'target',reflection_create:'position',reflection_edit:'target',
   blueprint_create:'path',blueprint_apply:'guid',blueprint_detach:'guid',
@@ -96,6 +100,8 @@ const required={
 };
 const vector=n=>({type:'array',items:{type:'number'},minItems:n,maxItems:n});
 function shape(name,key) {
+  if(['rooms','seed','loops','startRoom','endRoom'].includes(key))return {type:'integer'};
+  if(['roomSize','corridorLength','playerHeight'].includes(key))return {type:'number'};
   if(key==='sequence')return {type:'array',minItems:1,maxItems:32,items:{type:'object',required:['seconds','keys'],properties:{seconds:{type:'number'},keys:{type:'array',items:{type:'string'},minItems:0,maxItems:8}},additionalProperties:false}};
   if(['settle','minDistance','maxDistance','minRise','maxBlocked'].includes(key))return {type:'number'};
   if(['minJumps','minLandings'].includes(key))return {type:'integer'};

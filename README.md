@@ -1,6 +1,6 @@
-# RAPTOR MCP 0.9.0
+# RAPTOR MCP 1.0.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 142 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 146 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
 
 ## Using it
 
@@ -27,7 +27,37 @@ Pass the following as the `args` of `batch` in a scratch scene. Distances are me
 
 Batch accepts up to 32 scene edits. A target, parent or Logic ID may refer to a previous step's ID, including `$0.blocks.0.target`. Nested batches and queries are excluded. An error rolls back changes recorded through Unity Undo. File writes, generated assets and third-party side effects can survive Undo. The bridge does not explicitly save your scenes.
 
-## New in 0.9.0
+## New in 1.0.0
+
+### Generate a single-floor level
+
+1. Use layout_plan with the args below. The position is room 0's floor centre. A repeatable seed controls the grid and links. Use branching for a spread-out plan, compact for clustered rooms or linear for a straight run. The planner uses up to the requested number of extra loops when adjacent rooms are available. A straight run has no extra loops.
+2. Review diagram, rooms, spawn and overlaps. A collider's world bounds can conservatively block a site even when its actual shape is clear. Move the origin and request another plan if needed. Use layout_route with the same specification for a shortest route to the most distant room, or set startRoom and endRoom for custom endpoints. Room IDs start at zero.
+3. Pass the returned specification fields together with token to layout_build. Add optional floorMaterial, wallMaterial, roofMaterial and fallback material asset paths. The scene-specific token must be fresh. The build creates a new model and rebuilds once, then samples each corridor both ways for a 1.8 m tall player with 0.35 m radius. A failed check rolls back the Undo group.
+4. After edits, run layout_verify with the original specification and optional playerHeight and radius. It checks the active physics scene at the planned coordinates. It does not track a model that you moved. Test movement in Play Mode for runtime assurance.
+5. The build leaves existing player references alone. To place or move one deliberately, use spawn_set with the returned spawn position and yaw plus snapToGround true. Inspect the result with spawn_inspect and level_validate.
+
+```json
+{
+  "position":[100,0,0],
+  "seed":42,
+  "style":"branching",
+  "rooms":9,
+  "loops":2,
+  "roomSize":8,
+  "corridorLength":4,
+  "width":2.5,
+  "height":3,
+  "thickness":0.2,
+  "ceiling":false
+}
+```
+
+Use 2 to 20 rooms. The current builder makes square rooms, level corridors and full-height openings. It does not automatically furnish rooms, add moving doors, install a runtime controller, or save the scene.
+
+The test script `node tests/layouts.mjs "<project>" "<unsaved scene key>"` needs an empty disposable scene. It also places a Player Reference in that scene. Optional trailing arguments are an output file prefix, floor material path and wall material path. Use a fresh prefix. The test saves JSON and an isometric PNG when a prefix is supplied. Close the scratch scene without saving.
+
+## Added in 0.9.0
 
 ### Automated Play Mode checks
 

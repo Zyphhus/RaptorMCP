@@ -228,6 +228,30 @@
     "ui": false
   },
   {
+    "name": "layout_build",
+    "description": "Create editable rooms and corridors in a new RAPTOR model. Repeat layout_plan args and token. Optional material, floorMaterial, wallMaterial, roofMaterial. Refuses solid overlaps. Checks every passage and rolls back on failure. Does not place a player.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "layout_plan",
+    "description": "Preview a seeded single-floor layout at position (room 0 floor centre). style compact/branching/linear, rooms 2..20, seed, loops, roomSize, corridorLength, width, height, thickness, ceiling. Returns token, approximate solid overlaps, room IDs, links and suggested spawn. No edits.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "layout_route",
+    "description": "Repeat layout_plan arguments and optional integer startRoom/endRoom to find the shortest planned route. Defaults to room 0 and the farthest room. Returns world feet points for level_walk. Does not test physics.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "layout_verify",
+    "description": "Repeat layout_plan arguments to test all expected centre-to-centre paths against active scene physics. Optional radius and playerHeight. Checks current walkability, not model identity.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "level_clearance",
     "description": "Sweep an upright player capsule along points (2–128 world feet [x,y,z]). Optional radius (0.35), height (1.8), skin (0.02), includeControllers (false). Reports first solid obstacle. Does not check floor support, stepping or navigation.",
     "edit": false,

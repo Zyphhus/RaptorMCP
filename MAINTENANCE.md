@@ -33,6 +33,10 @@ if ($catalog.tools.Count -gt 0) {
 
 4. Add a fixture to tests. Run smoke.mjs, then room.mjs, advanced.mjs, expansion.mjs and routes.mjs in separate empty unsaved scenes. Restart the MCP client so it rereads the local schema.
 
+## 1.0 feature files
+
+Layouts/LayoutPlan.cs generates integer grid cells and links from a deterministic seed. LayoutGeometry.cs builds editable blocks with aligned openings. LayoutCheck.cs tests both travel directions and reports reachability. Procedural.cs validates options, checks the site, computes routes and registers the commands. The scene token is valid only for the matching layout parameters and scene instance. It does not reserve the site.
+
 ## 0.9 feature files
 
 Level/PlayInput.cs owns virtual device cleanup. Level/PlayTelemetry.cs samples a controller. Level/PlayTests.cs couples input with recording and evaluates thresholds. Suite/PlayLogic.cs reads and taps the native local host. Core/Bridge.cs handles Play Mode actions separately from scene edits. Commands that change runtime state require project and scene and cannot run in a batch.
