@@ -1,6 +1,6 @@
 # RAPTOR MCP 1.4.0
 
-[All 15 versions](VERSIONS.md) · [Test evidence](evidence/README.md) · [Latest QA report](QA.md) · [Checksums](archives/SHA256SUMS)
+[**Install RAPTOR MCP**](INSTALL.md) · [All 15 versions](VERSIONS.md) · [Test evidence](evidence/README.md) · [Latest QA report](QA.md) · [Checksums](archives/SHA256SUMS)
 
 A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 240 Unity commands, two discovery tools and two offline recovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
 
