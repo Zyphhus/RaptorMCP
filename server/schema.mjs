@@ -5,6 +5,11 @@ const create='target name position rotation material';
 const move='target position rotation scale delta revision';
 const graph='target logicId';
 const fields={
+  atmosphere_inspect:'',fog_edit:'mode color enabled density start end',ambient_edit:'mode skyColor equatorColor groundColor intensity',
+  sun_assign:'target clear',skybox_set:'material clear',
+  volume_inventory:pages,volume_create:'name path priority weight enabled',volume_edit:'target path priority weight enabled',volume_profile:'path',
+  sun_inventory:pages,sun_create:'name rotation color intensity enabled shadows strength',sun_edit:'target rotation color intensity enabled shadows strength',
+  reflection_inventory:pages,reflection_create:'name position size resolution intensity blendDistance boxProjection enabled',reflection_edit:'target size resolution intensity blendDistance boxProjection enabled',
   logic_compile:graph+' ticksPerSecond',logic_references:graph,blueprint_detach:graph+' guid',
   blueprint_create:graph+' path',blueprint_apply:graph+' guid',
   door_setup:'target delta revision',elevator_setup:'target height revision',mover_inspect:'target',mover_edit:'target delta',
@@ -59,6 +64,7 @@ const fields={
   suite_view:'pivot rotation size orthographic'
 };
 const required={
+  volume_create:'path',volume_edit:'target',volume_profile:'path',sun_edit:'target',reflection_create:'position',reflection_edit:'target',
   blueprint_create:'path',blueprint_apply:'guid',blueprint_detach:'guid',
   door_setup:'target delta',elevator_setup:'target height',mover_inspect:'target',mover_edit:'target delta',
   logic_switch_create:'position mover',logic_trigger_create:'position mover',
@@ -86,6 +92,8 @@ const required={
 };
 const vector=n=>({type:'array',items:{type:'number'},minItems:n,maxItems:n});
 function shape(name,key) {
+  if(['density','start','end','blendDistance','priority','weight'].includes(key))return {type:'number'};
+  if(key==='boxProjection')return {type:'boolean'};
   if(['ticksPerSecond','seconds'].includes(key))return {type:'number'};
   if(key==='mappings')return {type:'array',minItems:1,maxItems:16,items:{type:'object',required:['source','material'],
     properties:{source:{type:'string'},material:{type:'string'}},additionalProperties:false}};

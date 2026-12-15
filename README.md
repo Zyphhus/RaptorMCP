@@ -1,6 +1,6 @@
-# RAPTOR MCP 0.7.0
+# RAPTOR MCP 0.8.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 115 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 130 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
 
 ## Using it
 
@@ -27,7 +27,30 @@ Pass the following as the `args` of `batch` in a scratch scene. Distances are me
 
 Batch accepts up to 32 scene edits. A target, parent or Logic ID may refer to a previous step's ID, including `$0.blocks.0.target`. Nested batches and queries are excluded. An error rolls back changes recorded through Unity Undo. File writes, generated assets and third-party side effects can survive Undo. The bridge does not explicitly save your scenes.
 
-## New in 0.7.0
+## New in 0.8.0
+
+Inspect the active scene with atmosphere_inspect, sun_inventory, reflection_inventory and volume_inventory before changing lighting. The sun field identifies an explicit assignment. The effectiveSun field can still identify a directional light after the assignment is cleared. The following batch creates and assigns a directional light, sets a gradient ambient sky and enables linear fog. It changes scene settings. Run it in a scratch scene first.
+
+```json
+{
+  "steps": [
+    {"tool":"sun_create","args":{"name":"Morning Sun","rotation":[25,115,0],"color":"#FFE6C6","intensity":1.4,"shadows":"soft"}},
+    {"tool":"sun_assign","args":{"target":"$0.light.id"}},
+    {"tool":"ambient_edit","args":{"mode":"trilight","skyColor":"#B3CDDC","equatorColor":"#969EA0","groundColor":"#534C4A"}},
+    {"tool":"fog_edit","args":{"enabled":true,"mode":"linear","color":"#C9D9E1","start":15,"end":110}}
+  ]
+}
+```
+
+Use skybox_set with the material path of an existing Unity Skybox/ shader material. Passing clear:true instead removes the assignment. Camera background settings and RAPTOR-specific sky surfaces may affect visibility. Ambient sky lighting may need a lighting update. Model checkpoints do not capture lighting.
+
+Reflection probes are created in baked mode. Use reflection_edit to set their influence volume, blend and texture resolution. Bake separately. The bridge does not generate baked textures.
+
+Use volume_profile to inspect a shared VolumeProfile asset. Use volume_create to add a global scene volume on the Default layer. volume_edit can change the assigned profile, priority, weight and enabled state. These tools leave shared profile contents intact. Camera volume masks and post-processing settings determine the rendered effect.
+
+To run the fixture, pass an empty disposable scene and existing profile and skybox paths to `node tests/atmosphere.mjs "<project>" "<unsaved scene key>" "<volume profile path>" "<skybox material path>"`. Close the scene without saving.
+
+## Added in 0.7.0
 
 ### Sliding door with a switch
 
@@ -142,7 +165,7 @@ Walk checks use a sampled floor ray and a capsule sweep between samples. The sup
 
 ## Another Unity project
 
-Tested on Windows with Unity 6000.7.0f1, URP, RAPTOR 1.1.0, Unity Pipeline 1.1.0, Newtonsoft JSON 3.2.2 and Node 26. Use a recent Node LTS supporting ECMAScript modules. The package declares its Pipeline and JSON dependencies. You need Unity CLI and the RAPTOR assemblies including RaptorLogic.Core and Raptor.Logic.Editor with their original GUIDs. RAPTOR and any paid content are excluded.
+Tested on Windows with Unity 6000.7.0f1, URP, RAPTOR 1.1.0, Unity Pipeline 1.1.0, Newtonsoft JSON 3.2.2 and Node 26. Use a recent Node LTS supporting ECMAScript modules. The package declares Unity Pipeline, Render Pipelines Core 17.7.0 and JSON dependencies. You need Unity CLI and the RAPTOR assemblies including RaptorLogic.Core and Raptor.Logic.Editor with their original GUIDs. RAPTOR and any paid content are excluded.
 
 Keep this directory in a stable location. With RAPTOR imported under Assets/RAPTOR, run from PowerShell in this directory.
 
@@ -187,4 +210,5 @@ For an upgrade, back up the previous embedded package outside the Unity project 
 - [RAPTOR API](https://raptoreditor.com/documentation/api/) and [module writing](https://raptoreditor.com/documentation/api/writing-a-module/) describe supported integration points.
 
 To disconnect, use `codex mcp remove raptor`. The Unity package can be removed independently. It contains editor code only. Scenes created with it continue to rely on RAPTOR and any assets they reference.
+
 

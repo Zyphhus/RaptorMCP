@@ -54,6 +54,10 @@ namespace RaptorMcp
             RegisterCurves();
             RegisterCheckpoints();
             RegisterPalette();
+            RegisterAtmosphere();
+            RegisterSunTools();
+            RegisterVolumeTools();
+            RegisterReflectionTools();
             RegisterBlueprintWrites();
             RegisterMovers();
             RegisterInteractions();
@@ -77,7 +81,7 @@ namespace RaptorMcp
         {
             Scene s=SceneManager.GetActiveScene();
             return new {
-                version="0.7.0", project=Directory.GetParent(Application.dataPath).FullName,
+                version="0.8.0", project=Directory.GetParent(Application.dataPath).FullName,
                 scene=SceneKey(s), dirty=s.isDirty, playing=Application.isPlaying,
                 unity=Application.unityVersion, toolCount=Tools.Count
             };

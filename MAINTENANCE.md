@@ -33,6 +33,10 @@ if ($catalog.tools.Count -gt 0) {
 
 4. Add a fixture to tests. Run smoke.mjs, then room.mjs, advanced.mjs, expansion.mjs and routes.mjs in separate empty unsaved scenes. Restart the MCP client so it rereads the local schema.
 
+## 0.8 feature files
+
+Level/Atmosphere.cs records active-scene RenderSettings for Undo before editing. It uses Unity's internal GetRenderSettings accessor and refuses the change if the backing object is unavailable. Recheck rollback after editor upgrades. Level/SunTools.cs, Level/ReflectionTools.cs and Level/VolumeTools.cs own directional lights, probes and scene volumes. The volume commands require Render Pipelines Core.
+
 ## 0.7 feature files
 
 Suite/Movers.cs converts a block through the RAPTOR Logic editor assembly. Interaction.cs wires a control to the returned mover ID. LogicIdentity.cs temporarily uses RAPTOR’s ID preservation hook for new owners to avoid reminting during nested creation notifications. LogicDiagnostics.cs compiles graph copies, inspects direct references and detaches links. BlueprintWrites.cs checks export paths and empty destinations. Keep blueprint_create outside Undo grouping and batch validation on both sides of the bridge.

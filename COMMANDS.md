@@ -4,7 +4,7 @@ Use projects to list open editors and catalog to get the active scene key. All t
 
 ## Verification on Unity 6000.7.0f1 and RAPTOR 1.1.0
 
-109 of 115 editor operations passed a live check across versions 0.1 through 0.7. Each result covers only the exercised case. The two MCP discovery tools are separate.
+124 of 130 editor operations passed a live check across versions 0.1 through 0.8. Each result covers only the exercised case. The two MCP discovery tools are separate.
 
 The 0.2 scratch scene covered a 27 m corridor route, a blocked sight line, PNG output, replacement of 54 material faces, an array of three props, block editing and Logic graph authoring. The original inventory matched after cleanup. Gameplay was not tested.
 
@@ -18,8 +18,12 @@ The 0.6 checks covered palette inspection, orientation-based painting, stale sel
 
 The 0.7 tests exercised native moving parts, graph compilation, link targets and blueprint export, application and detachment. Runtime movement and player interaction still require Play Mode.
 
+The 0.8 tests exercised scene lighting, fog rollback, skybox and sun assignment, reflection probe properties and shared volume profiles. Baked output and Play Mode visuals remain untested.
+
 | Tool | Effect | Live check | Usage |
 | --- | --- | --- | --- |
+| `ambient_edit` | Edit | Passed | Change ambient lighting. mode flat/trilight/skybox. Use skyColor for flat color or upper hemisphere, equatorColor and groundColor for gradient, intensity 0..8 for skybox. |
+| `atmosphere_inspect` | Read | Passed | Read active scene fog, ambient colors, ambient intensity, skybox material and assigned sun and effectiveSun. Colors are #RRGGBB. |
 | `batch` | Edit | Passed | Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via target, parent or Logic IDs like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure. |
 | `block_align` | Edit | Passed | Move target along world axis x, y or z until its editable mesh bounds anchor (min, center or max, default min) lies at signed world coordinate distance in metres. Rebuilds the model. |
 | `block_array` | Edit | Passed | Repeat a standalone editable target block along world delta [x,y,z] metres per step. count 2..64 includes the source. Returns items in order, each with target. Rebuilds once. |
@@ -54,6 +58,7 @@ The 0.7 tests exercised native moving parts, graph compilation, link targets and
 | `face_split` | Edit | Passed | Connect two non-adjacent vertices on a convex target block face. Supply face index and vertices [a,b] from block_geometry. Optional revision. |
 | `face_uv` | Edit | Passed | Edit target block face UVs. Supply scale [u,v] multiplier, rotation degrees CCW about face UV centroid, offset [u,v] texture repeats. Optional fit:true normalizes bounds first. Optional revision guard. |
 | `floor_probe` | Read | Passed | Probe a walkable capsule at world position [x,y,z] near feet. Optional radius, height, maxDrop. Checks floor and clearance in Edit Mode. |
+| `fog_edit` | Edit | Passed | Change scene fog. Optional enabled, color #RRGGBB, mode linear/exp/exp2, density 0..1, start and end distances in metres. Does not affect volumetric fog. |
 | `hallway_create` | Edit | Passed | Build a level corridor with editable walls and open ends. points: 2–17 world [x,y,z] positions on the floor centreline, right-angle bends on the same level. Optional target model, width, height, thickness, ceiling, material, floorMaterial, wallMaterial. |
 | `level_clearance` | Read | Passed | Sweep an upright player capsule along points (2–128 world feet [x,y,z]). Optional radius (0.35), height (1.8), skin (0.02), includeControllers (false). Reports first solid obstacle. Does not check floor support, stepping or navigation. |
 | `level_grid` | Read | Passed | Map standing clearance around position [x,y,z] in rows toward +Z, columns toward +X. Odd side 1..41 (default 11), spacing .5. Same floor settings as level_walk. No connectivity test. |
@@ -111,7 +116,11 @@ The 0.7 tests exercised native moving parts, graph compilation, link targets and
 | `prop_place` | Edit | Passed | Place linked prefab or imported model. Required path (project asset), position [x,y,z]. Optional target (parent), rotation (world Euler XYZ degrees), scale (local XYZ), name, staticProp (RAPTOR marker; default false). |
 | `query_batch` | Read | Passed | Run 1..12 read-only steps {tool,args} in order on the same active scene. No previews, edits, UI or nesting. |
 | `ramp_create` | Edit | Passed | Create a solid editable wedge from low to high world surface points (from, to). Base level matches from. Optional width (3), material and target model. Returns slope in degrees. |
+| `reflection_create` | Edit | Passed | Place a baked-mode reflection probe at world position [x,y,z]. Optional name, size [x,y,z] in metres, blendDistance in metres, resolution (power of two 16..2048), intensity 0..8, enabled and boxProjection. No bake or texture creation. |
+| `reflection_edit` | Edit | Passed | Edit one active-scene probe target. Supply size, blendDistance, resolution, intensity, enabled or boxProjection. Keeps the transform, mode and texture assignment. Does not bake. |
+| `reflection_inventory` | Read | Passed | List active-scene reflection probes, including inactive objects. Optional search by path, offset and limit. Shows texture assignment and influence volume, not bake freshness. |
 | `room_create` | Edit | Passed | Create an editable room of RAPTOR blocks. position world floor centre, size interior [width,height,depth] metres, rotation Euler, thickness, ceiling bool, material asset path, target model optional. doorWidth > 0 adds a centred opening on -Z, optional doorHeight and archHeight. |
+| `skybox_set` | Edit | Passed | Assign a Unity Skybox/ shader material by material path or clear with clear:true. No material edits or rebake. |
 | `spawn_inspect` | Read | Passed | Report active scene RAPTOR player references, world spawn poses and nearby ground hits. Optional maxDrop (default 3m). |
 | `spawn_set` | Edit | Passed | Place or move RAPTOR Player Reference. Required world position [x,y,z] at feet. Optional yaw in degrees, snapToGround (default false), maxDrop (default 3m). RAPTOR can generate its marker assets on first use. |
 | `spiral_stairs` | Edit | Passed | Build rising solid wedge steps anchored to the base floor. position is the world circle centre. Centreline radius 3, width 1.5 and total height 3 metres. yaw starts at +Z. Signed sweep defaults to 270 degrees, maximum one turn. steps 2..64. No rails. Check rise and tread before play. |
@@ -129,9 +138,17 @@ The 0.7 tests exercised native moving parts, graph compilation, link targets and
 | `suite_select` | UI | Untested | Select a scene object in Unity and RAPTOR. Requires target. UI change only. |
 | `suite_state` | Read | Passed | Inspect active RAPTOR window, panels, viewport, selection and default model without opening anything. |
 | `suite_view` | UI | Untested | Set editor view pivot [x,y,z], optional rotation [pitch,yaw,roll] in degrees, size in metres and orthographic bool. Prefers RAPTOR window. UI only. |
+| `sun_assign` | Edit | Passed | Assign the active scene directional light target as RenderSettings sun, or clear with clear:true. |
+| `sun_create` | Edit | Passed | Create a native realtime directional light. Optional name, world rotation in degrees (default [50,-30,0]), color #RRGGBB, intensity (1), enabled, shadows none/hard/soft (soft), strength 0..1. Does not assign the environment sun or bake. |
+| `sun_edit` | Edit | Passed | Edit one native directional light by target. Supply rotation in world degrees, color #RRGGBB, intensity, enabled, shadows none/hard/soft or strength 0..1. Preserves bake mode and color temperature. |
+| `sun_inventory` | Read | Passed | Read active-scene directional lights, including inactive objects. Reports world ray direction, editable state and whether explicitly assigned as the environment sun. Optional search, offset, limit. |
 | `surface_paint` | Edit | Passed | Paint the matching faces of one block. Supply target, category, material asset path and the latest surface_preview revision, selection and count as expectedFaces. Rejects stale selections. Preserves other faces. |
 | `surface_preview` | Read | Passed | Find faces of one editable block by world normal. category floor (+Y), ceiling (-Y) or wall (horizontal normal) uses a 5 degree tolerance. slope covers the remaining inclined faces in either direction. Returns count, face IDs, materials, revision and selection token. |
 | `uv_inspect` | Read | Passed | Measure UV area, bounds and equivalent repeatsPerMeter on 1..128 distinct faces of a target block. Optional revision and square resolution in pixels (default 1024) for estimated texelsPerMeter. Assumes planar faces and ignores material tiling. |
 | `uv_project` | Edit | Passed | World planar UVs for 1..128 distinct faces on one editable block. Optional revision guard. axis auto uses the dominant normal per face. x projects ZY, y projects XZ, z projects XY. tileSize metres per repeat (1). Optional world origin, rotation degrees CCW and offset [u,v] repeats. Use the same settings across neighboring blocks. |
 | `vertex_bevel` | Edit | Passed | Bevel a target block vertex index from block_geometry by positive distance in local metres. Optional revision. |
+| `volume_create` | Edit | Passed | Create a scene-global render Volume on the Default layer using an existing VolumeProfile path. Optional name, weight 0..1, priority and enabled. No profile asset edits. |
+| `volume_edit` | Edit | Passed | Edit a scene Volume by target GameObject. Supply one or more of weight 0..1, priority, enabled and path (existing shared VolumeProfile asset). Leaves profile assets unchanged. |
+| `volume_inventory` | Read | Passed | List active-scene render volumes, including disabled ones. Optional search by hierarchy path, offset and limit. Reports shared profile asset paths and private profile presence. |
+| `volume_profile` | Read | Passed | Read a shared VolumeProfile at an Assets/ or Packages/ .asset path. Lists components, active flags and top-level overridden parameters. Complex parameter values may be null. |
 | `wall_path` | Edit | Passed | Build a continuous editable wall along 2..17 level world points at the base centreline. Use right-angle bends and an open, non-crossing path. Optional height (3), thickness (.2), material and target model. |

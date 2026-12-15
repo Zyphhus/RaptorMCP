@@ -1,5 +1,17 @@
 [
   {
+    "name": "ambient_edit",
+    "description": "Change ambient lighting. mode flat/trilight/skybox. Use skyColor for flat color or upper hemisphere, equatorColor and groundColor for gradient, intensity 0..8 for skybox.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "atmosphere_inspect",
+    "description": "Read active scene fog, ambient colors, ambient intensity, skybox material and assigned sun and effectiveSun. Colors are #RRGGBB.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "batch",
     "description": "Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via target, parent or Logic IDs like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure.",
     "edit": true,
@@ -201,6 +213,12 @@
     "name": "floor_probe",
     "description": "Probe a walkable capsule at world position [x,y,z] near feet. Optional radius, height, maxDrop. Checks floor and clearance in Edit Mode.",
     "edit": false,
+    "ui": false
+  },
+  {
+    "name": "fog_edit",
+    "description": "Change scene fog. Optional enabled, color #RRGGBB, mode linear/exp/exp2, density 0..1, start and end distances in metres. Does not affect volumetric fog.",
+    "edit": true,
     "ui": false
   },
   {
@@ -546,8 +564,32 @@
     "ui": false
   },
   {
+    "name": "reflection_create",
+    "description": "Place a baked-mode reflection probe at world position [x,y,z]. Optional name, size [x,y,z] in metres, blendDistance in metres, resolution (power of two 16..2048), intensity 0..8, enabled and boxProjection. No bake or texture creation.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "reflection_edit",
+    "description": "Edit one active-scene probe target. Supply size, blendDistance, resolution, intensity, enabled or boxProjection. Keeps the transform, mode and texture assignment. Does not bake.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "reflection_inventory",
+    "description": "List active-scene reflection probes, including inactive objects. Optional search by path, offset and limit. Shows texture assignment and influence volume, not bake freshness.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "room_create",
     "description": "Create an editable room of RAPTOR blocks. position world floor centre, size interior [width,height,depth] metres, rotation Euler, thickness, ceiling bool, material asset path, target model optional. doorWidth > 0 adds a centred opening on -Z, optional doorHeight and archHeight.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "skybox_set",
+    "description": "Assign a Unity Skybox/ shader material by material path or clear with clear:true. No material edits or rebake.",
     "edit": true,
     "ui": false
   },
@@ -654,6 +696,30 @@
     "ui": true
   },
   {
+    "name": "sun_assign",
+    "description": "Assign the active scene directional light target as RenderSettings sun, or clear with clear:true.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "sun_create",
+    "description": "Create a native realtime directional light. Optional name, world rotation in degrees (default [50,-30,0]), color #RRGGBB, intensity (1), enabled, shadows none/hard/soft (soft), strength 0..1. Does not assign the environment sun or bake.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "sun_edit",
+    "description": "Edit one native directional light by target. Supply rotation in world degrees, color #RRGGBB, intensity, enabled, shadows none/hard/soft or strength 0..1. Preserves bake mode and color temperature.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "sun_inventory",
+    "description": "Read active-scene directional lights, including inactive objects. Reports world ray direction, editable state and whether explicitly assigned as the environment sun. Optional search, offset, limit.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "surface_paint",
     "description": "Paint the matching faces of one block. Supply target, category, material asset path and the latest surface_preview revision, selection and count as expectedFaces. Rejects stale selections. Preserves other faces.",
     "edit": true,
@@ -681,6 +747,30 @@
     "name": "vertex_bevel",
     "description": "Bevel a target block vertex index from block_geometry by positive distance in local metres. Optional revision.",
     "edit": true,
+    "ui": false
+  },
+  {
+    "name": "volume_create",
+    "description": "Create a scene-global render Volume on the Default layer using an existing VolumeProfile path. Optional name, weight 0..1, priority and enabled. No profile asset edits.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "volume_edit",
+    "description": "Edit a scene Volume by target GameObject. Supply one or more of weight 0..1, priority, enabled and path (existing shared VolumeProfile asset). Leaves profile assets unchanged.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "volume_inventory",
+    "description": "List active-scene render volumes, including disabled ones. Optional search by hierarchy path, offset and limit. Reports shared profile asset paths and private profile presence.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "volume_profile",
+    "description": "Read a shared VolumeProfile at an Assets/ or Packages/ .asset path. Lists components, active flags and top-level overridden parameters. Complex parameter values may be null.",
+    "edit": false,
     "ui": false
   },
   {
