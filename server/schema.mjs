@@ -5,6 +5,11 @@ const create='target name position rotation material';
 const move='target position rotation scale delta revision';
 const graph='target logicId';
 const fields={
+  object_bounds:'target',object_gap:'target other',face_measure:'target face revision',
+  blueprint_catalog:pages,blueprint_inspect:'guid offset limit',blueprint_instances:'guid logicId target offset limit',
+  bridge_create:'target from to width height thickness material wallMaterial',ramp_create:'target from to width material',
+  wall_path:'target points height thickness material',
+  query_batch:'steps',level_route:'from to spacing margin maxStep maxDrop maxSlope height radius',
   level_walk:'points spacing maxStep maxDrop maxSlope height radius',level_grid:'position side spacing maxStep maxDrop maxSlope height radius',
   block_array:'target revision count delta',block_radial:'target revision count pivot yawStep',block_align:'target revision axis anchor distance',
   light_inventory:pages,light_bake_check:'',light_settings:'target shadows strength enabled innerAngle bounce',
@@ -43,6 +48,8 @@ const fields={
   suite_view:'pivot rotation size orthographic'
 };
 const required={
+  object_bounds:'target',object_gap:'target other',face_measure:'target face',blueprint_inspect:'guid',
+  bridge_create:'from to',ramp_create:'from to',wall_path:'points',query_batch:'steps',level_route:'from to',
   level_walk:'points',level_grid:'position',block_array:'target count delta',block_radial:'target count pivot',block_align:'target axis distance',
   light_settings:'target',logic_node_duplicate:'node',logic_variable_edit:'record',logic_timer_edit:'record',logic_comment_edit:'record',
   hallway_create:'points',material_usage:'target',material_replace:'target source material',
@@ -64,10 +71,10 @@ function shape(name,key) {
   if(key==='value')return {type:['string','number','boolean']};
   if(['enabled','shown','exposed'].includes(key))return {type:'boolean'};
   if(key==='side')return {type:'integer'};
-  if(['spacing','maxStep','maxSlope','strength','innerAngle','bounce'].includes(key))return {type:'number'};
+  if(['margin','spacing','maxStep','maxSlope','strength','innerAngle','bounce'].includes(key))return {type:'number'};
   if(key==='direction'&&name.startsWith('logic_timer_'))return {type:'string'};
   if(key==='edge'||key==='vertices')return {type:'array',items:{type:'integer'},minItems:2,maxItems:2};
-  if(key==='points'&&name!=='prism_create')return {type:'array',items:vector(3),minItems:2,maxItems:name==='hallway_create'?17:128};
+  if(key==='points'&&name!=='prism_create')return {type:'array',items:vector(3),minItems:2,maxItems:['hallway_create','wall_path'].includes(name)?17:128};
   if(name==='level_preview'&&['width','height'].includes(key))return {type:'integer'};
   if(key==='step'&&name==='prop_array')return vector(3);
   if(['from','to','point','normal','lookAt'].includes(key))return vector(3);
@@ -80,7 +87,7 @@ function shape(name,key) {
   if(key==='parent')return {type:['string','null']};
   if(key==='points')return {type:'array',items:vector(2),minItems:3,maxItems:64};
   if(key==='options')return {type:'object',properties:Object.fromEntries(['generateCollider','mergeCoplanar','optimizeTopology','singleMeshBake'].map(k=>[k,{type:'boolean'}])),additionalProperties:false};
-  if(name==='batch'&&key==='steps')return {type:'array',minItems:1,maxItems:32,items:{type:'object',required:['tool'],properties:{tool:{type:'string'},args:{type:'object',additionalProperties:true}},additionalProperties:false}};
+  if(['batch','query_batch'].includes(name)&&key==='steps')return {type:'array',minItems:1,maxItems:name==='batch'?32:12,items:{type:'object',required:['tool'],properties:{tool:{type:'string'},args:{type:'object',additionalProperties:true}},additionalProperties:false}};
   if('position rotation scale size delta origin direction pivot'.split(' ').includes(key))return vector(3);
   if('steps face vertex offset limit revision tries'.split(' ').includes(key))return {type:'integer'};
   if('fit allFaces ports staticProp snapToGround ceiling orthographic'.split(' ').includes(key))return {type:'boolean'};

@@ -31,7 +31,11 @@ if ($catalog.tools.Count -gt 0) {
 }
 ```
 
-4. Add a fixture to tests. Run smoke.mjs, then room.mjs, advanced.mjs and expansion.mjs in separate empty unsaved scenes. Restart the MCP client so it rereads the local schema.
+4. Add a fixture to tests. Run smoke.mjs, then room.mjs, advanced.mjs, expansion.mjs and routes.mjs in separate empty unsaved scenes. Restart the MCP client so it rereads the local schema.
+
+## 0.4 feature files
+
+Layouts/Structures.cs builds the three structures. Geometry/Measurements.cs reads world bounds and face metrics. Level/RouteSearch.cs uses the walkability checks. Suite/BlueprintQueries.cs reads blueprint records and link state. Core/QueryBatch.cs checks the read-only constraint in Unity independently of the server.
 
 ## 0.3 feature files
 

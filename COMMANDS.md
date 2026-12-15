@@ -4,11 +4,13 @@ Use projects to list open editors and catalog to get the active scene key. All t
 
 ## Verification on Unity 6000.7.0f1 and RAPTOR 1.1.0
 
-72 of 78 editor operations passed a live check across versions 0.1 through 0.3. Each result covers only the exercised case. The two MCP discovery tools are separate.
+83 of 89 editor operations passed a live check across versions 0.1 through 0.4. Each result covers only the exercised case. The two MCP discovery tools are separate.
 
 The 0.2 scratch scene covered a 27 m corridor route, a blocked sight line, PNG output, replacement of 54 material faces, an array of three props, block editing and Logic graph authoring. The original inventory matched after cleanup. Gameplay was not tested.
 
 The 0.3 checks covered floor support, a gap, a clearance grid, linear and radial copies, bounds alignment, spotlight settings, bake diagnostics, Logic record edits and node duplication.
+
+The 0.4 tests covered structure collision, face and bounds measurements, a route around a wall, a blocked search, read-only batches, an empty temporary blueprint and a standalone Logic owner. Linked or modified blueprint copies were not exercised.
 
 | Tool | Effect | Live check | Usage |
 | --- | --- | --- | --- |
@@ -23,11 +25,16 @@ The 0.3 checks covered floor support, a gap, a clearance grid, linear and radial
 | `block_geometry` | Read | Passed | Read local metre vertices, face handles, centres, normals and materials of target RAPTOR block. Optional offset (default 0) and limit (default 128, max 512) page both lists. |
 | `block_radial` | Edit | Passed | Repeat a standalone editable target block around the world Y axis through pivot [x,y,z]. count 2..64 includes source. Optional signed yawStep in degrees per copy, default 360/count. Rotates each copy with the pattern. Rebuilds once. |
 | `block_transform` | Edit | Passed | Move/rotate/scale target block. Supply position (world) or delta (world), rotation (world Euler), or scale (absolute positive local xyz). Each vector is [x,y,z]. Rebuilds the model. |
+| `blueprint_catalog` | Read | Passed | List RAPTOR Logic blueprint assets and active-scene copy counts. Optional search by title or path, offset and limit (1..100). |
+| `blueprint_inspect` | Read | Passed | Read one RAPTOR Logic blueprint asset by guid from blueprint_catalog. Optional offset and limit (1..100) apply to each graph list. |
+| `blueprint_instances` | Read | Passed | Classify active-scene Logic objects, including inactive objects, as Linked, Modified, Missing or OneOff. behind flags stale linked copies. Optional guid filter, logicId or target, offset and limit. |
+| `bridge_create` | Edit | Passed | Build a horizontal deck with two solid side rails. from and to are world top-surface centreline endpoints. Clear width 3, rail height 1.1, thickness .2 by default. Optional target model, material and wallMaterial for rails. |
 | `edge_bevel` | Edit | Passed | Round a target block edge [vertexA,vertexB] from block_geometry. distance local metres, segments 1..12 (default 2), profile 0..1 (default 0.5), optional revision. |
 | `edge_split` | Edit | Passed | Insert a vertex along target block edge [vertexA,vertexB] from block_geometry. fraction defaults to 0.5 and must be strictly between 0 and 1. Optional revision. |
 | `face_extrude` | Edit | Passed | Extrude target block face index by positive distance metres along local outward normal. Optional revision guard. Requery handles after editing. |
 | `face_inset` | Edit | Passed | Inset target block face index. Positive distance in local metres, steps 0..8 extra rings (default 0), optional revision. MeshCore may clamp the width. |
 | `face_material` | Edit | Passed | Set material asset path on target block face index or allFaces:true. Optional revision guard. |
+| `face_measure` | Read | Passed | World-space RAPTOR face measurements from editable vertices. Supply target block, face index and optional revision. Area is square metres projected onto the face plane. Edge lengths and perimeter are metres. |
 | `face_split` | Edit | Passed | Connect two non-adjacent vertices on a convex target block face. Supply face index and vertices [a,b] from block_geometry. Optional revision. |
 | `face_uv` | Edit | Passed | Edit target block face UVs. Supply scale [u,v] multiplier, rotation degrees CCW about face UV centroid, offset [u,v] texture repeats. Optional fit:true normalizes bounds first. Optional revision guard. |
 | `floor_probe` | Read | Passed | Probe a walkable capsule at world position [x,y,z] near feet. Optional radius, height, maxDrop. Checks floor and clearance in Edit Mode. |
@@ -36,6 +43,7 @@ The 0.3 checks covered floor support, a gap, a clearance grid, linear and radial
 | `level_grid` | Read | Passed | Map standing clearance around position [x,y,z] in rows toward +Z, columns toward +X. Odd side 1..41 (default 11), spacing .5. Same floor settings as level_walk. No connectivity test. |
 | `level_inspect` | Read | Passed | Inventory active scene objects including inactive ones. Optional kind (all, model, block, light, prop, spawn, camera, controller), search (path substring), offset, limit (default 100, max 500). IDs identify GameObjects. |
 | `level_preview` | Read | Passed | PNG preview of the active scene. Optional target ID/path frames its rendered subtree in context, view iso/top/front/side (orthographic); position [x,y,z] instead uses perspective and optional lookAt [x,y,z] and vertical fov 20–110. Width and height keys width,height 64–1024. studio bool defaults to true for inspection lights. Requires graphics and built meshes. |
+| `level_route` | Read | Passed | Find a four-direction walking route around obstacles between from and to feet positions on one floor. Samples ground and sweeps a capsule. spacing .5 m, margin 3 m, max 4096 cells. Returns world points and a local map. Bounded estimate, no jumping. |
 | `level_trace` | Read | Passed | Trace between world from and to [x,y,z] points against active-scene solid colliders. Optional radius 0–100 (default 0 = ray), includeControllers (default false). Returns clear and first hit. |
 | `level_validate` | Read | Passed | Check active scene for missing scripts, missing model output/colliders/materials, multiple active controllers or audio listeners, duplicate markers and missing spawn support. Optional limit (max 500). |
 | `level_walk` | Read | Passed | Sample 2..128 world feet points along a path. Checks floor support, slope, step height and capsule clearance. Returns first failure. Defaults spacing .25, maxStep .35, maxDrop .5, maxSlope 45 degrees, height 1.8, radius .35. Up to 2048 samples. Edit-time estimate. |
@@ -68,10 +76,14 @@ The 0.3 checks covered floor support, a gap, a clearance grid, linear and radial
 | `material_replace` | Edit | Passed | Change matching faces in target block or model. source is a key from material_usage or a Unity asset path. material is the replacement asset path. Optional wholeModel, expectedFaces count guard. |
 | `material_usage` | Read | Passed | Count faces by material on target block or entire model. Optional wholeModel true for a child. |
 | `model_rebuild` | Edit | Passed | Rebuild a RAPTOR mesh model from target model or child. Returns mesh and collider stats. |
+| `object_bounds` | Read | Passed | World axis-aligned bounds in metres. For a RAPTOR block or model uses editable vertices including inactive child blocks. For other objects uses child mesh renderer bounds. |
+| `object_gap` | Read | Passed | Measure world axis-aligned bounds separation between target and other. Signed gap vector points toward other. Intersecting boxes do not prove mesh contact. Uses object_bounds sources. |
 | `prism_create` | Edit | Passed | Create an editable solid convex polygon prism. points ordered [[x,z],...] 3..64 local metres without closing duplicate, height metres upward from position (world base anchor), optional Euler rotation, material, name, target model. |
 | `prop_array` | Edit | Passed | Place count (1–64) linked prefabs along world step [x,y,z] from position. Supply path, optional rotation, yawStep degrees per item, scale, target parent, staticProp. |
 | `prop_catalog` | Read | Passed | List available placeable prefab/model assets. Optional search (path substring), offset, limit (max 500). |
 | `prop_place` | Edit | Passed | Place linked prefab or imported model. Required path (project asset), position [x,y,z]. Optional target (parent), rotation (world Euler XYZ degrees), scale (local XYZ), name, staticProp (RAPTOR marker; default false). |
+| `query_batch` | Read | Passed | Run 1..12 read-only steps {tool,args} in order on the same active scene. No previews, edits, UI or nesting. |
+| `ramp_create` | Edit | Passed | Create a solid editable wedge from low to high world surface points (from, to). Base level matches from. Optional width (3), material and target model. Returns slope in degrees. |
 | `room_create` | Edit | Passed | Create an editable room of RAPTOR blocks. position world floor centre, size interior [width,height,depth] metres, rotation Euler, thickness, ceiling bool, material asset path, target model optional. doorWidth > 0 adds a centred opening on -Z, optional doorHeight and archHeight. |
 | `spawn_inspect` | Read | Passed | Report active scene RAPTOR player references, world spawn poses and nearby ground hits. Optional maxDrop (default 3m). |
 | `spawn_set` | Edit | Passed | Place or move RAPTOR Player Reference. Required world position [x,y,z] at feet. Optional yaw in degrees, snapToGround (default false), maxDrop (default 3m). RAPTOR can generate its marker assets on first use. |
@@ -90,3 +102,4 @@ The 0.3 checks covered floor support, a gap, a clearance grid, linear and radial
 | `suite_state` | Read | Passed | Inspect active RAPTOR window, panels, viewport, selection and default model without opening anything. |
 | `suite_view` | UI | Untested | Set editor view pivot [x,y,z], optional rotation [pitch,yaw,roll] in degrees, size in metres and orthographic bool. Prefers RAPTOR window. UI only. |
 | `vertex_bevel` | Edit | Passed | Bevel a target block vertex index from block_geometry by positive distance in local metres. Optional revision. |
+| `wall_path` | Edit | Passed | Build a continuous editable wall along 2..17 level world points at the base centreline. Use right-angle bends and an open, non-crossing path. Optional height (3), thickness (.2), material and target model. |

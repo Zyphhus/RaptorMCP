@@ -66,6 +66,30 @@
     "ui": false
   },
   {
+    "name": "blueprint_catalog",
+    "description": "List RAPTOR Logic blueprint assets and active-scene copy counts. Optional search by title or path, offset and limit (1..100).",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "blueprint_inspect",
+    "description": "Read one RAPTOR Logic blueprint asset by guid from blueprint_catalog. Optional offset and limit (1..100) apply to each graph list.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "blueprint_instances",
+    "description": "Classify active-scene Logic objects, including inactive objects, as Linked, Modified, Missing or OneOff. behind flags stale linked copies. Optional guid filter, logicId or target, offset and limit.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "bridge_create",
+    "description": "Build a horizontal deck with two solid side rails. from and to are world top-surface centreline endpoints. Clear width 3, rail height 1.1, thickness .2 by default. Optional target model, material and wallMaterial for rails.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "edge_bevel",
     "description": "Round a target block edge [vertexA,vertexB] from block_geometry. distance local metres, segments 1..12 (default 2), profile 0..1 (default 0.5), optional revision.",
     "edit": true,
@@ -93,6 +117,12 @@
     "name": "face_material",
     "description": "Set material asset path on target block face index or allFaces:true. Optional revision guard.",
     "edit": true,
+    "ui": false
+  },
+  {
+    "name": "face_measure",
+    "description": "World-space RAPTOR face measurements from editable vertices. Supply target block, face index and optional revision. Area is square metres projected onto the face plane. Edge lengths and perimeter are metres.",
+    "edit": false,
     "ui": false
   },
   {
@@ -140,6 +170,12 @@
   {
     "name": "level_preview",
     "description": "PNG preview of the active scene. Optional target ID/path frames its rendered subtree in context, view iso/top/front/side (orthographic); position [x,y,z] instead uses perspective and optional lookAt [x,y,z] and vertical fov 20–110. Width and height keys width,height 64–1024. studio bool defaults to true for inspection lights. Requires graphics and built meshes.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "level_route",
+    "description": "Find a four-direction walking route around obstacles between from and to feet positions on one floor. Samples ground and sweeps a capsule. spacing .5 m, margin 3 m, max 4096 cells. Returns world points and a local map. Bounded estimate, no jumping.",
     "edit": false,
     "ui": false
   },
@@ -336,6 +372,18 @@
     "ui": false
   },
   {
+    "name": "object_bounds",
+    "description": "World axis-aligned bounds in metres. For a RAPTOR block or model uses editable vertices including inactive child blocks. For other objects uses child mesh renderer bounds.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "object_gap",
+    "description": "Measure world axis-aligned bounds separation between target and other. Signed gap vector points toward other. Intersecting boxes do not prove mesh contact. Uses object_bounds sources.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "prism_create",
     "description": "Create an editable solid convex polygon prism. points ordered [[x,z],...] 3..64 local metres without closing duplicate, height metres upward from position (world base anchor), optional Euler rotation, material, name, target model.",
     "edit": true,
@@ -356,6 +404,18 @@
   {
     "name": "prop_place",
     "description": "Place linked prefab or imported model. Required path (project asset), position [x,y,z]. Optional target (parent), rotation (world Euler XYZ degrees), scale (local XYZ), name, staticProp (RAPTOR marker; default false).",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "query_batch",
+    "description": "Run 1..12 read-only steps {tool,args} in order on the same active scene. No previews, edits, UI or nesting.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "ramp_create",
+    "description": "Create a solid editable wedge from low to high world surface points (from, to). Base level matches from. Optional width (3), material and target model. Returns slope in degrees.",
     "edit": true,
     "ui": false
   },
@@ -464,6 +524,12 @@
   {
     "name": "vertex_bevel",
     "description": "Bevel a target block vertex index from block_geometry by positive distance in local metres. Optional revision.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "wall_path",
+    "description": "Build a continuous editable wall along 2..17 level world points at the base centreline. Use right-angle bends and an open, non-crossing path. Optional height (3), thickness (.2), material and target model.",
     "edit": true,
     "ui": false
   }

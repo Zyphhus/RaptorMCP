@@ -1,6 +1,6 @@
-# RAPTOR MCP 0.3.0
+# RAPTOR MCP 0.4.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 78 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 89 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
 
 ## Using it
 
@@ -27,7 +27,26 @@ Pass the following as the `args` of `batch` in a scratch scene. Distances are me
 
 Batch accepts up to 32 scene edits. A target, parent or Logic ID may refer to a previous step's ID, including `$0.blocks.0.target`. Nested batches and queries are excluded. An error rolls back changes recorded through Unity Undo. File writes, generated assets and third-party side effects can survive Undo. The bridge does not explicitly save your scenes.
 
-## New in 0.3.0
+## New in 0.4.0
+
+Use bridge_create for a level deck and two rails, ramp_create for a rising wedge and wall_path for a chain of right-angle walls. Coordinates run along the top of the deck or ramp and along the bottom of a wall. Measurements use metres. Read object_bounds and object_gap for world-axis bounding boxes. The box gap is an estimate of object separation. Use face_measure for the area and perimeter of a selected editable face.
+
+Use blueprint_catalog to find saved RAPTOR Logic blueprints. Pass a guid to blueprint_inspect to read the graph. Use blueprint_instances to check the link state of Logic objects in the active scene. These three commands are read-only.
+
+Use query_batch for up to 12 reads in one editor call. For example, the following args compare a direct walk with a search for a detour.
+
+```json
+{
+  "steps": [
+    {"tool":"level_walk","args":{"points":[[0,0,0],[6,0,0]]}},
+    {"tool":"level_route","args":{"from":[0,0,0],"to":[6,0,0],"margin":3}}
+  ]
+}
+```
+
+The route search samples up to 4096 cells on one floor, using four directions. A failed search means no route was found within that grid. Adjust spacing or margin if needed. The output map uses A and B for endpoints and * for the route. Validate in Play Mode. A query batch excludes previews, UI commands, nested batches and edits.
+
+## Added in 0.3.0
 
 - Use block_array and block_radial to repeat an editable block. Count includes the original. Use block_align to position the minimum, centre or maximum of its bounds.
 - Use light_inventory to find editable lights, light_settings to adjust their shadows and spot properties, and light_bake_check to review the active scene before baking. This check does not launch the baker.
@@ -78,6 +97,8 @@ node tests/advanced.mjs "D:\Unity\My Project" "unsaved-REPLACE_WITH_SCENE_HANDLE
 ```
 
 Run `node tests/expansion.mjs "<project>" "<unsaved scene key>"` in another empty disposable scene for the 0.3 checks.
+
+Run `node tests/routes.mjs "<project>" "<unsaved scene key>"` in a new empty scene to check the 0.4 tools. Blueprint inspection runs if there is an asset in the project.
 
 For an upgrade, back up the previous embedded package outside the Unity project and replace it with this release's package folder under Packages/com.jayden.raptor-mcp. Keep the registered server directory in sync with the package. Restart Codex to reload the tools.
 

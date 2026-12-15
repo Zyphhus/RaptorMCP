@@ -46,6 +46,11 @@ namespace RaptorMcp
             RegisterVisuals();
             RegisterLogicWrites();
             RegisterLayouts();
+            RegisterStructures();
+            RegisterMeasurements();
+            RegisterBlueprints();
+            RegisterRoutes();
+            Add("query_batch","Run 1..12 read-only steps {tool,args} in order on the same active scene. No previews, edits, UI or nesting.",false,QueryBatch);
             RegisterWalkability();
             RegisterPatterns();
             RegisterLightingTools();
@@ -61,7 +66,7 @@ namespace RaptorMcp
         {
             Scene s=SceneManager.GetActiveScene();
             return new {
-                version="0.3.0", project=Directory.GetParent(Application.dataPath).FullName,
+                version="0.4.0", project=Directory.GetParent(Application.dataPath).FullName,
                 scene=SceneKey(s), dirty=s.isDirty, playing=Application.isPlaying,
                 unity=Application.unityVersion, toolCount=Tools.Count
             };
