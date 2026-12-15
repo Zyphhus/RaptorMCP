@@ -1,6 +1,6 @@
-# RAPTOR MCP 0.4.0
+# RAPTOR MCP 0.5.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 89 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 96 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
 
 ## Using it
 
@@ -27,7 +27,21 @@ Pass the following as the `args` of `batch` in a scratch scene. Distances are me
 
 Batch accepts up to 32 scene edits. A target, parent or Logic ID may refer to a previous step's ID, including `$0.blocks.0.target`. Nested batches and queries are excluded. An error rolls back changes recorded through Unity Undo. File writes, generated assets and third-party side effects can survive Undo. The bridge does not explicitly save your scenes.
 
-## New in 0.4.0
+## New in 0.5.0
+
+Read [the two-round test report](QA.md) for fixed failure cases and remaining limitations.
+
+- Build a curved wall with `curved_wall` or rising solid wedges with `spiral_stairs`. The position is the centre of the circle at floor height. For example, use `{"position":[0,0,0],"radius":3,"width":1.5,"height":3,"sweep":270,"steps":18}` for a three-quarter turn staircase. Inspect the rise and tread depth and test traversal in Play Mode.
+- Use `level_views` for one PNG with isometric, top, front and side views. Optionally specify a model target and even width and height from 128 to 1024.
+- Before editing, pass a model or block target to `checkpoint_create`. Keep the returned checkpoint ID. Use `checkpoint_list` to find recent captures. Pass target and checkpoint to `checkpoint_diff` and inspect changes before calling `checkpoint_restore` with the same fields.
+
+### Checkpoint limits
+
+Checkpoints are temporary. The editor retains up to eight across scenes and loses them on script reload or restart. Capture supports active editable mesh blocks without modifiers, links or legacy data. A checkpoint stores the local transforms, packed mesh, materials and selected mesh settings of existing blocks. Restore does not remove additions. Missing or reparented original blocks prevent restoration. The model root, hierarchy, props, Logic, and assets are outside its scope. Keep normal project backups.
+
+Run `node tests/builders.mjs "<project>" "<unsaved scene key>"` in an empty disposable scene. Optionally append a new PNG output path for the preview.
+
+## Added in 0.4.0
 
 Use bridge_create for a level deck and two rails, ramp_create for a rising wedge and wall_path for a chain of right-angle walls. Coordinates run along the top of the deck or ramp and along the bottom of a wall. Measurements use metres. Read object_bounds and object_gap for world-axis bounding boxes. The box gap is an estimate of object separation. Use face_measure for the area and perimeter of a selected editable face.
 

@@ -50,6 +50,24 @@ namespace RaptorMcp
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (!prefab || !prefab.GetComponent<RaptorModel>() || AssetDatabase.GetAssetPath(prefab) != path)
                 throw new ArgumentException("No saved RAPTOR model at that path.");
+            // Native Load selects the first same-name source root across all loaded scenes.
+            // Reject ambiguous or out-of-scene matches before it changes the selection.
+            var active = SceneManager.GetActiveScene();
+            int matches = 0;
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                var scene = SceneManager.GetSceneAt(i);
+                if (!scene.isLoaded) continue;
+                foreach (var sceneRoot in scene.GetRootGameObjects())
+                foreach (var model in sceneRoot.GetComponentsInChildren<RaptorModel>(true))
+                {
+                    if (model.name != prefab.name) continue;
+                    var parent = model.transform.parent;
+                    if (parent && parent.GetComponentInParent<RaptorModel>(true)) continue;
+                    if (scene != active || ++matches > 1)
+                        throw new InvalidOperationException("Resolve the duplicate or out-of-scene model name before loading.");
+                }
+            }
             var go = RaptorModelStore.Load(path, out string notice);
             if (!go) throw new InvalidOperationException(notice ?? "Model load failed.");
             return new { model = SuiteObject(go), notice };
@@ -162,3 +180,4 @@ namespace RaptorMcp
         }
     }
 }
+

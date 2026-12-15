@@ -32,6 +32,7 @@ namespace RaptorMcp
             if(!duplicate && !new[]{"position","delta","rotation","scale"}.Any(key=>a[key]!=null))
                 throw new ArgumentException("Supply position, delta, rotation or scale.");
             var position=Vec(a,"position",t.position+Vec(a,"delta",duplicate?Vector3.right:Vector3.zero));
+            CheckPatternPoint(position);
             var rotation=a["rotation"]==null?t.rotation:Quaternion.Euler(Vec(a,"rotation",Vector3.zero));
             var scale=Vec(a,"scale",t.localScale);
             if(a["scale"]!=null)for(int i=0;i<3;i++)GeoLength(scale[i],"scale");

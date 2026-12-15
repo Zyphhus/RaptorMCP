@@ -33,6 +33,10 @@ if ($catalog.tools.Count -gt 0) {
 
 4. Add a fixture to tests. Run smoke.mjs, then room.mjs, advanced.mjs, expansion.mjs and routes.mjs in separate empty unsaved scenes. Restart the MCP client so it rereads the local schema.
 
+## 0.5 feature files
+
+Layouts/Curves.cs constructs editable arcs. Level/LevelViews.cs combines four renders. Geometry/Checkpoints.cs stores bounded in-memory snapshots. The bridge classifies checkpoint creation as an editor action to require the exact scene without making it dirty. Only restore is a scene edit. Keep both preview commands out of query batches.
+
 ## 0.4 feature files
 
 Layouts/Structures.cs builds the three structures. Geometry/Measurements.cs reads world bounds and face metrics. Level/RouteSearch.cs uses the walkability checks. Suite/BlueprintQueries.cs reads blueprint records and link state. Core/QueryBatch.cs checks the read-only constraint in Unity independently of the server.

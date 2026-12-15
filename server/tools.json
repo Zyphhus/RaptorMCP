@@ -90,6 +90,36 @@
     "ui": false
   },
   {
+    "name": "checkpoint_create",
+    "description": "Capture a mesh model's editable blocks in memory. Supply target model or block. Keeps up to 8 checkpoints until reload. No scene file is saved. Excludes modified, linked and legacy blocks.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "checkpoint_diff",
+    "description": "Compare a model to a checkpoint by target and checkpoint ID. Reports added, missing and changed blocks.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "checkpoint_list",
+    "description": "List temporary checkpoints in this active scene.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "checkpoint_restore",
+    "description": "Restore existing blocks from checkpoint on target model. Preserves later additions. Rejects missing or reparented blocks. Does not restore Logic, props, model transform or assets. Rebuilds with Undo.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "curved_wall",
+    "description": "Build an arc of editable wall sections. position is the world base centre of the circle. Centreline radius 4, thickness .2, height 3 metres. yaw starts at +Z, positive sweep turns toward +X (default 90 degrees, maximum one turn). segments 1..64, at most 45 degrees each.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "edge_bevel",
     "description": "Round a target block edge [vertexA,vertexB] from block_geometry. distance local metres, segments 1..12 (default 2), profile 0..1 (default 0.5), optional revision.",
     "edit": true,
@@ -188,6 +218,12 @@
   {
     "name": "level_validate",
     "description": "Check active scene for missing scripts, missing model output/colliders/materials, multiple active controllers or audio listeners, duplicate markers and missing spawn support. Optional limit (max 500).",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "level_views",
+    "description": "Render one 2x2 PNG sheet, iso and top above front and side. Optional target frames its rendered subtree in context. Overall width and height must be even, 128..1024 (default 1024x768). studio defaults to true. Requires built meshes and graphics.",
     "edit": false,
     "ui": false
   },
@@ -434,6 +470,12 @@
   {
     "name": "spawn_set",
     "description": "Place or move RAPTOR Player Reference. Required world position [x,y,z] at feet. Optional yaw in degrees, snapToGround (default false), maxDrop (default 3m). RAPTOR can generate its marker assets on first use.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "spiral_stairs",
+    "description": "Build rising solid wedge steps anchored to the base floor. position is the world circle centre. Centreline radius 3, width 1.5 and total height 3 metres. yaw starts at +Z. Signed sweep defaults to 270 degrees, maximum one turn. steps 2..64. No rails. Check rise and tread before play.",
     "edit": true,
     "ui": false
   },

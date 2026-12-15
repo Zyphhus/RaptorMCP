@@ -36,7 +36,9 @@ namespace RaptorMcp
 
         static object LevelPreview(JObject a)
         {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || Camera.current ||
+            // A SceneView camera can stay current between GUI events on the editor update thread.
+            bool busy=Camera.current && (Camera.current.cameraType!=CameraType.SceneView || Event.current!=null || RenderTexture.active);
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating || busy ||
                 SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)
                 throw new InvalidOperationException("A graphics device and idle editor render loop are required.");
 
@@ -149,6 +151,7 @@ namespace RaptorMcp
         }
     }
 }
+
 
 
 

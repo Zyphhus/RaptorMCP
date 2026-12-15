@@ -5,6 +5,9 @@ const create='target name position rotation material';
 const move='target position rotation scale delta revision';
 const graph='target logicId';
 const fields={
+  level_views:'target width height studio',curved_wall:'target position radius thickness height yaw sweep segments material',
+  spiral_stairs:'target position radius width height yaw sweep steps material',
+  checkpoint_create:'target',checkpoint_list:'',checkpoint_diff:'target checkpoint',checkpoint_restore:'target checkpoint',
   object_bounds:'target',object_gap:'target other',face_measure:'target face revision',
   blueprint_catalog:pages,blueprint_inspect:'guid offset limit',blueprint_instances:'guid logicId target offset limit',
   bridge_create:'target from to width height thickness material wallMaterial',ramp_create:'target from to width material',
@@ -48,6 +51,7 @@ const fields={
   suite_view:'pivot rotation size orthographic'
 };
 const required={
+  curved_wall:'position',spiral_stairs:'position',checkpoint_create:'target',checkpoint_diff:'target checkpoint',checkpoint_restore:'target checkpoint',
   object_bounds:'target',object_gap:'target other',face_measure:'target face',blueprint_inspect:'guid',
   bridge_create:'from to',ramp_create:'from to',wall_path:'points',query_batch:'steps',level_route:'from to',
   level_walk:'points',level_grid:'position',block_array:'target count delta',block_radial:'target count pivot',block_align:'target axis distance',
@@ -71,11 +75,11 @@ function shape(name,key) {
   if(key==='value')return {type:['string','number','boolean']};
   if(['enabled','shown','exposed'].includes(key))return {type:'boolean'};
   if(key==='side')return {type:'integer'};
-  if(['margin','spacing','maxStep','maxSlope','strength','innerAngle','bounce'].includes(key))return {type:'number'};
+  if(['sweep','margin','spacing','maxStep','maxSlope','strength','innerAngle','bounce'].includes(key))return {type:'number'};
   if(key==='direction'&&name.startsWith('logic_timer_'))return {type:'string'};
   if(key==='edge'||key==='vertices')return {type:'array',items:{type:'integer'},minItems:2,maxItems:2};
   if(key==='points'&&name!=='prism_create')return {type:'array',items:vector(3),minItems:2,maxItems:['hallway_create','wall_path'].includes(name)?17:128};
-  if(name==='level_preview'&&['width','height'].includes(key))return {type:'integer'};
+  if(['level_preview','level_views'].includes(name)&&['width','height'].includes(key))return {type:'integer'};
   if(key==='step'&&name==='prop_array')return vector(3);
   if(['from','to','point','normal','lookAt'].includes(key))return vector(3);
   if(['segments','subdivision','expectedFaces','count'].includes(key))return {type:'integer'};
@@ -97,13 +101,22 @@ function shape(name,key) {
 export function parameters(name) {
   if(!Object.hasOwn(fields,name))throw Error('Missing parameter list for '+name);
   const keys=fields[name].split(' ').filter(Boolean);
-  return {type:'object',properties:Object.fromEntries(keys.map(k=>[k,shape(name,k)])),required:required[name]?.split(' ')??[],additionalProperties:false};
+  const schema={type:'object',properties:Object.fromEntries(keys.map(k=>[k,shape(name,k)])),required:required[name]?.split(' ')??[],additionalProperties:false};
+  if(keys.includes('logicId') && keys.includes('target')){
+    if(['logic_validate','blueprint_instances'].includes(name))schema.not={required:['target','logicId']};
+    else schema.oneOf=[{required:['target']},{required:['logicId']}];
+  }
+  return schema;
 }
 export function validate(schema,value,path='args') {
   const type=Array.isArray(value)?'array':value===null?'null':typeof value;
-  if(![schema.type].flat().includes(type) && !(schema.type==='integer'&&Number.isInteger(value)))throw Error(path+' expects '+schema.type);
+  if(type==='number'&&!Number.isFinite(value))throw Error(path+' expects a finite number');
+  if(![schema.type].flat().includes(type) && !(schema.type==='integer'&&Number.isSafeInteger(value)))throw Error(path+' expects '+schema.type);
   if(type==='object') {
     for(const k of schema.required??[])if(!Object.hasOwn(value,k))throw Error('Missing '+path+'.'+k);
+    const contains=rule=>rule.required.every(key=>Object.hasOwn(value,key));
+    if(schema.oneOf && schema.oneOf.filter(contains).length!==1)throw Error(path+' requires exactly one of target and logicId');
+    if(schema.not && contains(schema.not))throw Error(path+' cannot combine target and logicId');
     for(const [k,v] of Object.entries(value)){
       if(schema.properties && Object.hasOwn(schema.properties,k))validate(schema.properties[k],v,path+'.'+k);
       else if(!schema.additionalProperties)throw Error('Unknown field '+path+'.'+k);

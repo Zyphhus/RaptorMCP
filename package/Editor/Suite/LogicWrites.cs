@@ -99,7 +99,7 @@ namespace RaptorMcp
             if (!string.IsNullOrEmpty(owner.BlueprintGuid))
                 throw new InvalidOperationException("Linked blueprint graph. Edit its source in RAPTOR.");
             if (owner.gameObject.scene != SceneManager.GetActiveScene() || EditorUtility.IsPersistent(owner) ||
-                (owner.gameObject.hideFlags & HideFlags.NotEditable) != 0 || RaptorBlockEdits.ManipulationActive ||
+                ((owner.hideFlags | owner.gameObject.hideFlags) & HideFlags.NotEditable) != 0 || RaptorBlockEdits.ManipulationActive ||
                 PrefabUtility.IsPartOfImmutablePrefab(owner))
                 throw new InvalidOperationException("The Logic object is protected or busy.");
             if (!LogicIds.IsLogicId(owner.LogicId) ||
@@ -142,7 +142,18 @@ namespace RaptorMcp
         });
 
         static object LogicMoveNode(JObject a) => LogicWrite(a,"Move Logic node",g =>
-            LogicGraphEdits.Move(g,new[]{ LogicString(a,"node") },new Vector2(LogicNumber(a,"dx"),LogicNumber(a,"dy"))));
+        {
+            // Native Move accepts mixed selections, including comments, and ignores stale IDs.
+            var id = LogicString(a,"node");
+            var node = g.FindNode(id);
+            if (node == null || g.FindComment(id) != null || g.FindWire(id) != null ||
+                g.nodes.Count(n => n.id == id) != 1)
+                throw new ArgumentException("Supply the ID of one existing node from logic_inspect.");
+            var delta = new Vector2(LogicNumber(a,"dx"),LogicNumber(a,"dy"));
+            if (LogicGraphEdits.Round(node.pos + delta) == node.pos)
+                throw new ArgumentException("Offset does not move the node after rounding.");
+            return LogicGraphEdits.Move(g,new[]{id},delta);
+        });
 
         static object LogicChangeTarget(JObject a) => LogicWrite(a,"Change Logic target",g =>
             LogicTargetEdit(g, LogicString(a,"node"), LogicString(a,"nodeTarget")));
@@ -157,7 +168,8 @@ namespace RaptorMcp
         {
             var area = new Rect(LogicNumber(a,"x",0), LogicNumber(a,"y",0),
                 LogicNumber(a,"width",320), LogicNumber(a,"height",150));
-            if (area.width <= 0 || area.height <= 0) throw new ArgumentException("Positive comment dimensions required.");
+            area = LogicGraphEdits.Round(area);
+            if (area.width <= 0 || area.height <= 0) throw new ArgumentException("Comment dimensions must stay positive after rounding.");
             return LogicGraphEdits.AddComment(g,area,LogicString(a,"text"));
         });
     }

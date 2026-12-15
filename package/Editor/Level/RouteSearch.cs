@@ -61,7 +61,14 @@ namespace RaptorMcp
                     if(parent[j]>=0||marks[j]!='.')return;
                     var p=ground[i];var q=ground[j];
                     if(Mathf.Abs(p.y-q.y)>probe.step+.002f)return;
-                    if((p-q).sqrMagnitude<1e-8f)return;
+                    // Tiny differences on the minor axis are below the cast tolerance.
+                    // Both endpoints already passed the standing overlap test.
+                    if((p-q).sqrMagnitude<1e-8f)
+                    {
+                        parent[j]=i;
+                        queue.Enqueue(j);
+                        return;
+                    }
                     // A midpoint sample catches gaps between adjacent standing cells.
                     if(probe.Check((p+q)*.5f,out var mid)!='.'||
                         Mathf.Max(Mathf.Abs(mid.y-p.y),Mathf.Abs(mid.y-q.y))>probe.step+.002f)return;
@@ -81,10 +88,16 @@ namespace RaptorMcp
             float distance=0;
             if(found)
             {
+                var last=ground[goal];
                 for(int i=goal;;i=parent[i])
                 {
                     marks[i]='*';
-                    points.Add(V(ground[i]));
+                    if(i==goal || (ground[i]-last).sqrMagnitude>=1e-6f)
+                    {
+                        points.Add(V(ground[i]));
+                        last=ground[i];
+                    }
+                    else if(i==start)points[points.Count-1]=V(ground[i]);
                     if(i==start)break;
                     distance+=Vector3.Distance(ground[i],ground[parent[i]]);
                 }

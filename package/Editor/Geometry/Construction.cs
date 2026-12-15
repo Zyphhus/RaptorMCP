@@ -38,6 +38,7 @@ namespace RaptorMcp
         static RaptorMesh GeoPlace(RaptorModel model, string name, Vector3 centre, Quaternion rotation,
                                    Vector3 size, Material material, PrimitiveBuilder builder)
         {
+            CheckPatternPoint(centre);
             if (string.IsNullOrWhiteSpace(name) || name.Contains("/")) throw new ArgumentException("Invalid block name.");
             var go = new GameObject(GameObjectUtility.GetUniqueNameForSibling(model.transform,name));
             Undo.RegisterCreatedObjectUndo(go,"Create RAPTOR block");

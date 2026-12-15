@@ -38,7 +38,10 @@ namespace RaptorMcp
             var go=Target(args);
             var model=GeoModel(args);
             var block=go.GetComponent<RaptorMesh>();
-            var blocks=block && !LevelFlag(args,"wholeModel") ? new[]{block} :
+            bool wholeModel=LevelFlag(args,"wholeModel");
+            if(!block && go!=model.gameObject && !wholeModel)
+                throw new ArgumentException("Choose a block or model, or set wholeModel to true to use this child's model.");
+            var blocks=block && !wholeModel ? new[]{block} :
                 model.GetComponentsInChildren<RaptorMesh>(true);
             string source=args.Value<string>("source");
             if(apply && string.IsNullOrWhiteSpace(source)) throw new ArgumentException("Pick a source key from material_usage.");

@@ -12,7 +12,7 @@ namespace RaptorMcp
                 throw new ArgumentException("Provide 1..12 read operations.");
             var checks=steps.Select((s,index)=>{
                 string tool=(string)s["tool"];
-                if(string.IsNullOrEmpty(tool)||tool=="query_batch"||tool=="level_preview"||
+                if(string.IsNullOrEmpty(tool)||tool=="query_batch"||tool=="level_preview"||tool=="level_views"||
                    !Tools.TryGetValue(tool,out var op)||op.edit||UI.Contains(tool))
                     throw new ArgumentException($"Unsupported query at {index}: {tool}");
                 var args=s["args"]==null?new JObject():s["args"] as JObject;

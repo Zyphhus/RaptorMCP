@@ -4,13 +4,15 @@ Use projects to list open editors and catalog to get the active scene key. All t
 
 ## Verification on Unity 6000.7.0f1 and RAPTOR 1.1.0
 
-83 of 89 editor operations passed a live check across versions 0.1 through 0.4. Each result covers only the exercised case. The two MCP discovery tools are separate.
+90 of 96 editor operations passed a live check across versions 0.1 through 0.5. Each result covers only the exercised case. The two MCP discovery tools are separate.
 
 The 0.2 scratch scene covered a 27 m corridor route, a blocked sight line, PNG output, replacement of 54 material faces, an array of three props, block editing and Logic graph authoring. The original inventory matched after cleanup. Gameplay was not tested.
 
 The 0.3 checks covered floor support, a gap, a clearance grid, linear and radial copies, bounds alignment, spotlight settings, bake diagnostics, Logic record edits and node duplication.
 
 The 0.4 tests covered structure collision, face and bounds measurements, a route around a wall, a blocked search, read-only batches, an empty temporary blueprint and a standalone Logic owner. Linked or modified blueprint copies were not exercised.
+
+The 0.5 checks covered both QA rounds, curved wall and spiral stair collision, four-view PNG output and restoring a checkpoint while keeping later additions. See [QA.md](QA.md).
 
 | Tool | Effect | Live check | Usage |
 | --- | --- | --- | --- |
@@ -29,6 +31,11 @@ The 0.4 tests covered structure collision, face and bounds measurements, a route
 | `blueprint_inspect` | Read | Passed | Read one RAPTOR Logic blueprint asset by guid from blueprint_catalog. Optional offset and limit (1..100) apply to each graph list. |
 | `blueprint_instances` | Read | Passed | Classify active-scene Logic objects, including inactive objects, as Linked, Modified, Missing or OneOff. behind flags stale linked copies. Optional guid filter, logicId or target, offset and limit. |
 | `bridge_create` | Edit | Passed | Build a horizontal deck with two solid side rails. from and to are world top-surface centreline endpoints. Clear width 3, rail height 1.1, thickness .2 by default. Optional target model, material and wallMaterial for rails. |
+| `checkpoint_create` | Editor | Passed | Capture a mesh model's editable blocks in memory. Supply target model or block. Keeps up to 8 checkpoints until reload. No scene file is saved. Excludes modified, linked and legacy blocks. |
+| `checkpoint_diff` | Read | Passed | Compare a model to a checkpoint by target and checkpoint ID. Reports added, missing and changed blocks. |
+| `checkpoint_list` | Read | Passed | List temporary checkpoints in this active scene. |
+| `checkpoint_restore` | Edit | Passed | Restore existing blocks from checkpoint on target model. Preserves later additions. Rejects missing or reparented blocks. Does not restore Logic, props, model transform or assets. Rebuilds with Undo. |
+| `curved_wall` | Edit | Passed | Build an arc of editable wall sections. position is the world base centre of the circle. Centreline radius 4, thickness .2, height 3 metres. yaw starts at +Z, positive sweep turns toward +X (default 90 degrees, maximum one turn). segments 1..64, at most 45 degrees each. |
 | `edge_bevel` | Edit | Passed | Round a target block edge [vertexA,vertexB] from block_geometry. distance local metres, segments 1..12 (default 2), profile 0..1 (default 0.5), optional revision. |
 | `edge_split` | Edit | Passed | Insert a vertex along target block edge [vertexA,vertexB] from block_geometry. fraction defaults to 0.5 and must be strictly between 0 and 1. Optional revision. |
 | `face_extrude` | Edit | Passed | Extrude target block face index by positive distance metres along local outward normal. Optional revision guard. Requery handles after editing. |
@@ -46,6 +53,7 @@ The 0.4 tests covered structure collision, face and bounds measurements, a route
 | `level_route` | Read | Passed | Find a four-direction walking route around obstacles between from and to feet positions on one floor. Samples ground and sweeps a capsule. spacing .5 m, margin 3 m, max 4096 cells. Returns world points and a local map. Bounded estimate, no jumping. |
 | `level_trace` | Read | Passed | Trace between world from and to [x,y,z] points against active-scene solid colliders. Optional radius 0–100 (default 0 = ray), includeControllers (default false). Returns clear and first hit. |
 | `level_validate` | Read | Passed | Check active scene for missing scripts, missing model output/colliders/materials, multiple active controllers or audio listeners, duplicate markers and missing spawn support. Optional limit (max 500). |
+| `level_views` | Read | Passed | Render one 2x2 PNG sheet, iso and top above front and side. Optional target frames its rendered subtree in context. Overall width and height must be even, 128..1024 (default 1024x768). studio defaults to true. Requires built meshes and graphics. |
 | `level_walk` | Read | Passed | Sample 2..128 world feet points along a path. Checks floor support, slope, step height and capsule clearance. Returns first failure. Defaults spacing .25, maxStep .35, maxDrop .5, maxSlope 45 degrees, height 1.8, radius .35. Up to 2048 samples. Edit-time estimate. |
 | `light_bake_check` | Read | Passed | Inspect active-scene Unity lights and static GI contributors. Returns potential issues for direct light baking. Does not check UVs, third-party bakers or other loaded scenes. Does not start a bake. |
 | `light_create` | Edit | Passed | Place a RAPTOR light through the active backend. Required position [x,y,z]. Optional target (parent), name, preset (asset path) OR type (point/spot/area), rotation (Euler degrees), intensity, color (#RRGGBB), range, coneAngle. Unity backend defaults to baked. |
@@ -87,6 +95,7 @@ The 0.4 tests covered structure collision, face and bounds measurements, a route
 | `room_create` | Edit | Passed | Create an editable room of RAPTOR blocks. position world floor centre, size interior [width,height,depth] metres, rotation Euler, thickness, ceiling bool, material asset path, target model optional. doorWidth > 0 adds a centred opening on -Z, optional doorHeight and archHeight. |
 | `spawn_inspect` | Read | Passed | Report active scene RAPTOR player references, world spawn poses and nearby ground hits. Optional maxDrop (default 3m). |
 | `spawn_set` | Edit | Passed | Place or move RAPTOR Player Reference. Required world position [x,y,z] at feet. Optional yaw in degrees, snapToGround (default false), maxDrop (default 3m). RAPTOR can generate its marker assets on first use. |
+| `spiral_stairs` | Edit | Passed | Build rising solid wedge steps anchored to the base floor. position is the world circle centre. Centreline radius 3, width 1.5 and total height 3 metres. yaw starts at +Z. Signed sweep defaults to 270 degrees, maximum one turn. steps 2..64. No rails. Check rise and tread before play. |
 | `suite_catalog` | Read | Passed | Find locally saved RAPTOR model prefabs in the active Models folder. Optional search text, offset, limit (1-100). |
 | `suite_frame` | UI | Untested | Select and frame target in the RAPTOR scene view, falling back to Unity Scene view. UI change only. |
 | `suite_free_spot` | Read | Passed | Find unoccupied room center using RAPTOR footprints. size [width,height,depth], optional position [x,y,z], step, tries and proposed name. |

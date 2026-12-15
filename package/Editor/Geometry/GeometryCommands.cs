@@ -55,6 +55,7 @@ namespace RaptorMcp
 
         static RaptorModel GeoParent(JObject a, Vector3 position)
         {
+            CheckPatternPoint(position);
             if (a["target"] != null)
             {
                 var existing = GeoModel(a);

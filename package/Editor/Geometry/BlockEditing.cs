@@ -80,22 +80,62 @@ namespace RaptorMcp
                 mesh.VertexHandles.Where(v=>v.Index==(int)a["vertex"]).ToArray();
             if(vertices.Length==0)throw new ArgumentException("Unknown vertex. Query block_geometry.");
             var offset=Adapter.UnityToSource(delta);
-            foreach(var v in vertices)mesh.SetVertexPosition(v,mesh.GetVertexPosition(v)+offset);
+            var movedVertices=new System.Collections.Generic.HashSet<VertexHandle>(vertices);
+            // Check the motion as well as the final polygon. A face can
+            // travel through its opposite side and still end with nonzero area.
+            Vector3 Point(VertexHandle v,bool moved)
+            {
+                var p=mesh.GetVertexPosition(v);
+                return Adapter.SourceToUnity(moved && movedVertices.Contains(v)?p+offset:p);
+            }
+            // Translating a face sideways while pushing it inward can invert
+            // volume without reversing any individual edge by exactly 180 degrees.
+            if(a["face"]!=null)
+            {
+                mesh.ComputeFaceNormal(GeoFace(mesh,a),out var axis);
+                var normal=Adapter.DirectionToUnity(axis).normalized;
+                var origin=Point(vertices[0],false);
+                foreach(var adjacent in mesh.FaceHandles)
+                {
+                    var ring=mesh.GetFaceVertices(adjacent);
+                    if(!ring.Any(movedVertices.Contains))continue;
+                    foreach(var vertex in ring)
+                    {
+                        if(movedVertices.Contains(vertex))continue;
+                        float before=Vector3.Dot(Point(vertex,false)-origin,normal);
+                        float after=before-Vector3.Dot(delta,normal);
+                        if(Mathf.Abs(before)>1e-5f && before*after<=0)
+                            throw new ArgumentException("Move crosses a neighboring vertex. Reduce the face displacement.");
+                    }
+                }
+            }
+            bool Flipped(Vector3 before,Vector3 after)
+                =>Vector3.Dot(before,after)<0 &&
+                  Vector3.Cross(before,after).sqrMagnitude<1e-10f*before.sqrMagnitude*after.sqrMagnitude;
             foreach(var f in mesh.FaceHandles)
             {
                 var corners=mesh.GetFaceVertices(f);
-                if(!corners.Any(vertices.Contains))continue;
-                Vector3 area=Vector3.zero;
-                var origin=Adapter.SourceToUnity(mesh.GetVertexPosition(corners[0]));
+                if(!corners.Any(movedVertices.Contains))continue;
+                Vector3 area=Vector3.zero, oldArea=Vector3.zero;
+                var origin=Point(corners[0],true);
+                var oldOrigin=Point(corners[0],false);
                 for(int i=0;i<corners.Length;i++)
                 {
-                    var p=Adapter.SourceToUnity(mesh.GetVertexPosition(corners[i]));
-                    var q=Adapter.SourceToUnity(mesh.GetVertexPosition(corners[(i+1)%corners.Length]));
-                    if((p-q).sqrMagnitude<1e-10f) throw new ArgumentException("Move collapses an edge.");
+                    var a0=corners[i];
+                    var a1=corners[(i+1)%corners.Length];
+                    var p=Point(a0,true);
+                    var q=Point(a1,true);
+                    var oldP=Point(a0,false);
+                    var oldQ=Point(a1,false);
+                    if((p-q).sqrMagnitude<1e-10f || Flipped(oldP-oldQ,p-q))
+                        throw new ArgumentException("Move collapses or reverses an edge.");
                     area+=Vector3.Cross(p-origin,q-origin);
+                    oldArea+=Vector3.Cross(oldP-oldOrigin,oldQ-oldOrigin);
                 }
-                if(area.sqrMagnitude<1e-16f)throw new ArgumentException("Move collapses a face.");
+                if(area.sqrMagnitude<1e-16f || Flipped(oldArea,area))
+                    throw new ArgumentException("Move collapses or reverses a face.");
             }
+            foreach(var v in vertices)mesh.SetVertexPosition(v,mesh.GetVertexPosition(v)+offset);
             return GeoCommit(block,mesh,"Move block vertices");
         }
 

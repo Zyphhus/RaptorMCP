@@ -50,6 +50,12 @@ namespace RaptorMcp
                 if(first<0)return 'G';
                 feet=hits[first].point;
                 if(Vector3.Angle(hits[first].normal,Vector3.up)>slope)return 'S';
+                // On an incline the bottom sphere's tangent point lies uphill
+                // of the centre ray. Lift the capsule enough to touch the plane.
+                float cosine=Vector3.Dot(hits[first].normal,Vector3.up);
+                float extra=radius*(1f/Mathf.Max(.001f,cosine)-1f);
+                if(extra>step+.002f)return 'S';
+                feet+=Vector3.up*extra;
                 n=physics.OverlapCapsule(feet+Lift,feet+Lift+Span,Radius,overlaps,
                     Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
                 if(n==overlaps.Length)throw new InvalidOperationException("Too many capsule overlaps.");

@@ -18,39 +18,43 @@ function describe(t) {
   if(write) properties.scene={type:'string',description:'Exact active scene key from catalog.'};
   if(t.name!=='projects' && t.name!=='catalog')
     properties.args=parameters(t.name);
+  const required=write?['project','scene']:[];
+  if(properties.args?.required.length||properties.args?.oneOf)required.push('args');
   return { name:t.name,description:t.description,
-    inputSchema:{type:'object',properties,additionalProperties:false,required:write?['project','scene']:[]},
+    inputSchema:{type:'object',properties,additionalProperties:false,required},
     annotations:{readOnlyHint:!write,destructiveHint:!!t.edit,openWorldHint:false} };
 }
 function fail(code,message){ throw Object.assign(new Error(message),{code}); }
 async function route(method,p={}) {
+  if(!p||typeof p!=='object'||Array.isArray(p))fail(-32602,'Invalid params');
   switch(method) {
     case 'initialize': return {
       protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(p.protocolVersion)?p.protocolVersion:'2025-06-18',
-      serverInfo:{name:'raptor',version:'0.4.0'},capabilities:{tools:{}},
+      serverInfo:{name:'raptor',version:'0.5.0'},capabilities:{tools:{}},
       instructions:'Use catalog, then level_inspect. Wrap operation fields in args. Pass exact project and scene for edits. Use model_rebuild after block edits and check level_validate. Do not auto-save scenes.'};
     case 'ping': return {};
     case 'tools/list': return {tools:[...registry.values()].map(describe)};
     case 'tools/call': {
       const t=registry.get(p.name);
       if(!t) fail(-32602,'Unknown RAPTOR tool');
-      const input=p.arguments??{};
+      const input=p.arguments===undefined?{}:p.arguments;
       const schema=describe(t).inputSchema;
       if(!input || typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!Object.hasOwn(schema.properties,k)))
         fail(-32602,'Invalid tool fields. Put parameters inside args.');
-      for(const key of ['project','scene']) if(input[key]!==undefined && typeof input[key]!=='string')fail(-32602,'Invalid '+key);
+      for(const key of ['project','scene']) if(input[key]!==undefined && (typeof input[key]!=='string'||!input[key].trim()))fail(-32602,'Invalid '+key);
       if(input.args!==undefined && (!input.args || typeof input.args!=='object'||Array.isArray(input.args)))fail(-32602,'args must be an object');
       try {
+        if((t.edit||t.ui)&&(!input.project||!input.scene))throw Error('Pass project and scene from catalog for this change.');
         if(schema.properties.args)validate(schema.properties.args,input.args??{});
         if(t.name==='batch'||t.name==='query_batch')for(const step of input.args.steps){
           const entry=registry.get(step.tool);
           const valid=t.name==='batch'?entry?.edit&&!['batch'].includes(step.tool):
-            entry&&!entry.edit&&!entry.ui&&!['catalog','projects','query_batch','level_preview'].includes(step.tool);
+            entry&&!entry.edit&&!entry.ui&&!['catalog','projects','query_batch','level_preview','level_views'].includes(step.tool);
           if(!valid)throw Error('Invalid '+t.name+' step '+step.tool);
           validate(parameters(step.tool),step.args??{},step.tool);
         }
         const data=t.name==='projects' ? await instances() : await invoke(t,input);
-        if(t.name==='level_preview' && data.result?.pngBase64) {
+        if(['level_views','level_preview'].includes(t.name) && data.result?.pngBase64) {
           const {pngBase64,...info}=data.result;
           return {content:[{type:'text',text:JSON.stringify({context:data.context,result:info})},
             {type:'image',mimeType:'image/png',data:pngBase64}]};

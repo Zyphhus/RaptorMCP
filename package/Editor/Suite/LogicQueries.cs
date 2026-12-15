@@ -9,6 +9,13 @@ namespace RaptorMcp
 {
     internal static partial class Bridge
     {
+        // Unity Undo serializes absent string fields as empty strings.
+        static string OptionalLogicText(object item,string field)
+        {
+            var value=Text(item,field);
+            return string.IsNullOrEmpty(value)?null:value;
+        }
+
         static partial void RegisterLogic()
         {
             Add("logic_catalog", "Inspect optional Logic node types, including input/output port IDs. Optional kind (exact), search (substring), ports bool, offset and limit (1-100).", false, LogicCatalogQuery);
@@ -53,8 +60,8 @@ namespace RaptorMcp
         static object LogicSummary(Component c)
         {
             var graph = Read(c,"graph");
-            return new { target = Id(c.gameObject), name = c.gameObject.name, displayName = Text(c,"DisplayName"),
-                logicId = Text(c,"LogicId"), brain = Read(c,"IsBrain"), blueprint = Text(c,"BlueprintGuid"),
+            return new { target = Id(c.gameObject), name = c.gameObject.name, displayName = OptionalLogicText(c,"DisplayName"),
+                logicId = Text(c,"LogicId"), brain = Read(c,"IsBrain"), blueprint = OptionalLogicText(c,"BlueprintGuid"),
                 capabilities = Rows(c,"capabilities").Select(r => Text(r,"kind")).ToArray(),
                 nodes = Rows(graph,"nodes").Count(), wires = Rows(graph,"wires").Count() };
         }
@@ -85,7 +92,7 @@ namespace RaptorMcp
                 owner = LogicSummary(owner), version = Read(g,"version"),
                 nodes = LogicPage(a,Rows(g,"nodes").Select(n => new
                 {
-                    id = Text(n,"id"), kind = Text(n,"kind"), target = Text(n,"target"),
+                    id = Text(n,"id"), kind = Text(n,"kind"), target = OptionalLogicText(n,"target"),
                     arity = Read(n,"arity"), inlinePins = Rows(n,"inline").Select(v=>Text(v,"pin")).ToArray()
                 })),
                 wires = LogicPage(a,Rows(g,"wires").Select(w => new

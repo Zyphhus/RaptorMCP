@@ -57,7 +57,12 @@ namespace RaptorMcp
             rotations[0]=t.rotation;
             for(int i=1;i<count;i++)
             {
-                var turn=Quaternion.AngleAxis(step*i,Vector3.up);
+                // Normalize in degrees first. At large radii the sine of a
+                // nominal 360-degree turn leaves a measurable position error.
+                float angle=(step*i)%360f;
+                if(radial && angle==0f)
+                    throw new ArgumentException("The radial pattern repeats the original. Reduce count or change yawStep.");
+                var turn=Quaternion.AngleAxis(angle,Vector3.up);
                 positions[i]=radial?pivot+turn*(t.position-pivot):t.position+delta*i;
                 rotations[i]=turn*t.rotation;
                 CheckPatternPoint(positions[i]);
