@@ -112,6 +112,13 @@ namespace RaptorMcp
         {
             var c=activeCapture;
             if(c==null || c.reason!=null)return;
+            // Combined tests drive keys in real time but measure movement in game time.
+            // Keep this guard active during the final settling interval as well.
+            if(c.input!=null && (EditorApplication.isPaused || !Mathf.Approximately(Time.timeScale,1f)))
+            {
+                EndCapture(EditorApplication.isPaused?"input paused":"input time scale changed");
+                return;
+            }
             var body=c.body;
             if(!body || !body.enabled || !body.gameObject.activeInHierarchy ||
                body.gameObject.scene!=c.scene || SceneManager.GetActiveScene()!=c.scene)

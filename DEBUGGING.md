@@ -28,3 +28,15 @@ An initial geometry suite hit a Windows sharing violation in the scratch transpo
 - Run `node tests/history-interruption.mjs "<full scratch project path>" Assets/QA.unity` with an isolated project whose folder name starts with RaptorMcpQA. Use Edit Mode and no other writers. It moves the journal aside and restores it in a finally block. If the process is killed, inspect events.jsonl.before-interruption-test before doing anything else.
 
 Coverage is limited to these fixtures. This pass does not certify full native parity or authorize a public release.
+
+## Round 2 — interruption and repeatability
+
+Combined play tests used real time for virtual keys and game time for recording. Setting Time.timeScale to zero or 0.5 during a run left both active. The fix ends combined runs when the editor pauses or the game leaves normal speed, including during the final settling interval. Interrupted tests now fail the completion check. Standalone recordings and standalone input retain their own timing policies.
+
+- Five cycles of ten edit suites passed 205 checks. After the fix, the complete 37-suite regression pass passed 137 checks.
+- Ten protocol bursts returned 40,000 responses in order. Half were pings and half were intentionally incomplete edits, all rejected. Server validation and synthetic backup and restore also passed.
+- Freeze, slow motion, editor pause, interruption during settling, 30 route cancellations and a fresh run succeeded in the QA fixture.
+- Each Play Mode pass at target rates of 24, 60 and 144 FPS passed nine checks. One 24 FPS route took 10.13 seconds against a 12-second timeout. Five isolated repeats took 3.88 to 3.92 seconds. The full 24 FPS repeat took 3.92 seconds and passed all nine checks. The cause of the slower run remains unconfirmed. Target rates do not measure achieved frame rates.
+- The batch editor ended with no compilation or console errors and one warning. RAPTOR Focus Mode reported that Unity refused to maximize the editor panes. Interactive window behavior remains unverified.
+
+To repeat the clock checks, use a separate RaptorMcpQA project running the QA Walker in Assets/QA.unity at normal speed. Run `node tests/play-clock.mjs "<absolute QA project>" Assets/QA.unity <editor-pid>`. The test changes time scale and editor pause state temporarily, sends virtual input and restores normal speed. The recorded run used the fast QA transport for connector calls and Unity CLI for clock changes.

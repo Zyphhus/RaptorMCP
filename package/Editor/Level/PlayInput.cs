@@ -105,6 +105,8 @@ namespace RaptorMcp
             if(run?.active!=true)return;
             if(!Application.isPlaying || !EditorApplication.isPlayingOrWillChangePlaymode)EndKeyboardRun("play ended");
             else if(EditorApplication.isPaused)EndKeyboardRun("paused");
+            else if(activeCapture?.input==run && !Mathf.Approximately(Time.timeScale,1f))
+                EndKeyboardRun("time scale changed");
             else if(run.scene!=SceneManager.GetActiveScene())EndKeyboardRun("scene changed");
             else if(!run.device.added || !run.device.enabled)EndKeyboardRun("device unavailable");
             else if(run.route?.result!=null)EndKeyboardRun(run.route.result);
