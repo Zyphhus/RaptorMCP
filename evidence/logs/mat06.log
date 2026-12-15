@@ -1,0 +1,13 @@
+handles 22724:768,34113:18176
+PASS material inspection and bindings
+PASS floor paint and stale guards
+density {"face":0,"worldArea":4,"uvArea":1,"repeatsPerMeter":0.5,"texelsPerMeter":512,"min":[4.75,0],"max":[5.75,1]}
+PASS two-block UV seam and density
+swapped [
+  [ 'Assets/Materials/Blue.mat', 7 ],
+  [ 'Assets/Materials/Red.mat', 5 ]
+]
+PASS simultaneous palette swap
+null
+CLEANUP true
+Original scene inventory unchanged. Failures: 0

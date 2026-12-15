@@ -1,0 +1,11 @@
+handles 22724:768,38569:1280
+PASS repeatable plan
+PASS branching {"blocks":85,"check":{"clear":true,"checkedLinks":8,"failures":[],"connected":true,"reachableRooms":9,"unreachable":[],"totalDistance":96,"samples":784,"radius":0.35,"playerHeight":1.8},"route":[0,3,4,8]}
+PASS detects deliberately blocked passage
+PASS compact {"blocks":95,"check":{"clear":true,"checkedLinks":10,"failures":[],"connected":true,"reachableRooms":9,"unreachable":[],"totalDistance":120,"samples":980,"radius":0.35,"playerHeight":1.8},"route":[0,2,7]}
+PASS linear {"blocks":42,"check":{"clear":true,"checkedLinks":3,"failures":[],"connected":true,"reachableRooms":4,"unreachable":[],"totalDistance":36,"samples":294,"radius":0.35,"playerHeight":1.8},"route":[0,1,2,3]}
+Before spawn [{"code":"no_active_reference","id":null,"path":null,"message":"No active RAPTOR player spawn marker."}]
+After spawn {"scene":"","controllers":0,"activeMarkers":1,"issueCount":0,"truncated":false,"issues":[]}
+null
+CLEANUP true
+Original scene inventory unchanged. Failures: 0

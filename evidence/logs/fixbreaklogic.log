@@ -1,0 +1,10 @@
+handles 22724:768,37354:4352
+PASS reject absent node
+PASS reject comment as node
+PASS reject zero width
+PASS verify unchanged comment
+PASS reject inverted block
+PASS original geometry
+null
+CLEANUP true
+Original scene inventory unchanged. Failures: 0

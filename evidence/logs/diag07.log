@@ -1,0 +1,26 @@
+handles 22724:768,33887:15104
+created [["33424:12544","7d156db9b56b9d0070f76b89e01d3a20"],["37890:7424","0c90ed2f53bd247562c3f72a435feabc"],["37186:3328","6c4935f8c84940cd3cf0438d384a649b"],["37180:3328","4ccd85c206148d27e9a6611318d04b9e"]]
+owners [["33424:12544","54cddd9e8e57fd7dea1e222b153b2ffe"],["37890:7424","f9f3e1f9b06cdb51f998dc4113c3fe07"],["37186:3328","4ec0be731b22aaa736316ea852becc7c"],["37180:3328","3fdbe1e0dc0b267c5d8e151b65559cfd"]]
+FAIL native movers and controls error: query_batch: Query 2 (logic_inspect): Expected one active-scene Logic owner. Check logic_list.
+CLEANUP true
+Original scene inventory unchanged. Failures: 0
+node:internal/errors:999
+  const err = new Error(message);
+              ^
+
+[local diagnostic details removed]
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at checkExecSyncError (node:child_process:990:11)
+    at execFileSync (node:child_process:1026:15)
+[local diagnostic details removed]
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 9132,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v26.13.1

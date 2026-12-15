@@ -1,0 +1,28 @@
+handles 22724:768,35238:5888
+PASS room_create {"model":"35233:5888","blocks":[{"target":"35228:5888","name":"Floor"},{"target":"35223:5888","name":"Ceiling"},{"target":"35225:6400","name":"West"},{"target":"35220:6400","name":"East"},{"target":"35217:6400","name":"North"},{"target":"35214:6400",
+PASS block_create {"model":"35233:5888","target":"35350:11008","name":"Block","shape":"box","size":[1,1,1]}
+PASS block_geometry {"target":"35350:11008","revision":1,"space":"block local metres","vertexCount":8,"faceCount":6,"offset":0,"vertices":[{"vertex":0,"position":[0.5,0.5,-0.5]},{"vertex":1,"position":[0.5,0.5,0.5]},{"vertex":2,"position":[-0.5,0.5,0.5]},{"vertex":3,"po
+PASS face_uv {"target":"35350:11008","revision":2,"vertexCount":8,"faceCount":6}
+PASS face_material {"target":"35350:11008","revision":3,"vertexCount":8,"faceCount":6}
+PASS face_extrude {"target":"35350:11008","revision":4,"vertexCount":12,"faceCount":10}
+PASS block_edit {"target":"35350:11008","revision":5,"vertexCount":12,"faceCount":10}
+PASS block_transform {"target":"35350:11008","name":"Block","model":"35233:5888","position":[102.1,0.5,0],"rotation":[0,0,0],"scale":[1,1,1]}
+PASS block_duplicate {"target":"35204:8960","name":"Block (1)","model":"35233:5888","position":[102.1,1.5,0],"rotation":[0,0,0],"scale":[1,1,1]}
+PASS prism_create {"model":"35233:5888","target":"35208:9984","name":"Prism","sides":4}
+PASS block_create {"model":"35233:5888","target":"35211:11008","name":"Block (2)","shape":"stairs","size":[1,1,2]}
+PASS model_rebuild {"model":"35233:5888","vertices":486,"submeshes":2,"collision":true}
+PASS floor_probe {"ground":true,"clear":true,"point":[100,0,0],"slope":0,"floor":"35233:5888","overlaps":[]}
+PASS suite_model_check {"model":{"id":"35233:5888","name":"RAPTOR Mesh 2","scene":""},"needsBake":true,"editable":true,"lockReason":null,"blocksInHierarchy":10,"collidersInHierarchy":1,"rootVertices":486,"options":{"generateCollider":true,"mergeCoplanar":true,"optimizeTopo
+PASS suite_model_output {"model":{"id":"35233:5888","name":"RAPTOR Mesh 2","scene":""},"needsBake":true,"editable":true,"lockReason":null,"blocksInHierarchy":10,"collidersInHierarchy":1,"rootVertices":486,"options":{"generateCollider":true,"mergeCoplanar":true,"optimizeTopo
+PASS light_create {"light":{"id":"35193:5888","path":"/Spot Light","active":true,"position":[100,2,0],"rotation":[90,0,0]},"backend":"Live","kind":"Spot"}
+PASS light_edit {"light":{"id":"35193:5888","path":"/Spot Light","active":true,"position":[100,2,0],"rotation":[90,0,0]},"intensity":5,"range":8,"color":"#FFFFFF"}
+PASS prop_place {"id":"35188:5888","path":"/USP","active":true,"position":[101,1,0],"rotation":[0,0,0]}
+PASS level_validate {"scene":"","controllers":0,"activeMarkers":0,"issueCount":1,"truncated":false,"issues":[{"code":"no_active_reference","id":null,"path":null,"message":"No active RAPTOR player spawn marker."}]}
+PASS spawn_set {"count":1,"markers":[{"marker":{"id":"35202:6912","path":"/Player Reference","active":true,"position":[100,0,0],"rotation":[0,89.99999,0]},"enabled":true,"spawn":[100,0.05,0],"yaw":89.9999847,"eyeHeight":1.6,"editorOnly":true,"ground":{"collider":"3
+PASS batch [{"index":0,"tool":"block_create","result":{"model":"35118:5888","target":"35113:5888","name":"Block","shape":"box","size":[1,1,1]}},{"index":1,"tool":"block_duplicate","result":{"target":"35108:5888","name":"Block (1)","model":"35118:5888","position
+PASS level_inspect {"scene":"","path":"","dirty":true,"kind":"all","total":32,"offset":0,"items":[{"id":"35233:5888","path":"/RAPTOR Mesh 2","active":true,"position":[100,0,0],"rotation":[0,0,0],"localScale":[1,1,1],"components":["Transform","MeshFilter","MeshRenderer"
+error: batch: Step 1, block_edit: Expected one active-scene target for missingObject; use its current GameObject ID.
+PASS level_inspect {"scene":"","path":"","dirty":true,"kind":"all","total":32,"offset":0,"items":[{"id":"35233:5888","path":"/RAPTOR Mesh 2","active":true,"position":[100,0,0],"rotation":[0,0,0],"localScale":[1,1,1],"components":["Transform","MeshFilter","MeshRenderer"
+PASS rollback
+CLEANUP true
+Original scene inventory unchanged. Failures: 0

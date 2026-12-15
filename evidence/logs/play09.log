@@ -1,0 +1,11 @@
+Observed {
+  minDistance: 6.096156,
+  maxDistance: 6.096156,
+  minRise: 1.34962034,
+  maxDrop: 0,
+  minJumps: 1,
+  minLandings: 1,
+  grounded: true
+} blocked seconds 0.8002781
+PASS actual movement, wall, switch, door, trigger and lift
+PASS manual stop and combined cancellation

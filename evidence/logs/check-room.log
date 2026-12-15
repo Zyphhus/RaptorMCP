@@ -1,0 +1,3 @@
+RUN room unsaved-36828:3328
+PASS room, linked batch, prism, stairs, light, UV, stale revision, extrusion, collision, rollback { model: '43175:4352', vertices: 470, submeshes: 1, collision: true }
+DONE room 0

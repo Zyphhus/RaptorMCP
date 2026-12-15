@@ -1,0 +1,70 @@
+true
+[
+  'block_create',
+  'door_setup',
+  'block_create',
+  'elevator_setup',
+  'logic_switch_create',
+  'logic_trigger_create'
+]
+true
+true
+true
+Observed {
+  minDistance: 6.31295443,
+  maxDistance: 6.31295443,
+  minRise: 1.34964132,
+  maxDrop: 5.96046448e-8,
+  minJumps: 1,
+  minLandings: 1,
+  grounded: true
+} blocked seconds 0.8001246
+PASS actual movement, wall, switch, door, trigger and lift
+PASS manual stop and combined cancellation
+PLAY 1 0
+PASS interrupted combined test play_input_stop input stopped
+PASS interrupted combined test play_stop stopped
+PASS interrupted combined test play_cancel cancelled
+PASS standalone stop still permits measurement
+INTERRUPT 1 0
+true
+true
+true
+Observed {
+  minDistance: 6.094254,
+  maxDistance: 6.094254,
+  minRise: 1.34963131,
+  maxDrop: 0,
+  minJumps: 1,
+  minLandings: 1,
+  grounded: true
+} blocked seconds 0.800029635
+PASS actual movement, wall, switch, door, trigger and lift
+PASS manual stop and combined cancellation
+PLAY 2 0
+PASS interrupted combined test play_input_stop input stopped
+PASS interrupted combined test play_stop stopped
+PASS interrupted combined test play_cancel cancelled
+PASS standalone stop still permits measurement
+INTERRUPT 2 0
+true
+true
+true
+Observed {
+  minDistance: 6.095245,
+  maxDistance: 6.095245,
+  minRise: 1.34962916,
+  maxDrop: 0,
+  minJumps: 1,
+  minLandings: 1,
+  grounded: true
+} blocked seconds 0.800150931
+PASS actual movement, wall, switch, door, trigger and lift
+PASS manual stop and combined cancellation
+PLAY 3 0
+PASS interrupted combined test play_input_stop input stopped
+PASS interrupted combined test play_stop stopped
+PASS interrupted combined test play_cancel cancelled
+PASS standalone stop still permits measurement
+INTERRUPT 3 0
+true

@@ -1,0 +1,11 @@
+handles 22724:768,34883:8448
+PASS almost axis aligned path
+ramp undefined [ '.' ] true
+PASS 18 degree ramp walk
+PASS 18 degree ramp grid
+PASS radial duplicate
+PASS out of bounds transform
+PASS invalid batch rollback
+null
+CLEANUP true
+Original scene inventory unchanged. Failures: 0

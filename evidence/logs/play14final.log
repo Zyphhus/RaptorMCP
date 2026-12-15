@@ -1,0 +1,77 @@
+true
+[
+  'block_create',
+  'door_setup',
+  'block_create',
+  'elevator_setup',
+  'logic_switch_create',
+  'logic_trigger_create'
+]
+true
+true
+true
+Observed {
+  minDistance: 6.290802,
+  maxDistance: 6.290802,
+  minRise: 1.34962058,
+  maxDrop: 0,
+  minJumps: 1,
+  minLandings: 1,
+  grounded: true
+} blocked seconds 0.800120234
+PASS actual movement, wall, switch, door, trigger and lift
+PASS manual stop and combined cancellation
+PLAY 1 0
+PASS interrupted combined test play_input_stop input stopped
+PASS interrupted combined test play_stop stopped
+PASS interrupted combined test play_cancel cancelled
+PASS standalone stop still permits measurement
+INTERRUPT 1 0
+Route {"target":"34764:256","running":false,"passed":false,"reason":"stuck","elapsed":1.967636299999981,"total":3,"reached":0,"position":[0.4097514,0.07999998,1.88339746],"destination":[-2,0,-1],"distance":3.758628,"jumpAttempts":0,"jumps":0,"landings":0,"stalledSeconds":1.2007004999999253}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(route.passed && route.reached===3 && route.jumps>=1 && route.landings>=1)
+
+[local diagnostic details removed]
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+AUTO 1 1
+true
+true
+true
+Observed {
+  minDistance: 6.08855534,
+  maxDistance: 6.08855534,
+  minRise: 1.34869659,
+  maxDrop: 0,
+  minJumps: 1,
+  minLandings: 1,
+  grounded: true
+} blocked seconds 0.8000611
+PASS actual movement, wall, switch, door, trigger and lift
+PASS manual stop and combined cancellation
+PLAY 2 0
+PASS interrupted combined test play_input_stop input stopped
+PASS interrupted combined test play_stop stopped
+PASS interrupted combined test play_cancel cancelled
+PASS standalone stop still permits measurement
+INTERRUPT 2 0
+Route {"target":"34764:256","running":false,"passed":true,"reason":"completed","elapsed":3.54591460000006,"total":3,"reached":3,"position":[2.15035152,0.0799998045,2.174677],"destination":[2,0,2],"distance":0.243962228,"jumpAttempts":1,"jumps":1,"landings":1,"stalledSeconds":0.21132540000007793}
+PASS controller feedback, corners, jump and landing
+Route {"target":"34764:256","running":false,"passed":false,"reason":"stuck","elapsed":2.8892370999999457,"total":2,"reached":1,"position":[2.14966,0.07999998,4.32],"destination":[2,0,7],"distance":2.68536735,"jumpAttempts":1,"jumps":1,"landings":1,"stalledSeconds":1.20009129999994}
+PASS wall, recovery jump, stuck detection and input release
+PASS route cancellation
+AUTO 2 0
+true

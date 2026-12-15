@@ -1,0 +1,36 @@
+true
+[
+  'block_create',
+  'door_setup',
+  'block_create',
+  'elevator_setup',
+  'logic_switch_create',
+  'logic_trigger_create'
+]
+true
+true
+true
+Observed {
+  minDistance: 6.24684429,
+  maxDistance: 6.24684429,
+  minRise: 1.34962916,
+  maxDrop: 0,
+  minJumps: 1,
+  minLandings: 1,
+  grounded: true
+} blocked seconds 0.800875247
+PASS actual movement, wall, switch, door, trigger and lift
+PASS manual stop and combined cancellation
+PLAY 1 0
+PASS interrupted combined test play_input_stop input stopped
+PASS interrupted combined test play_stop stopped
+PASS interrupted combined test play_cancel cancelled
+PASS standalone stop still permits measurement
+INTERRUPT 1 0
+Route {"target":"28606:256","running":false,"passed":true,"reason":"completed","elapsed":3.6923867000000143,"total":3,"reached":3,"position":[2.154111,0.07999992,2.1794374],"destination":[2,0,2],"distance":0.249695688,"jumpAttempts":1,"jumps":1,"landings":1,"stalledSeconds":0.21099280000001386}
+PASS controller feedback, corners, jump and landing
+Route {"target":"28606:256","running":false,"passed":false,"reason":"stuck","elapsed":2.8904938000000016,"total":2,"reached":1,"position":[2.153773,0.07999998,4.32],"destination":[2,0,7],"distance":2.68559957,"jumpAttempts":1,"jumps":1,"landings":1,"stalledSeconds":1.200415200000009}
+PASS wall, recovery jump, stuck detection and input release
+PASS route cancellation
+AUTO 1 0
+true

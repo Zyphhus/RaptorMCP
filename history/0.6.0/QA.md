@@ -1,0 +1,30 @@
+# Two-round RAPTOR MCP check
+
+Unity 6000.7.0f1, RAPTOR 1.1.0, Windows. The tests ran against a separate empty additive scene. The external runner closed each disposable scene and compared the original scene inventory before and after. That comparison covers inventory fields, not every serialized property. No user scene was saved.
+
+## Round 1
+
+- Server preflight tests caught nine failing checks. The server now advertises required arguments, rejects malformed requests, empty project selection, missing edit context, invalid owner filters, non-finite numbers and unsafe integers before forwarding. See tests/serverqa.mjs.
+- A path offset by 0.00001 m failed on open ground. A capsule on an 18.4 degree ramp also returned blocked. Short links now use endpoint clearance, and capsule centres account for the slope. See tests/break.mjs.
+- A 180-degree radial pattern repeated its source at a radius of 1000 m. Moving a block beyond the editor guard also succeeded. Geometry checks now reject both. The batch rollback test passed before and after fixes.
+- Missing node IDs and comment IDs were accepted by node movement. Subpixel comments could round to zero width. A cube face could move straight through the base. Tests check that rejected operations leave the comment and mesh intact. See tests/breaklogic.mjs.
+- Code review also tightened whole-model material scope, protected Logic components and saved-model lookup across scenes. These extra guards were not individually exercised against matching assets.
+
+## Round 2
+
+The mixed batch test checks rollback of an existing mesh and graph. Unity serializes some absent strings as empty during Undo. The inspector now reports a consistent null for those optional fields. Diagonal pushes could still invert a block, so translations now check the moved face plane against adjacent vertices. This is a conservative check and does not prove arbitrary meshes free from self-intersections.
+
+The suite also checks a valid graph and face edit, stale revision rejection, rounded no-op movement, valid negative-angle radial copies, read-only batch restrictions, oversized route searches and an out-of-scene target. See tests/stress.mjs.
+
+## Reproduction
+
+Run `node tests/serverqa.mjs` offline. For each Unity test use a fresh empty unsaved scene and pass the full project path and its exact unsaved scene key. The cross-scene case assumes a Player Reference is outside the disposable scene. Close each scratch scene without saving. No test here enters Play Mode.
+
+
+## Feature verification
+
+A four-view preview passed in the disposable scene but the original map reproduced an idle-camera rejection twice. The editor had retained a SceneView camera outside a GUI event with no active render target. The revised guard allows this state. Two subsequent map captures succeeded after recompilation. The fixtures also passed the arc collision, stair tread height and checkpoint restore tests, including refusal of a mismatched model and preservation of a later addition.
+
+## Materials and UV checks in 0.6
+
+The materials fixture used adjacent two-metre cubes and separate red and blue material assets. One top face was painted while the other five faces retained their assignments and UVs. The face selection rejected a bad token and a stale revision. The projected top faces shared both UV coordinates along the seam. A two-metre repeat returned 512 texels per metre at 1024 resolution. Repeated IDs and a projection that would flatten the UV polygon were rejected. Swapping the original material assignments yielded seven blue faces and five red, and reusing the prior plan was refused. The original scene inventory matched after cleanup.

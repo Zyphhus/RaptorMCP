@@ -1,0 +1,9 @@
+RUN stress unsaved-45954:3328
+PASS rollback mixed graph and mesh
+PASS valid move and stale revision
+PASS diagonal inversion
+PASS no-op node
+PASS nonrepeating radial
+PASS read-only batch and filters
+PASS cross-scene target
+DONE stress 0

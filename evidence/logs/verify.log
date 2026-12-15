@@ -1,0 +1,5 @@
+handles 22724:768,35197:7424
+PASS room, linked batch, prism, stairs, light, UV, stale revision, extrusion, collision, rollback { model: '35234:6400', vertices: 470, submeshes: 1, collision: true }
+
+CLEANUP true
+Original scene inventory unchanged. Failures: 0

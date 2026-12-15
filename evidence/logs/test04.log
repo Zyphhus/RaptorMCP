@@ -1,0 +1,24 @@
+handles 22724:768,37574:3328
+fixture Assets/MCPFixture_dbd1023bcc644ecda301426fffa4ad44.asset f9b4ee694ec32be488e0ae12acbb325e
+PASS structures
+PASS measurements
+GG.....................GG
+GG.....................GG
+GG.....................GG
+GG.........********....GG
+GG.........*X.....*....GG
+GG.........*X.....*....GG
+GG....A*****X.....B....GG
+GG..........X..........GG
+GG..........X..........GG
+GG.....................GG
+GG.....................GG
+GG.....................GG
+GG.....................GG
+PASS detour and no route
+PASS blueprint asset inspection
+PASS blueprints
+null
+CLEANUP true
+FIXTURE REMOVED true
+Original scene inventory unchanged. Failures: 0

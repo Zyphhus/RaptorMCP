@@ -1,0 +1,13 @@
+fixture Assets/RaptorQAfec8401433f7464ca097a66f2ab65aff.asset
+handles 22724:768,37580:9472
+PASS persistent mover and control IDs
+issues {"total":0,"offset":0,"items":[]}
+compiler {"logicId":"9757675962ce5554c16530975cc79cdd","nodes":4,"ticksPerSecond":30,"hash":"07f3659f5b36d62b","disabled":[],"problems":[]} refs 2
+compiler {"logicId":"d391d3a53f9d3d3dc13f738b6e649bcc","nodes":4,"ticksPerSecond":30,"hash":"052dd65f0f47d6fa","disabled":[],"problems":[]} refs 2
+PASS native movers and controls
+new asset Assets/RaptorQAfec8401433f7464ca097a66f2ab65aff.asset b634ac3efedb63d40a93d576ceca1a49
+PASS blueprint round trip
+null
+CLEANUP true
+PASS removed test asset
+Original scene inventory unchanged. Failures: 0

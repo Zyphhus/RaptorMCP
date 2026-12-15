@@ -1,0 +1,131 @@
+Unity command ID,Test profile binding,Status,Related MCP tools,Scope,1.2 status,Native dispatch,Test evidence,1.3 status
+Main Menu/Component/RAPTOR/Block,,Related,block_create primitive_create,Create a block or model instead of attaching a component to an existing object.,Related,component,Handler or menu resolved,Related
+Main Menu/Component/RAPTOR/Group,,Related,group_create group_ungroup,Group siblings and promote children. No arbitrary component attachment.,Related,component,Handler or menu resolved,Related
+Main Menu/Component/RAPTOR/Model,,Related,block_create primitive_create,Create a block or model instead of attaching a component to an existing object.,Related,component,Handler or menu resolved,Related
+Main Menu/Component/RAPTOR/Skip Light Volume,,Equivalent,skip_light_volume,See command limits in COMMANDS.md. Native action also available.,Gap,component,Handler or menu resolved,Equivalent
+Main Menu/Tools/RAPTOR/Build Selected Model,,Related,model_rebuild,Rebuilds editable output. Persistent model building is separate.,Related,menu,Handler or menu resolved,Related
+Main Menu/Tools/RAPTOR/Hotspot/Edit Sheet,,Related,hotspot_catalog hotspot_create,See command limits in COMMANDS.md. Native action also available.,Gap,menu,Handler or menu resolved,Related
+Main Menu/Tools/RAPTOR/Hotspot/Make Sheet from Selection,,Related,hotspot_create,See command limits in COMMANDS.md. Native action also available.,Gap,menu,Handler or menu resolved,Related
+Main Menu/Tools/RAPTOR/Hotspot/Make Tiling Copies,,Related,hotspot_tile_plan hotspot_tile_build,One rectangular patch to new assets.,Gap,menu,Built a dedicated test copy,Native only
+Main Menu/Tools/RAPTOR/Hotspot/Patches,,Related,hotspot_catalog hotspot_fit,See command limits in COMMANDS.md. Native action also available.,Gap,menu,Handler or menu resolved,Related
+Main Menu/Tools/RAPTOR/Maintenance/Rebuild Player Reference,,Related,spawn_inspect spawn_set,Placement and checks only.,Related,menu,Handler or menu resolved,Related
+Main Menu/Tools/RAPTOR/Maintenance/Remove Old Files,,Related,maintenance_plan maintenance_run,Explicit acknowledgment and matching plan. Project writes outside Undo. Cleanup uses native confirmation.,Gap,menu,Preview and guards only. Empty sync tested.,Native only
+Main Menu/Tools/RAPTOR/Maintenance/Repair Tiling Copies,,Related,maintenance_plan maintenance_run,Explicit acknowledgment and matching plan. Project writes outside Undo. Cleanup uses native confirmation.,Gap,menu,Preview and guards only. Empty sync tested.,Native only
+Main Menu/Tools/RAPTOR/Maintenance/Sync Components Now,,Related,maintenance_plan maintenance_run,Explicit acknowledgment and matching plan. Project writes outside Undo. Cleanup uses native confirmation.,Gap,menu,Preview and guards only. Empty sync tested.,Native only
+Main Menu/Tools/RAPTOR/Open Editor,,Equivalent,suite_open,Open editor.,Equivalent,menu,"Dispatch returned, effect not asserted",Equivalent
+Main Menu/Tools/RAPTOR/Render/Preview Settings,,Related,render_preview_state suite_action,Inspect preview and use native UI for settings.,Gap,menu,Read provider state,Native only
+RAPTOR/Apply Material,Shift+T,Equivalent,face_material surface_paint,Specify asset paths and target explicitly.,Equivalent,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Blockout 1,Alt+Shift+1,Interactive,,Workspace presets or visibility.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Blockout 2,Alt+Shift+2,Interactive,,Workspace presets or visibility.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Blockout 3,Alt+Shift+3,Interactive,,Workspace presets or visibility.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Blockout 4,Alt+Shift+4,Interactive,,Workspace presets or visibility.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Blockout 5,Alt+Shift+5,Interactive,,Workspace presets or visibility.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Hide UI,Alt+Shift+Z,Interactive,,Workspace presets or visibility.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Comment,C,Equivalent,logic_comment_add,Create comment.,Equivalent,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Logic Copy,Ctrl+C,Interactive,,System clipboard and interactive graph selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Cut,Ctrl+X,Interactive,,System clipboard and interactive graph selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Delete,Del,Related,logic_record_remove logic_disconnect,Individual disconnected records and wires.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Logic Duplicate,Ctrl+D,Related,logic_node_duplicate,One node at a time.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Logic Find,Ctrl+F,Related,logic_inspect logic_list,Read graph records without canvas navigation.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Logic Frame All,Home,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Frame Selection,F,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold 2,2,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold Ctrl Num0,Ctrl+Num 0,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold Ctrl Num2,Ctrl+Num 2,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold E,E,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold G,G,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold H,H,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold L,L,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold Q,Q,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold R,R,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold T,T,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold V,V,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold W,W,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Hold Y,Y,Interactive,,Canvas navigation and held shortcuts.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Nudge Down,Down Arrow,Equivalent,logic_node_move,Choose node and set offsets in graph units.,Equivalent,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Logic Nudge Left,Left Arrow,Equivalent,logic_node_move,Choose node and set offsets in graph units.,Equivalent,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Logic Nudge Right,Right Arrow,Equivalent,logic_node_move,Choose node and set offsets in graph units.,Equivalent,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Logic Nudge Up,Up Arrow,Equivalent,logic_node_move,Choose node and set offsets in graph units.,Equivalent,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Logic Paste,Ctrl+V,Interactive,,System clipboard and interactive graph selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Logic Quick Add,Tab,Related,logic_node_add,Explicit node type.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Logic Select All,Ctrl+A,Interactive,,Interactive selection or panel.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Materials,Ctrl+Space,Interactive,,Interactive selection or panel.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Measure Tool,M,Related,face_measure object_bounds,Measure objects and faces.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Align Objects To Workplane,Alt+E,Related,block_align_plane,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Align To Target,Alt+T,Related,block_align,Block alignment only.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Align Workplane To Object,Alt+Q,Related,face_plane,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Bevel,F,Related,edge_bevel vertex_bevel,Single-element bevel without a modal preview.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Bevel Tool,Alt+F,Related,edge_bevel vertex_bevel,Single-element bevel without a modal preview.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Block Tool,Shift+B,Related,block_create primitive_create,Specified dimensions and transform.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Bridge Tool,Alt+B,Related,edge_bridge,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Center Origin,End,Equivalent,block_origin,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Mesh Clear Rotation Scale,Ctrl+Num 0,Equivalent,block_freeze,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Mesh Clip Caps,Ctrl+Shift+X,Related,block_cut face_split face_grid_cut,"Plane cuts, diagonals and regular grids only.",Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Clipping Tool,Shift+X,Related,block_cut face_split face_grid_cut,"Plane cuts, diagonals and regular grids only.",Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Collapse,Shift+O,Related,edge_collapse,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Connect,V,Related,face_split edge_split,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Cycle Selection Mode,Space,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Default Normals,K,Equivalent,edge_normals,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Mesh Displacement Tool,Shift+D,Related,face_displace_preview face_displace,Planar quad and supported cage vertices.,Gap,shortcut,Verified preview and edits,Native only
+RAPTOR/Mesh Dissolve Combine,Backspace,Related,edge_dissolve,Dissolve a diagonal between compatible coplanar triangles.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Edge Arch Tool,Y,Related,edge_arch,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Edge Mode,2,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Extend Detach,N,Related,face_extract,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Face Mode,3,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Fill Hole,P,Related,hole_fill,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Frame Selection,Shift+A,Related,suite_frame,Object selection only.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Grid Larger,],Equivalent,suite_grid_step,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,"Dispatch returned, effect not asserted",Equivalent
+RAPTOR/Mesh Grid Smaller,[,Equivalent,suite_grid_step,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,"Dispatch returned, effect not asserted",Equivalent
+RAPTOR/Mesh Grow Selection,Num +,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Hard Normals Hide,H,Related,edge_normals face_hide,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Hotspot,Shift+H,Related,hotspot_fit,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Hotspot Each Face,Alt+H,Related,hotspot_fit,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Inset,Shift+I,Equivalent,face_inset,One face per call.,Equivalent,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Mesh Invert Selection,Ctrl+I,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Knife Tool,C,Related,block_cut face_split face_grid_cut,"Plane cuts, diagonals and regular grids only.",Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Lift Material,Ctrl+M,Related,material_usage,Inspect material assignments.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Maximize View,Shift+Z,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Merge,Shift+M,Related,edge_collapse,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Mirror Tool,Shift+F,Related,block_mirror,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Move Path Trace Down,Ctrl+Num 2,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Move Tool,T,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Nudge Down,Down Arrow,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Nudge Left,Left Arrow,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Nudge Right,Right Arrow,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Nudge Up,Up Arrow,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Object Mode,4,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Path Extrude,Alt+X,Related,face_path_extrude,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Pick Workplane,Shift+Q,Related,face_plane,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Pivot,Insert,Related,block_origin,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Polygon Tool,Shift+P,Related,prism_create,Polygon footprint plus extrusion.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Redo,Ctrl+Y,Related,suite_history,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Redo (Shift),Ctrl+Shift+Z,Related,suite_history,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Repeat Last,Shift+G,Related,history_repeat,Last eligible connector edit on an explicit target.,Gap,shortcut,Repeated block transform,Native only
+RAPTOR/Mesh Resize,Q,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Rotate To Target,Alt+R,Equivalent,block_rotate_to,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Mesh Scale,R,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Select Gizmo,Shift+S,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Select Loop,L,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Select Ribs,Ctrl+G,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Select Ring Thicken,G,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Set Origin To Target,Alt+O,Equivalent,block_origin,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Mesh Shrink Selection,Num -,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Snap Edge To Edge,I,Equivalent,edge_snap,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Mesh Snap To Grid,Ctrl+B,Related,block_snap block_snap_preview,Translate whole blocks by pivot or vertex. No vertex deformation or bridging.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Snap To Vertex Bridge,B,Related,block_snap block_snap_preview,Translate whole blocks by pivot or vertex. No vertex deformation or bridging.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Soft Normals,J,Equivalent,edge_normals,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Mesh Split Extract Separate,Alt+N,Related,face_extract,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Texture Rotate Left,"Alt+,",Related,face_uv,Set explicit UV values per face.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Texture Rotate Right,Alt+.,Related,face_uv,Set explicit UV values per face.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Texture Scale Down,Alt+[,Related,face_uv,Set explicit UV values per face.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Texture Scale Up,Alt+],Related,face_uv,Set explicit UV values per face.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Texture Shift Down,Alt+Down Arrow,Related,face_uv,Set explicit UV values per face.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Texture Shift Left,Alt+Left Arrow,Related,face_uv,Set explicit UV values per face.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Texture Shift Right,Alt+Right Arrow,Related,face_uv,Set explicit UV values per face.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Texture Shift Up,Alt+Up Arrow,Related,face_uv,Set explicit UV values per face.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Undo,Ctrl+Z,Related,suite_history,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Mesh Unhide Faces,U,Equivalent,face_unhide_all,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Equivalent
+RAPTOR/Mesh Vertex Mode,1,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive
+RAPTOR/Mesh Weld UVs,Ctrl+F,Related,uv_weld,See command limits in COMMANDS.md. Native action also available.,Gap,shortcut,Handler or menu resolved,Related
+RAPTOR/Rotate Tool,E,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.,Related,shortcut,Handler or menu resolved,Related
+RAPTOR/Select Tool,W,Interactive,,Interactive mode or sub-element selection.,Interactive,shortcut,Handler or menu resolved,Interactive

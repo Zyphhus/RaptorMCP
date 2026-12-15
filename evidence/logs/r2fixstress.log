@@ -1,0 +1,11 @@
+handles 22724:768,31870:24320
+PASS rollback mixed graph and mesh
+PASS valid move and stale revision
+PASS diagonal inversion
+PASS no-op node
+PASS nonrepeating radial
+PASS read-only batch and filters
+PASS cross-scene target
+null
+CLEANUP true
+Original scene inventory unchanged. Failures: 0

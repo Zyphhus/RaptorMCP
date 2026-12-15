@@ -1,0 +1,55 @@
+handles 22724:768,37327:3840
+FAIL rollback mixed graph and mesh Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    comments: {
+      items: [],
+      offset: 0,
+      total: 0
+...
+          kind: 'flow.wait',
++         target: ''
+-         target: null
+        }
+      ],
+      offset: 0,
+      total: 1
+    },
+    owner: {
++     blueprint: '',
+-     blueprint: null,
+      brain: true,
+      capabilities: [],
++     displayName: '',
+-     displayName: null,
+      logicId: '
+PASS valid move and stale revision
+FAIL diagonal inversion Missing expected rejection.
+PASS no-op node
+PASS nonrepeating radial
+PASS read-only batch and filters
+PASS cross-scene target
+CLEANUP true
+Original scene inventory unchanged. Failures: 0
+node:internal/errors:999
+  const err = new Error(message);
+              ^
+
+[local diagnostic details removed]
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at checkExecSyncError (node:child_process:990:11)
+    at execFileSync (node:child_process:1026:15)
+[local diagnostic details removed]
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 21080,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v26.13.1

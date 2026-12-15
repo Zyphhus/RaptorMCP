@@ -1,0 +1,9 @@
+RUN gameplay unsaved-47438:1792
+PASS persistent mover and control IDs
+issues {"total":0,"offset":0,"items":[]}
+compiler {"logicId":"7efbfabdd1bcd577d550fa3ceb2ca08f","nodes":4,"ticksPerSecond":30,"hash":"2724461adacc2292","disabled":[],"problems":[]} refs 2
+compiler {"logicId":"48bf649112bee5249fa77e13a1db3497","nodes":4,"ticksPerSecond":30,"hash":"07f45fd56f4c829a","disabled":[],"problems":[]} refs 2
+PASS native movers and controls
+new asset Assets/Test1797317795540.asset e843948c09a24a04fb0df54543da7213
+PASS blueprint round trip
+DONE gameplay 0

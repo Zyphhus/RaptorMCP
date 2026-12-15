@@ -1,0 +1,980 @@
+{
+  "player": {
+    "target": "45972:256",
+    "path": "/QA Walker",
+    "position": [
+      0,
+      0.07999984,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "grounded": true,
+    "collisions": "Below",
+    "radius": 0.35,
+    "height": 1.8,
+    "stepOffset": 0.32,
+    "slopeLimit": 45,
+    "frame": 642,
+    "gameTime": 7.1993133928571424,
+    "paused": false
+  },
+  "sequence": [
+    {
+      "seconds": 0.34,
+      "keys": [
+        "D"
+      ]
+    },
+    {
+      "seconds": 0.25,
+      "keys": [
+        "W"
+      ]
+    },
+    {
+      "seconds": 0.16,
+      "keys": [
+        "W",
+        "Space"
+      ]
+    },
+    {
+      "seconds": 1.4,
+      "keys": [
+        "W"
+      ]
+    },
+    {
+      "seconds": 0.25,
+      "keys": []
+    }
+  ],
+  "report": {
+    "target": "45972:256",
+    "recording": false,
+    "reason": "complete",
+    "samples": 250,
+    "seconds": 2.8094161989795907,
+    "requestedSeconds": 2.8,
+    "start": [
+      0,
+      0.07999984,
+      0
+    ],
+    "position": [
+      2.92253256,
+      0.0799998045,
+      4.35248566
+    ],
+    "grounded": true,
+    "jumps": 1,
+    "landings": 1,
+    "ceilingHits": 0,
+    "blockedSeconds": 0.8001246,
+    "horizontalDistance": 6.31295443,
+    "peakSpeed": 5.29667568,
+    "maxRise": 1.34964132,
+    "maxDrop": 5.96046448e-8,
+    "trace": [
+      {
+        "seconds": 0,
+        "position": [
+          0,
+          0.07999984,
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.05281989795918296,
+        "position": [
+          0.06379666,
+          0.07999984,
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.08615399659863954,
+        "position": [
+          0.1519273,
+          0.07999996,
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.11948839994331006,
+        "position": [
+          0.273965061,
+          0.07999996,
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.1528231009070291,
+        "position": [
+          0.423434675,
+          0.07999996,
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.18616719812925098,
+        "position": [
+          0.589568,
+          0.0799999,
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.21950419501133744,
+        "position": [
+          0.756253,
+          0.0799999,
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.2528502976190472,
+        "position": [
+          0.9229835,
+          0.07999984,
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.2861836947278906,
+        "position": [
+          1.08965051,
+          0.0799999,
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.3195166950113375,
+        "position": [
+          1.25631547,
+          0.07999996,
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.3528508007369613,
+        "position": [
+          1.422986,
+          0.07999996,
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.38619399801587306,
+        "position": [
+          1.589702,
+          0.0799999,
+          0
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.4195273951247165,
+        "position": [
+          1.73710239,
+          0.0799999,
+          0.0305818785
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.4528976969954641,
+        "position": [
+          1.85624981,
+          0.0799999,
+          0.106302813
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.4862309948979586,
+        "position": [
+          1.95234907,
+          0.07999984,
+          0.218314216
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.5195660005668934,
+        "position": [
+          2.02995658,
+          0.07999984,
+          0.359691232
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.5528988945578233,
+        "position": [
+          2.09262371,
+          0.07999996,
+          0.5229058
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.5862627976190478,
+        "position": [
+          2.14327121,
+          0.07999984,
+          0.689725339
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.6195967970521536,
+        "position": [
+          2.184131,
+          0.07999984,
+          0.8563953
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 0.6529517998866208,
+        "position": [
+          2.2177043,
+          0.16427967,
+          1.02317035
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 0.6863026998299322,
+        "position": [
+          2.25006938,
+          0.400931925,
+          1.18992484
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 0.7197821003401366,
+        "position": [
+          2.28255916,
+          0.6138841,
+          1.35732186
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 0.7531164965986399,
+        "position": [
+          2.314908,
+          0.8014147,
+          1.52399385
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 0.7864500992063483,
+        "position": [
+          2.34725642,
+          0.9644958,
+          1.69066179
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 0.8197858985260762,
+        "position": [
+          2.37960672,
+          1.10314047,
+          1.85734081
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 0.8531188988095231,
+        "position": [
+          2.41195464,
+          1.21732843,
+          2.024006
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 0.8864536989795919,
+        "position": [
+          2.444304,
+          1.30707657,
+          2.19067979
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 0.919786600056689,
+        "position": [
+          2.47665167,
+          1.37237513,
+          2.35734439
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 0.9531206986961447,
+        "position": [
+          2.5090003,
+          1.41323078,
+          2.524015
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 0.9864547973356004,
+        "position": [
+          2.54134917,
+          1.42964113,
+          2.69068527
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 1.0198107001133785,
+        "position": [
+          2.573719,
+          1.42155731,
+          2.85746479
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 1.0531455994897954,
+        "position": [
+          2.60606861,
+          1.38905942,
+          3.0241394
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 1.0864788973922899,
+        "position": [
+          2.63841677,
+          1.33211792,
+          3.190806
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 1.1198612953514733,
+        "position": [
+          2.67081237,
+          1.25059426,
+          3.35771775
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 1.1531955994897949,
+        "position": [
+          2.70316124,
+          1.14472449,
+          3.52438927
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 1.1865305980725616,
+        "position": [
+          2.735511,
+          1.014406,
+          3.69106436
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 1.2198635983560084,
+        "position": [
+          2.76785874,
+          0.8596505,
+          3.85772943
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 1.2531971938775506,
+        "position": [
+          2.800207,
+          0.6804477,
+          4.02439737
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 1.2865323979591832,
+        "position": [
+          2.83255672,
+          0.4767896,
+          4.19107342
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 1.3198655966553279,
+        "position": [
+          2.86490464,
+          0.248698711,
+          4.32300854
+        ],
+        "grounded": false
+      },
+      {
+        "seconds": 1.3532228954081624,
+        "position": [
+          2.896925,
+          0.0799998641,
+          4.344918
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.3865583971088427,
+        "position": [
+          2.91792369,
+          0.0799998641,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.4198923965419503,
+        "position": [
+          2.92253256,
+          0.0799998641,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.453286600056689,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.486620599489795,
+        "position": [
+          2.92253256,
+          0.0799998641,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.5199555980725616,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.5532887967687063,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.5866225977891162,
+        "position": [
+          2.92253256,
+          0.0799998641,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.61995679563492,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.6532907950680276,
+        "position": [
+          2.92253256,
+          0.0799998641,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.6866254960317448,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.719959098639455,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.7532926941609972,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.7866268990929708,
+        "position": [
+          2.92253256,
+          0.0799998641,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.819961295351474,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.8532955994897957,
+        "position": [
+          2.92253256,
+          0.0799998641,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.8866297973356012,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.9199636975623573,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.9532965986394561,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 1.9866307964852599,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.0199656958616785,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.0532995960884346,
+        "position": [
+          2.92253256,
+          0.0799998641,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.0866482001133786,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.119982596371882,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.153349496882086,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.1866831986961444,
+        "position": [
+          2.92253256,
+          0.07999992,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.220017098922902,
+        "position": [
+          2.92253256,
+          0.0799998641,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.253352097505669,
+        "position": [
+          2.92253256,
+          0.0799998641,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.286684998582766,
+        "position": [
+          2.92253256,
+          0.0799998641,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.3200193948412693,
+        "position": [
+          2.92253256,
+          0.0799998641,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.3533538973922905,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.386686699263038,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.4200206986961454,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.453354995748299,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.487164696712018,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.520497498582767,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.553832100340136,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.587166900510203,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.620500595238095,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.6538358985260775,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.687170195578231,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.72052699829932,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.7538596938775513,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.7871934948979593,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      },
+      {
+        "seconds": 2.8094161989795907,
+        "position": [
+          2.92253256,
+          0.0799998045,
+          4.35248566
+        ],
+        "grounded": true
+      }
+    ]
+  },
+  "status": {
+    "running": false,
+    "reason": "completed",
+    "index": 5,
+    "count": 5,
+    "elapsed": 2.399999976158142,
+    "duration": 2.399999976158142
+  },
+  "result": {
+    "passed": true,
+    "failures": [],
+    "observed": {
+      "minDistance": 6.31295443,
+      "maxDistance": 6.31295443,
+      "minRise": 1.34964132,
+      "maxDrop": 5.96046448e-8,
+      "minJumps": 1,
+      "minLandings": 1,
+      "grounded": true
+    },
+    "reason": "complete",
+    "samples": 250
+  },
+  "logic": {
+    "frame": 951,
+    "paused": false,
+    "host": null,
+    "localReady": true,
+    "steps": 535,
+    "bindings": 4,
+    "objects": {
+      "total": 4,
+      "offset": 0,
+      "items": [
+        {
+          "target": "43120:768",
+          "name": "Moving part 1",
+          "logicId": "91ff3550d6665d7b29e266ccabd7fd12",
+          "active": true,
+          "position": [
+            8,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "capabilities": [
+            "raptor.cap.move"
+          ],
+          "moving": false,
+          "isOn": null,
+          "occupied": null
+        },
+        {
+          "target": "42417:768",
+          "name": "Moving part 1",
+          "logicId": "b0c896829f666c3a28d677e929aa8705",
+          "active": true,
+          "position": [
+            10,
+            2.25,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "capabilities": [
+            "raptor.cap.move"
+          ],
+          "moving": false,
+          "isOn": null,
+          "occupied": null
+        },
+        {
+          "target": "38888:768",
+          "name": "Mover Switch",
+          "logicId": "0c846dae66e0fc40c7fa9868353363f0",
+          "active": true,
+          "position": [
+            0,
+            1.6,
+            1.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "capabilities": [
+            "raptor.cap.use"
+          ],
+          "moving": null,
+          "isOn": true,
+          "occupied": null
+        },
+        {
+          "target": "43532:1280",
+          "name": "Mover Trigger",
+          "logicId": "58eb5287b7d75b215e760f382678c929",
+          "active": true,
+          "position": [
+            2,
+            1,
+            3
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "capabilities": [
+            "raptor.cap.volume"
+          ],
+          "moving": null,
+          "isOn": null,
+          "occupied": true
+        }
+      ]
+    }
+  }
+}

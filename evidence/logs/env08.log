@@ -1,0 +1,13 @@
+original settings 73f6f967b09fb84f50856027b2eecf4d
+handles 22724:768,34901:11520
+temporary sky Assets/MCPAtmosphere83d2fd9ecc5843efabdc15e681579566.mat 6c9b26627f9797b4fbfd55831d23636f
+PASS fog rollback
+atmosphere {"fog":{"enabled":true,"color":"#ABCDEF","mode":"linear","density":0.01,"start":3,"end":47},"ambient":{"mode":"trilight","skyColor":"#AABBCC","equatorColor":"#809090","groundColor":"#303030","intensity":1},"skybox":{"name":"MCPAtmosphere83d2fd9ecc5843efabdc15e681579566","path":"Assets/MCPAtmosphere83d2fd9ecc5843efabdc15e681579566.mat","shader":"Skybox/Procedural"},"effectiveSun":"36908:3840","sun":"36908:3840"}
+sun after clearing null effective 36908:3840
+PASS atmosphere and sun
+PASS reflections and volumes
+null
+CLEANUP true
+PASS removed temporary sky
+final settings 73f6f967b09fb84f50856027b2eecf4d
+Original scene inventory unchanged. Failures: 0

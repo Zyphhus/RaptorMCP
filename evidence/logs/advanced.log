@@ -1,0 +1,26 @@
+handles 22724:768,34860:6400
+PASS hallway_create {"model":"34873:6400","blocks":["34866:6400","34867:6400","34865:6912","34843:6400","34840:6400","34837:6400","34834:6400","34831:6400","34828:6400"],"segments":3,"width":3,"height":3}
+PASS level_clearance {"clear":true,"segment":-1,"blocker":null,"travelled":27,"radius":0.35,"height":1.8,"skin":0.02}
+PASS level_trace {"clear":false,"hit":{"collider":{"id":"34873:6400","path":"/RAPTOR Mesh 2","active":true,"position":[100,0,-6],"rotation":[0,0,0]},"initialOverlap":false,"distance":1.49999845,"point":
+PASS material_usage {"model":"34873:6400","counts":{"guid:365e818a5c4c1c5488942ae6999a53d2":54}}
+PASS material_replace {"model":"34873:6400","faces":54,"blocks":9,"source":"guid:365e818a5c4c1c5488942ae6999a53d2","replacement":"guid:b6f0d23036eaddf4aa12855c619706f0"}
+PASS prop_array {"count":3,"items":[{"id":"34820:5888","path":"/USP","active":true,"position":[120,0,-5],"rotation":[0,0,0]},{"id":"37871:3328","path":"/USP","active":true,"position":[120,0,-4],"rotati
+PASS level_preview 16228
+PASS block_cut {"keep":"split","first":{"target":"37751:4352","revision":2,"vertexCount":8,"faceCount":6},"second":{"target":"37707:3840","revision":1,"vertexCount":8,"faceCount":6}}
+PASS edge_split {"target":"37743:3840","revision":2,"vertexCount":9,"faceCount":6}
+PASS face_split {"target":"37738:4352","revision":2,"vertexCount":8,"faceCount":7}
+PASS face_inset {"target":"37742:4352","revision":2,"vertexCount":12,"faceCount":10}
+PASS edge_bevel {"target":"37745:4352","revision":2,"vertexCount":12,"faceCount":8}
+PASS vertex_bevel {"target":"37719:3840","revision":2,"vertexCount":10,"faceCount":7}
+PASS block_detail {"target":"37716:3840","smoothing":45,"subdivision":1}
+PASS block_cut {"keep":"both","first":{"target":"37713:3840","revision":2,"vertexCount":12,"faceCount":10}}
+PASS rebuild {"model":"37737:3840","vertices":342,"submeshes":1,"collision":true}
+PASS logic chain [{"index":0,"tool":"logic_owner_create","result":{"target":"37750:9472","name":"MCP Test Brain","displayName":null,"logicId":"5d3f42a70e3359cd7bfc68cc9ce22e90","brain":true,"blueprint":
+PASS logic_inputs {"node":"ee89c9jv","kind":"flow.wait","nodeTarget":null,"targetType":"None","position":[380,0],"pins":[{"id":"in","label":null,"direction":"ExecIn","type":"Exec","wired":true,"defaultVa
+PASS logic_inspect {"owner":{"target":"37750:9472","name":"MCP Test Brain","displayName":null,"logicId":"5d3f42a70e3359cd7bfc68cc9ce22e90","brain":true,"blueprint":null,"capabilities":[],"nodes":2,"wires"
+PASS logic_validate {"checkedOwners":1,"activeSceneOnly":true,"issues":{"total":0,"offset":0,"items":[]}}
+PASS logic objects [{"index":0,"tool":"logic_variable_add","result":{"logicId":"5d3f42a70e3359cd7bfc68cc9ce22e90","target":"37750:9472","id":"gb24a7sh","nodes":2,"wires":1}},{"index":1,"tool":"logic_timer
+PASS logic_disconnect {"logicId":"5d3f42a70e3359cd7bfc68cc9ce22e90","target":"37750:9472","id":null,"nodes":3,"wires":0}
+null
+CLEANUP true
+Original scene inventory unchanged. Failures: 0

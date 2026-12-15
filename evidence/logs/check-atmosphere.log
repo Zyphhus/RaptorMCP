@@ -1,0 +1,7 @@
+RUN atmosphere unsaved-47713:26368
+PASS fog rollback
+atmosphere {"fog":{"enabled":true,"color":"#ABCDEF","mode":"linear","density":0.01,"start":3,"end":47},"ambient":{"mode":"trilight","skyColor":"#AABBCC","equatorColor":"#809090","groundColor":"#303030","intensity":1},"skybox":{"name":"QASky","path":"Assets/QASky.mat","shader":"Skybox/Procedural"},"effectiveSun":"47457:1280","sun":"47457:1280"}
+sun after clearing null effective 47457:1280
+PASS atmosphere and sun
+PASS reflections and volumes
+DONE atmosphere 0

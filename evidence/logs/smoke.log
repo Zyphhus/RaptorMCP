@@ -1,0 +1,22 @@
+{
+  version: '0.1.0',
+[local diagnostic details removed]
+[local diagnostic details removed]
+  dirty: true,
+  playing: false,
+  unity: '6000.7.0f1',
+  toolCount: 41
+}
+PASS level_inspect
+PASS level_validate
+PASS spawn_inspect
+PASS suite_state
+PASS suite_modules
+PASS suite_catalog
+PASS logic_list
+PASS logic_catalog
+PASS logic_validate
+PASS light_presets
+PASS prop_catalog
+PASS material_catalog
+PASS missing target and stale scene guards

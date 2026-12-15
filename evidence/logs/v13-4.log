@@ -1,0 +1,231 @@
+RUN arch-all unsaved-34701:30464
+PASS circular arch, endpoints, manifold rebuild and degenerate input rejection
+DONE arch-all 0
+RUN extract-all unsaved-34632:1792
+PASS face copy, UV and material retention and independent transform
+PASS detached sibling and opened original
+DONE extract-all 0
+RUN surface-all unsaved-34621:3328
+PASS grid and multi-face sheet UVs
+DONE surface-all 0
+RUN alignment-all unsaved-34606:1280
+PASS face workplane, plane alignment and world orientation
+PASS edge alignment, both endpoints verified, length and revision guards
+DONE alignment-all 0
+RUN mirror-all unsaved-34593:768
+PASS multi-step extrusion, cap location and rejected reversals
+PASS reflected sibling, normals, UVs, original preservation and rebuild
+DONE mirror-all 0
+RUN pass13 unsaved-34572:2304
+PASS native action inventory and confirmation guards
+PASS entity bodies and light volume marker
+sim {
+  target: '34561:256',
+  before: [ 70, 3, 0 ],
+  predicted: [ 69.9999847, 0.4999937, 0.00006235845 ],
+  position: [ 70, 3, 0 ],
+  steps: 80,
+  keep: false
+}
+PASS physics simulation, revert and settling
+PASS model_export
+PASS model_save_as
+PASS snapshot and restore to fresh scene
+DONE pass13 0
+RUN origin-all unsaved-34473:768
+PASS pivot target, recentre, stale and ambiguous requests
+PASS freeze, world positions, UVs and vertex pivot
+DONE origin-all 0
+RUN mesh-all unsaved-34631:7936
+PASS normals modes and closed boundary guard
+PASS hidden-face flags and edit protection
+PASS UV weld matches both seam endpoints
+PASS face opening and boundary fill
+PASS bridge between open edges
+PASS connected vertex merge and rebuild
+DONE mesh-all 0
+RUN building-all unsaved-34437:7424
+PASS multi-storey preview, mixed furnishing, stair support and overlap guard
+PASS obstruction on stair flight
+PASS unsupported and occupied zone guards and automatic lounge
+DONE building-all 0
+RUN logic-all unsaved-34196:1280
+PASS capability catalog, creation, scalar types, choices and limits
+PASS native capability add and exposed variable override
+PASS portable blueprint placement, instance isolation and rollback
+DONE logic-all 0
+RUN snapping unsaved-34474:2816
+PASS grouped placeholders, negative grid ties and axis locks
+PASS rotated vertex matching, preview and stale guards
+PASS point placement and movement rollback
+DONE snapping 0
+RUN links unsaved-34119:1280
+PASS link revision, placement and batch rollback
+PASS native linked copies, model ownership and edit guard
+PASS independent movement and final pair release
+DONE links 0
+RUN groups unsaved-34475:3840
+PASS grouping, guards, original order and rotated world bounds
+PASS nested group promotion and world transforms
+PASS group transaction rollback
+DONE groups 0
+RUN topology unsaved-34074:768
+PASS closed box and open quad topology
+PASS split and dissolve diagonal with topology and revision guards
+DONE topology 0
+RUN audit unsaved-34053:768
+PASS shortcut search and installed source paths
+PASS project and native API search
+PASS entity providers and pagination
+PASS provider status, confirmation, batch and scene guards
+PASS face grid 1 1
+PASS face grid 2 0
+PASS face grid 0 2
+DONE audit 0
+RUN logic-expansion unsaved-34030:1280
+PASS execution wire timing and invalid fire limit
+PASS wire knot insert, move and removal
+PASS repeated slot count and fixed-node rejection
+PASS record removal with ID, type and connection guards
+DONE logic-expansion 0
+RUN primitives unsaved-34476:5888
+PASS native cylinder, sphere, cone and single-sided quad
+PASS side limits, quad dimensions and rollback
+DONE primitives 0
+RUN suite unsaved-33990:1792
+PASS hierarchy, model load, window, selection, view and framing
+DONE suite 0
+RUN edges unsaved-33955:1280
+PASS package material lookup and replacement
+PASS long flat route round trip
+DONE edges 0
+RUN break unsaved-34137:4864
+PASS almost axis aligned path
+ramp undefined [ '.' ] true
+PASS 18 degree ramp walk
+PASS 18 degree ramp grid
+PASS radial duplicate
+PASS out of bounds transform
+PASS invalid batch rollback
+DONE break 0
+RUN breaklogic unsaved-33916:1280
+PASS reject absent node
+PASS reject comment as node
+PASS reject zero width
+PASS verify unchanged comment
+PASS reject inverted block
+PASS original geometry
+DONE breaklogic 0
+RUN stress unsaved-34477:8448
+PASS rollback mixed graph and mesh
+PASS valid move and stale revision
+PASS diagonal inversion
+PASS no-op node
+PASS nonrepeating radial
+PASS read-only batch and filters
+PASS cross-scene target
+DONE stress 0
+RUN room unsaved-33901:1280
+PASS room, linked batch, prism, stairs, light, UV, stale revision, extrusion, collision, rollback { model: '33877:2816', vertices: 470, submeshes: 1, collision: true }
+DONE room 0
+RUN builders unsaved-33824:3328
+PASS arc wall and stairs collisions
+PASS four views
+PASS checkpoint compare restore and preservation
+DONE builders 0
+RUN materials unsaved-35752:1792
+PASS material inspection and bindings
+PASS floor paint and stale guards
+density {"face":0,"worldArea":4,"uvArea":1,"repeatsPerMeter":0.5,"texelsPerMeter":512,"min":[4.75,0],"max":[5.75,1]}
+PASS two-block UV seam and density
+swapped [
+  [ 'Assets/Materials/Blue.mat', 7 ],
+  [ 'Assets/Materials/Red.mat', 5 ]
+]
+PASS simultaneous palette swap
+DONE materials 0
+RUN layouts unsaved-35730:4352
+PASS repeatable plan
+PASS branching {"blocks":85,"check":{"clear":true,"checkedLinks":8,"failures":[],"connected":true,"reachableRooms":9,"unreachable":[],"totalDistance":96,"samples":784,"radius":0.35,"playerHeight":1.8},"route":[0,3,4,8]}
+PASS detects deliberately blocked passage
+PASS compact {"blocks":95,"check":{"clear":true,"checkedLinks":10,"failures":[],"connected":true,"reachableRooms":9,"unreachable":[],"totalDistance":120,"samples":980,"radius":0.35,"playerHeight":1.8},"route":[0,2,7]}
+PASS linear {"blocks":42,"check":{"clear":true,"checkedLinks":3,"failures":[],"connected":true,"reachableRooms":4,"unreachable":[],"totalDistance":36,"samples":294,"radius":0.35,"playerHeight":1.8},"route":[0,1,2,3]}
+Before spawn [{"code":"no_active_reference","id":null,"path":null,"message":"No active RAPTOR player spawn marker."}]
+After spawn {"scene":"","controllers":0,"activeMarkers":1,"issueCount":0,"truncated":false,"issues":[]}
+DONE layouts 0
+RUN routes unsaved-35016:768
+PASS structures
+PASS measurements
+GG.....................GG
+GG.....................GG
+GG.....................GG
+GG.........********....GG
+GG.........*X.....*....GG
+GG.........*X.....*....GG
+GG....A*****X.....B....GG
+GG..........X..........GG
+GG..........X..........GG
+GG.....................GG
+GG.....................GG
+GG.....................GG
+GG.....................GG
+PASS detour and no route
+PASS blueprint asset inspection
+PASS blueprints
+DONE routes 0
+RUN advanced unsaved-35019:1280
+PASS hallway_create {"model":"34982:1792","blocks":["34933:256","34928:256","34930:768","34925:768","34922:768","34919:768","34916:768","34913:768","34910:768"],"segments":3,"width":3,"height":3}
+PASS level_clearance {"clear":true,"segment":-1,"blocker":null,"travelled":27,"radius":0.35,"height":1.8,"skin":0.02}
+PASS level_trace {"clear":false,"hit":{"collider":{"id":"34982:1792","path":"/RAPTOR Mesh","active":true,"position":[100,0,-6],"rotation":[0,0,0]},"initialOverlap":false,"distance":1.49999845,"point":[1
+PASS material_usage {"model":"34982:1792","counts":{"guid:365e818a5c4c1c5488942ae6999a53d2":54}}
+PASS material_replace {"model":"34982:1792","faces":54,"blocks":9,"source":"guid:365e818a5c4c1c5488942ae6999a53d2","replacement":"guid:b6f0d23036eaddf4aa12855c619706f0"}
+PASS level_preview 16228
+PASS block_cut {"keep":"split","first":{"target":"34882:256","revision":2,"vertexCount":8,"faceCount":6},"second":{"target":"34856:768","revision":1,"vertexCount":8,"faceCount":6}}
+PASS edge_split {"target":"34877:256","revision":2,"vertexCount":9,"faceCount":6}
+PASS face_split {"target":"34879:768","revision":2,"vertexCount":8,"faceCount":7}
+PASS face_inset {"target":"34874:768","revision":2,"vertexCount":12,"faceCount":10}
+PASS edge_bevel {"target":"34871:768","revision":2,"vertexCount":12,"faceCount":8}
+PASS vertex_bevel {"target":"34868:768","revision":2,"vertexCount":10,"faceCount":7}
+PASS block_detail {"target":"34865:768","smoothing":45,"subdivision":1}
+PASS block_cut {"keep":"both","first":{"target":"34862:768","revision":2,"vertexCount":12,"faceCount":10}}
+PASS rebuild {"model":"34887:256","vertices":342,"submeshes":1,"collision":true}
+PASS logic chain [{"index":0,"tool":"logic_owner_create","result":{"target":"34899:768","name":"MCP Test Brain","displayName":null,"logicId":"5b5928b13be4e5951d5ca1d45db75dc8","brain":true,"blueprint":n
+PASS logic_inputs {"node":"w0ga72z5","kind":"flow.wait","nodeTarget":null,"targetType":"None","position":[380,0],"pins":[{"id":"in","label":null,"direction":"ExecIn","type":"Exec","wired":true,"defaultVa
+PASS logic_inspect {"owner":{"target":"34899:768","name":"MCP Test Brain","displayName":null,"logicId":"5b5928b13be4e5951d5ca1d45db75dc8","brain":true,"blueprint":null,"capabilities":[],"nodes":2,"wires":
+PASS logic_validate {"checkedOwners":1,"activeSceneOnly":true,"issues":{"total":0,"offset":0,"items":[]}}
+PASS logic objects [{"index":0,"tool":"logic_variable_add","result":{"logicId":"5b5928b13be4e5951d5ca1d45db75dc8","target":"34899:768","id":"5xyh9m8w","nodes":2,"wires":1}},{"index":1,"tool":"logic_timer_
+PASS logic_disconnect {"logicId":"5b5928b13be4e5951d5ca1d45db75dc8","target":"34899:768","id":null,"nodes":3,"wires":0}
+DONE advanced 0
+RUN expansion unsaved-34859:5888
+GGX.....XGG
+GGX.....XGG
+GGX.....XGG
+GGX.....XGG
+GGX.....XGG
+GGX.....XGG
+GGX.....XGG
+GGX.....XGG
+GGX.....XGG
+GGX.....XGG
+GGX.....XXX
+PASS floor and gap
+PASS block patterns
+PASS lighting
+PASS Logic record edits
+DONE expansion 0
+RUN gameplay unsaved-35018:2816
+PASS persistent mover and control IDs
+issues {"total":0,"offset":0,"items":[]}
+compiler {"logicId":"535a6fd26c46ce91e414fb4fa5683f6c","nodes":4,"ticksPerSecond":30,"hash":"e8e4f709cee42c75","disabled":[],"problems":[]} refs 2
+compiler {"logicId":"bd99da0908020fb859fa7bb220b4a06a","nodes":4,"ticksPerSecond":30,"hash":"254569029178f1aa","disabled":[],"problems":[]} refs 2
+PASS native movers and controls
+new asset Assets/Test1797320000246.asset 7cc433e2ce05ce24790d6b47ade7b283
+PASS blueprint round trip
+DONE gameplay 0
+RUN atmosphere unsaved-34829:1792
+PASS fog rollback
+atmosphere {"fog":{"enabled":true,"color":"#ABCDEF","mode":"linear","density":0.01,"start":3,"end":47},"ambient":{"mode":"trilight","skyColor":"#AABBCC","equatorColor":"#809090","groundColor":"#303030","intensity":1},"skybox":{"name":"QASky","path":"Assets/QASky.mat","shader":"Skybox/Procedural"},"effectiveSun":"36766:256","sun":"36766:256"}
+sun after clearing null effective 36766:256
+PASS atmosphere and sun
+PASS reflections and volumes
+DONE atmosphere 0

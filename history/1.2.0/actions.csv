@@ -1,0 +1,131 @@
+﻿Unity command ID,Test profile binding,Status,Related MCP tools,Scope
+Main Menu/Component/RAPTOR/Block,,Related,block_create primitive_create,Create a block or model instead of attaching a component to an existing object.
+Main Menu/Component/RAPTOR/Group,,Related,group_create group_ungroup,Group siblings and promote children. No arbitrary component attachment.
+Main Menu/Component/RAPTOR/Model,,Related,block_create primitive_create,Create a block or model instead of attaching a component to an existing object.
+Main Menu/Component/RAPTOR/Skip Light Volume,,Gap,,No direct component creation.
+Main Menu/Tools/RAPTOR/Build Selected Model,,Related,model_rebuild,Rebuilds editable output. Persistent model building is separate.
+Main Menu/Tools/RAPTOR/Hotspot/Edit Sheet,,Gap,,Hotspot sheet and patch authoring.
+Main Menu/Tools/RAPTOR/Hotspot/Make Sheet from Selection,,Gap,,Hotspot sheet and patch authoring.
+Main Menu/Tools/RAPTOR/Hotspot/Make Tiling Copies,,Gap,,Hotspot sheet and patch authoring.
+Main Menu/Tools/RAPTOR/Hotspot/Patches,,Gap,,Hotspot sheet and patch authoring.
+Main Menu/Tools/RAPTOR/Maintenance/Rebuild Player Reference,,Related,spawn_inspect spawn_set,Placement and checks only.
+Main Menu/Tools/RAPTOR/Maintenance/Remove Old Files,,Gap,,Maintenance changes files or project data.
+Main Menu/Tools/RAPTOR/Maintenance/Repair Tiling Copies,,Gap,,Hotspot sheet and patch authoring.
+Main Menu/Tools/RAPTOR/Maintenance/Sync Components Now,,Gap,,Maintenance changes files or project data.
+Main Menu/Tools/RAPTOR/Open Editor,,Equivalent,suite_open,Open editor.
+Main Menu/Tools/RAPTOR/Render/Preview Settings,,Gap,,Render preview settings.
+RAPTOR/Apply Material,Shift+T,Equivalent,face_material surface_paint,Specify asset paths and target explicitly.
+RAPTOR/Blockout 1,Alt+Shift+1,Interactive,,Workspace presets or visibility.
+RAPTOR/Blockout 2,Alt+Shift+2,Interactive,,Workspace presets or visibility.
+RAPTOR/Blockout 3,Alt+Shift+3,Interactive,,Workspace presets or visibility.
+RAPTOR/Blockout 4,Alt+Shift+4,Interactive,,Workspace presets or visibility.
+RAPTOR/Blockout 5,Alt+Shift+5,Interactive,,Workspace presets or visibility.
+RAPTOR/Hide UI,Alt+Shift+Z,Interactive,,Workspace presets or visibility.
+RAPTOR/Logic Comment,C,Equivalent,logic_comment_add,Create comment.
+RAPTOR/Logic Copy,Ctrl+C,Interactive,,System clipboard and interactive graph selection.
+RAPTOR/Logic Cut,Ctrl+X,Interactive,,System clipboard and interactive graph selection.
+RAPTOR/Logic Delete,Del,Related,logic_record_remove logic_disconnect,Individual disconnected records and wires.
+RAPTOR/Logic Duplicate,Ctrl+D,Related,logic_node_duplicate,One node at a time.
+RAPTOR/Logic Find,Ctrl+F,Related,logic_inspect logic_list,Read graph records without canvas navigation.
+RAPTOR/Logic Frame All,Home,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Frame Selection,F,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold 2,2,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold Ctrl Num0,Ctrl+Num 0,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold Ctrl Num2,Ctrl+Num 2,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold E,E,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold G,G,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold H,H,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold L,L,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold Q,Q,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold R,R,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold T,T,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold V,V,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold W,W,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Hold Y,Y,Interactive,,Canvas navigation and held shortcuts.
+RAPTOR/Logic Nudge Down,Down Arrow,Equivalent,logic_node_move,Choose node and set offsets in graph units.
+RAPTOR/Logic Nudge Left,Left Arrow,Equivalent,logic_node_move,Choose node and set offsets in graph units.
+RAPTOR/Logic Nudge Right,Right Arrow,Equivalent,logic_node_move,Choose node and set offsets in graph units.
+RAPTOR/Logic Nudge Up,Up Arrow,Equivalent,logic_node_move,Choose node and set offsets in graph units.
+RAPTOR/Logic Paste,Ctrl+V,Interactive,,System clipboard and interactive graph selection.
+RAPTOR/Logic Quick Add,Tab,Related,logic_node_add,Explicit node type.
+RAPTOR/Logic Select All,Ctrl+A,Interactive,,Interactive selection or panel.
+RAPTOR/Materials,Ctrl+Space,Interactive,,Interactive selection or panel.
+RAPTOR/Measure Tool,M,Related,face_measure object_bounds,Measure objects and faces.
+RAPTOR/Mesh Align Objects To Workplane,Alt+E,Gap,,Workplane control.
+RAPTOR/Mesh Align To Target,Alt+T,Related,block_align,Block alignment only.
+RAPTOR/Mesh Align Workplane To Object,Alt+Q,Gap,,Workplane control.
+RAPTOR/Mesh Bevel,F,Related,edge_bevel vertex_bevel,Single-element bevel without a modal preview.
+RAPTOR/Mesh Bevel Tool,Alt+F,Related,edge_bevel vertex_bevel,Single-element bevel without a modal preview.
+RAPTOR/Mesh Block Tool,Shift+B,Related,block_create primitive_create,Specified dimensions and transform.
+RAPTOR/Mesh Bridge Tool,Alt+B,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Center Origin,End,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Clear Rotation Scale,Ctrl+Num 0,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Clip Caps,Ctrl+Shift+X,Related,block_cut face_split face_grid_cut,"Plane cuts, diagonals and regular grids only."
+RAPTOR/Mesh Clipping Tool,Shift+X,Related,block_cut face_split face_grid_cut,"Plane cuts, diagonals and regular grids only."
+RAPTOR/Mesh Collapse,Shift+O,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Connect,V,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Cycle Selection Mode,Space,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Default Normals,K,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Displacement Tool,Shift+D,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Dissolve Combine,Backspace,Related,edge_dissolve,Dissolve a diagonal between compatible coplanar triangles.
+RAPTOR/Mesh Edge Arch Tool,Y,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Edge Mode,2,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Extend Detach,N,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Face Mode,3,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Fill Hole,P,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Frame Selection,Shift+A,Related,suite_frame,Object selection only.
+RAPTOR/Mesh Grid Larger,],Gap,,Grid and snapping.
+RAPTOR/Mesh Grid Smaller,[,Gap,,Grid and snapping.
+RAPTOR/Mesh Grow Selection,Num +,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Hard Normals Hide,H,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Hotspot,Shift+H,Gap,,Hotspot application.
+RAPTOR/Mesh Hotspot Each Face,Alt+H,Gap,,Hotspot application.
+RAPTOR/Mesh Inset,Shift+I,Equivalent,face_inset,One face per call.
+RAPTOR/Mesh Invert Selection,Ctrl+I,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Knife Tool,C,Related,block_cut face_split face_grid_cut,"Plane cuts, diagonals and regular grids only."
+RAPTOR/Mesh Lift Material,Ctrl+M,Related,material_usage,Inspect material assignments.
+RAPTOR/Mesh Maximize View,Shift+Z,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Merge,Shift+M,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Mirror Tool,Shift+F,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Move Path Trace Down,Ctrl+Num 2,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Move Tool,T,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.
+RAPTOR/Mesh Nudge Down,Down Arrow,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.
+RAPTOR/Mesh Nudge Left,Left Arrow,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.
+RAPTOR/Mesh Nudge Right,Right Arrow,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.
+RAPTOR/Mesh Nudge Up,Up Arrow,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.
+RAPTOR/Mesh Object Mode,4,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Path Extrude,Alt+X,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Pick Workplane,Shift+Q,Gap,,Workplane control.
+RAPTOR/Mesh Pivot,Insert,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Polygon Tool,Shift+P,Related,prism_create,Polygon footprint plus extrusion.
+RAPTOR/Mesh Redo,Ctrl+Y,Gap,,Undo history and repeat. Checkpoints only restore supported blocks.
+RAPTOR/Mesh Redo (Shift),Ctrl+Shift+Z,Gap,,Undo history and repeat. Checkpoints only restore supported blocks.
+RAPTOR/Mesh Repeat Last,Shift+G,Gap,,Undo history and repeat. Checkpoints only restore supported blocks.
+RAPTOR/Mesh Resize,Q,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.
+RAPTOR/Mesh Rotate To Target,Alt+R,Gap,,Target-based orientation or snapping.
+RAPTOR/Mesh Scale,R,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.
+RAPTOR/Mesh Select Gizmo,Shift+S,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Select Loop,L,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Select Ribs,Ctrl+G,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Select Ring Thicken,G,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Set Origin To Target,Alt+O,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Shrink Selection,Num -,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Snap Edge To Edge,I,Gap,,Target-based orientation or snapping.
+RAPTOR/Mesh Snap To Grid,Ctrl+B,Related,block_snap block_snap_preview,Translate whole blocks by pivot or vertex. No vertex deformation or bridging.
+RAPTOR/Mesh Snap To Vertex Bridge,B,Related,block_snap block_snap_preview,Translate whole blocks by pivot or vertex. No vertex deformation or bridging.
+RAPTOR/Mesh Soft Normals,J,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Split Extract Separate,Alt+N,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Texture Rotate Left,"Alt+,",Related,face_uv,Set explicit UV values per face.
+RAPTOR/Mesh Texture Rotate Right,Alt+.,Related,face_uv,Set explicit UV values per face.
+RAPTOR/Mesh Texture Scale Down,Alt+[,Related,face_uv,Set explicit UV values per face.
+RAPTOR/Mesh Texture Scale Up,Alt+],Related,face_uv,Set explicit UV values per face.
+RAPTOR/Mesh Texture Shift Down,Alt+Down Arrow,Related,face_uv,Set explicit UV values per face.
+RAPTOR/Mesh Texture Shift Left,Alt+Left Arrow,Related,face_uv,Set explicit UV values per face.
+RAPTOR/Mesh Texture Shift Right,Alt+Right Arrow,Related,face_uv,Set explicit UV values per face.
+RAPTOR/Mesh Texture Shift Up,Alt+Up Arrow,Related,face_uv,Set explicit UV values per face.
+RAPTOR/Mesh Undo,Ctrl+Z,Gap,,Undo history and repeat. Checkpoints only restore supported blocks.
+RAPTOR/Mesh Unhide Faces,U,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Vertex Mode,1,Interactive,,Interactive mode or sub-element selection.
+RAPTOR/Mesh Weld UVs,Ctrl+F,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Rotate Tool,E,Related,block_transform block_edit,Explicit transforms or offsets without interactive gizmos.
+RAPTOR/Select Tool,W,Interactive,,Interactive mode or sub-element selection.

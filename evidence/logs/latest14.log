@@ -1,0 +1,7 @@
+RUN history14 unsaved-27282:1280
+PASS capture, comparison, guarded repeat
+DONE history14 0
+RUN providers14 unsaved-27264:2304
+PASS render preview inspection
+PASS isolated native tiling and confirmation, stale token and overwrite guards
+DONE providers14 0

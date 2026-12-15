@@ -1,0 +1,7 @@
+handles 22724:768,37581:5888
+PASS arc wall and stairs collisions
+PASS four views
+PASS checkpoint compare restore and preservation
+null
+CLEANUP true
+Original scene inventory unchanged. Failures: 0

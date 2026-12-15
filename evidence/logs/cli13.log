@@ -1,0 +1,7 @@
+handles 25062:1280,31955:14592
+PASS multi-storey preview, mixed furnishing, stair support and overlap guard
+PASS obstruction on stair flight
+PASS unsupported and occupied zone guards and automatic lounge
+null
+CLEANUP true
+Original scene inventory unchanged. Failures: 0

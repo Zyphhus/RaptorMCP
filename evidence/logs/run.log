@@ -1,0 +1,29 @@
+handles 22724:768,35615:12544
+PASS room_create {"model":"35361:7936","blocks":[{"target":"36170:7424","name":"Floor"},{"target":"37895:3328","name":"Ceiling"},{"target":"37892:5888","name":"West"},{"target":"31833:10496","name":"East"},{"target":"34312:20224","name":"North"},{"target":"35535:1612
+PASS block_create {"model":"35361:7936","target":"36235:4352","name":"Block","shape":"box","size":[1,1,1]}
+PASS block_geometry {"target":"36235:4352","revision":1,"space":"block local metres","vertexCount":8,"faceCount":6,"offset":0,"vertices":[{"vertex":0,"position":[0.5,0.5,-0.5]},{"vertex":1,"position":[0.5,0.5,0.5]},{"vertex":2,"position":[-0.5,0.5,0.5]},{"vertex":3,"pos
+PASS face_uv {"target":"36235:4352","revision":2,"vertexCount":8,"faceCount":6}
+PASS face_material {"target":"36235:4352","revision":3,"vertexCount":8,"faceCount":6}
+PASS face_extrude {"target":"36235:4352","revision":4,"vertexCount":12,"faceCount":10}
+PASS block_edit {"target":"36235:4352","revision":5,"vertexCount":12,"faceCount":10}
+PASS block_transform {"target":"36235:4352","name":"Block","model":"35361:7936","position":[102.1,0.5,0],"rotation":[0,0,0],"scale":[1,1,1]}
+PASS block_duplicate {"target":"36358:11008","name":"Block (1)","model":"35361:7936","position":[102.1,1.5,0],"rotation":[0,0,0],"scale":[1,1,1]}
+PASS prism_create {"model":"35361:7936","target":"36359:11008","name":"Prism","sides":4}
+PASS block_create {"model":"35361:7936","target":"36637:15104","name":"Block (2)","shape":"stairs","size":[1,1,2]}
+PASS model_rebuild {"model":"35361:7936","vertices":486,"submeshes":2,"collision":true}
+PASS floor_probe {"ground":true,"clear":true,"point":[100,0,0],"slope":0,"floor":"35361:7936","overlaps":[]}
+PASS suite_model_check {"model":{"id":"35361:7936","name":"RAPTOR Mesh 2","scene":""},"needsBake":true,"editable":true,"lockReason":null,"blocksInHierarchy":10,"collidersInHierarchy":1,"rootVertices":486,"options":{"generateCollider":true,"mergeCoplanar":true,"optimizeTopo
+PASS suite_model_output {"model":{"id":"35361:7936","name":"RAPTOR Mesh 2","scene":""},"needsBake":true,"editable":true,"lockReason":null,"blocksInHierarchy":10,"collidersInHierarchy":1,"rootVertices":486,"options":{"generateCollider":true,"mergeCoplanar":true,"optimizeTopo
+PASS light_create {"light":{"id":"36650:8960","path":"/Spot Light","active":true,"position":[100,2,0],"rotation":[90,0,0]},"backend":"Live","kind":"Spot"}
+error: light_edit: Target must be an active-scene RAPTOR Unity point or spot light.
+[local diagnostic details removed]
+error: light_edit: Target must be an active-scene RAPTOR Unity point or spot light.
+
+PASS prop_place {"id":"35440:8960","path":"/USP","active":true,"position":[101,1,0],"rotation":[0,0,0]}
+PASS level_validate {"scene":"","controllers":0,"activeMarkers":0,"issueCount":1,"truncated":false,"issues":[{"code":"no_active_reference","id":null,"path":null,"message":"No active RAPTOR player spawn marker."}]}
+PASS level_inspect {"scene":"","path":"","dirty":true,"kind":"all","total":27,"offset":0,"items":[{"id":"35361:7936","path":"/RAPTOR Mesh 2","active":true,"position":[100,0,0],"rotation":[0,0,0],"localScale":[1,1,1],"components":["Transform","MeshFilter","MeshRenderer"
+error: batch: Step 1, block_edit: Expected one active-scene target for missingObject; use its current GameObject ID.
+PASS level_inspect {"scene":"","path":"","dirty":true,"kind":"all","total":27,"offset":0,"items":[{"id":"35361:7936","path":"/RAPTOR Mesh 2","active":true,"position":[100,0,0],"rotation":[0,0,0],"localScale":[1,1,1],"components":["Transform","MeshFilter","MeshRenderer"
+PASS rollback
+CLEANUP true
+Original scene inventory unchanged. Failures: 1
