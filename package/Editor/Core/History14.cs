@@ -69,7 +69,17 @@ namespace RaptorMcp
             if(inventory!=null)File.WriteAllText(Path.Combine(HistoryFolder,id+".json"),inventory.ToString(Formatting.None));
             var file=Path.Combine(HistoryFolder,"events.jsonl");
             if(File.Exists(file)&&(File.GetAttributes(file)&FileAttributes.ReparsePoint)!=0)throw new IOException("Linked history file.");
-            File.AppendAllText(file,JsonConvert.SerializeObject(entry)+Environment.NewLine);
+            // Do not join the next event to a torn or unterminated write.
+            using(var stream=new FileStream(file,FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.Read))
+            {
+                if(stream.Length>0)
+                {
+                    stream.Seek(-1,SeekOrigin.End);
+                    if(stream.ReadByte()!=10)stream.WriteByte(10);
+                }
+                var bytes=Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(entry)+Environment.NewLine);
+                stream.Write(bytes,0,bytes.Length);
+            }
             return entry;
         }
         static void AfterOperation(string tool,JObject args)
@@ -83,18 +93,45 @@ namespace RaptorMcp
             try{RecordHistory(tool=="history_repeat"?"repeat "+repeatTool:tool);}
             catch(Exception e){Debug.LogWarning("RAPTOR history skipped: "+e.Message);}
         }
-        static JObject[] RecentHistory()
+        static System.Collections.Generic.IEnumerable<JObject> HistoryRows(string captureId=null)
         {
             string file=Path.Combine(HistoryFolder,"events.jsonl");
-            if(!File.Exists(file))return Array.Empty<JObject>();
-            return File.ReadLines(file).Where(s=>s.Length>0).Reverse().Select(JObject.Parse).ToArray();
+            if(!File.Exists(file))yield break;
+            if(((File.GetAttributes(HistoryFolder)|File.GetAttributes(file))&FileAttributes.ReparsePoint)!=0)
+                throw new IOException("Linked history path.");
+            foreach(string line in File.ReadLines(file))
+            {
+                if(string.IsNullOrWhiteSpace(line) || (captureId!=null && !line.Contains(captureId)))continue;
+                JObject row=null;
+                try
+                {
+                    using(var reader=new JsonTextReader(new StringReader(line)){DateParseHandling=DateParseHandling.None})
+                    {
+                        var parsed=JObject.Load(reader);
+                        if(!reader.Read() && parsed["id"]?.Type==JTokenType.String &&
+                           Guid.TryParseExact((string)parsed["id"],"N",out _) &&
+                           parsed["tool"]?.Type==JTokenType.String && parsed["sceneId"]?.Type==JTokenType.String)
+                            row=parsed;
+                    }
+                }
+                catch(JsonException) { /* Report damaged rows without losing healthy records. */ }
+                yield return row;
+            }
         }
         static object HistoryList(JObject a)
         {
             int limit=GeoInteger(a["limit"]??new JValue(30),"limit",1,100);
             int offset=GeoInteger(a["offset"]??new JValue(0),"offset",0,int.MaxValue);
-            var entries=RecentHistory();
-            return new{total=entries.Length,offset,items=entries.Skip(offset).Take(limit).ToArray(),repeat=repeatScene==SceneKey(SceneManager.GetActiveScene())?repeatTool:null};
+            int total=0,skipped=0;
+            var page=new System.Collections.Generic.Queue<JObject>();
+            foreach(var row in HistoryRows())
+            {
+                if(row==null){skipped++;continue;}
+                total++;
+                page.Enqueue(row);
+                if(page.Count>(long)offset+limit)page.Dequeue();
+            }
+            return new{total,skipped,offset,items=page.Reverse().Skip(offset).Take(limit).ToArray(),repeat=repeatScene==SceneKey(SceneManager.GetActiveScene())?repeatTool:null};
         }
         static object HistoryCapture(JObject a)
         {
@@ -106,7 +143,7 @@ namespace RaptorMcp
         {
             string id=(string)a["id"];
             if(!Guid.TryParseExact(id,"N",out _))throw new ArgumentException("Expected capture id.");
-            var entry=RecentHistory().FirstOrDefault(e=>(string)e["id"]==id&&(string)e["tool"]=="capture");
+            var entry=HistoryRows(id).FirstOrDefault(e=>e!=null&&(string)e["id"]==id&&(string)e["tool"]=="capture");
             if(entry==null||(string)entry["sceneId"]!=HistoryScene())throw new ArgumentException("Choose a capture for this scene.");
             int limit=GeoInteger(a["limit"]??new JValue(50),"limit",1,100);
             var earlier=JObject.Parse(File.ReadAllText(Path.Combine(HistoryFolder,id+".json")));
