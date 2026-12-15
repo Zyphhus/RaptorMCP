@@ -1,4 +1,4 @@
-# Two-round RAPTOR MCP check
+# RAPTOR MCP regression history
 
 Unity 6000.7.0f1, RAPTOR 1.1.0, Windows. The tests ran against a separate empty additive scene. The external runner closed each disposable scene and compared the original scene inventory before and after. That comparison covers inventory fields, not every serialized property. No user scene was saved.
 
@@ -62,3 +62,13 @@ Suite checks opened RAPTOR, selected and framed a block, adjusted the view, load
 An empty Unity Undo rollback regenerated serialized meshes in another loaded RAPTOR scene. Three guarded attempts left the protected scene clean and its saved copy byte-identical to the baseline. Undoable edits now require other loaded scenes to be free of RAPTOR models. Other Unity callbacks can still mark scenes dirty. The connector never clears dirty flags to mask those changes.
 
 The smoke test inspected the original project. Its inventory matched before and after the bridge update. Runtime tests and destructive cases used the isolated project. These checks do not cover every map, controller, hardware configuration, editor version or combination of arguments.
+
+## 1.1.0 audit release
+
+Four rounds in a separate Unity 6000.7.0f1 editor passed 83, 83, 84 and 84 check groups across 17 suites per round. The last two include shortcut paging and corrected API paths. These counts include repeats. The temporary transport exercised the release schema and Unity handlers. A separate CLI smoke test checked the catalog, 17 reads and two edit guards. The offline server suite passed 13 groups.
+
+The new tests cover generated cylinder, cone, sphere and quad geometry, face counts, invalid dimensions, grid cuts, stale revisions, model rebuilds, failed batch rollback, graph record removal, slot resizing, wire timing, knot changes, project settings, entity inventory, API and shortcut search, provider discovery and bake guards. Protected material replacement preserved both fixture blocks.
+
+The isolated test started with live lighting. Surface Cache GI was disabled on the test renderer for the bake, then re-enabled. A test sun, two static cubes and separate lighting settings were used. The first Unity bake started and cancelled. A second finished with one lightmap, directional and color textures, lighting data and a reflection texture. Bakery was not tested. No bake, scene save or Play Mode test ran on the user's project during this release.
+
+Run tests/audit.mjs, tests/logic-expansion.mjs and tests/primitives.mjs separately with a project path and a fresh empty unsaved scene key for each. Pass a test material path as the optional last argument to primitives. The automated audit script checks bake refusals. Successful baking requires the separate saved-scene fixture above.

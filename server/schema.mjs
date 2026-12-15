@@ -6,6 +6,12 @@ const move='target position rotation scale delta revision';
 const graph='target logicId';
 const layout='position rooms seed loops style roomSize corridorLength width height thickness ceiling';
 const fields={
+  suite_shortcuts:pages,
+  primitive_create:create+' shape size sides',
+  face_grid_cut:'target face cutsX cutsY revision',suite_project:'',suite_api:pages+' kind assembly',
+  light_backends:'',entity_inventory:'offset limit',light_bake_start:'confirm',light_bake_cancel:'confirm',
+  logic_record_remove:graph+' kind record',logic_node_arity:graph+' node arity',logic_wire_inspect:graph+' wire',
+  logic_wire_edit:graph+' wire delay timesToFire',logic_wire_knot:graph+' wire action index x y',
   layout_plan:layout,layout_build:layout+' token material floorMaterial wallMaterial roofMaterial',
   layout_route:layout+' startRoom endRoom',layout_verify:layout+' radius playerHeight',
   play_input:'sequence',play_input_stop:'',play_input_status:'',play_player:'target',play_record:'target seconds',play_report:'',play_stop:'',
@@ -70,6 +76,10 @@ const fields={
   suite_view:'pivot rotation size orthographic'
 };
 const required={
+  primitive_create:'shape',
+  face_grid_cut:'target face cutsX cutsY',light_bake_start:'confirm',light_bake_cancel:'confirm',
+  logic_record_remove:'kind record',logic_node_arity:'node arity',logic_wire_inspect:'wire',
+  logic_wire_edit:'wire',logic_wire_knot:'wire action index',
   layout_plan:'position',layout_build:'position token',layout_verify:'position',layout_route:'position',
   play_input:'sequence',play_test:'sequence',
   volume_create:'path',volume_edit:'target',volume_profile:'path',sun_edit:'target',reflection_create:'position',reflection_edit:'target',
@@ -100,6 +110,9 @@ const required={
 };
 const vector=n=>({type:'array',items:{type:'number'},minItems:n,maxItems:n});
 function shape(name,key) {
+  if(['sides','arity','index','timesToFire','cutsX','cutsY'].includes(key))return {type:'integer'};
+  if(key==='delay')return {type:'number'};
+  if(key==='confirm')return {type:'boolean'};
   if(['rooms','seed','loops','startRoom','endRoom'].includes(key))return {type:'integer'};
   if(['roomSize','corridorLength','playerHeight'].includes(key))return {type:'number'};
   if(key==='sequence')return {type:'array',minItems:1,maxItems:32,items:{type:'object',required:['seconds','keys'],properties:{seconds:{type:'number'},keys:{type:'array',items:{type:'string'},minItems:0,maxItems:8}},additionalProperties:false}};

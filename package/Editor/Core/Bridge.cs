@@ -24,7 +24,7 @@ namespace RaptorMcp
             internal Func<JObject,object> execute;
         }
         static readonly SortedDictionary<string,Entry> Tools = new(StringComparer.Ordinal);
-        static readonly HashSet<string> UI = new() {"suite_open","suite_select","suite_frame","suite_view","checkpoint_create","play_record","play_stop","play_use","play_input","play_input_stop","play_test","play_cancel"};
+        static readonly HashSet<string> UI = new() {"light_bake_start","light_bake_cancel","suite_open","suite_select","suite_frame","suite_view","checkpoint_create","play_record","play_stop","play_use","play_input","play_input_stop","play_test","play_cancel"};
         static partial void RegisterAdvancedGeometry();
         static partial void RegisterVisuals();
         static partial void RegisterLogicWrites();
@@ -72,6 +72,12 @@ namespace RaptorMcp
             RegisterPatterns();
             RegisterLightingTools();
             RegisterLogicRecordEdits();
+            RegisterMeshExpansion();
+            RegisterExtraPrimitives();
+            RegisterSuiteExpansion();
+            RegisterLogicExpansion();
+            RegisterBakeCommands();
+            RegisterApiCatalog();
         }
         static void Add(string name, string description, bool edit, Func<JObject,object> handler)
             => Tools.Add(name, new Entry { description=description, edit=edit, execute=handler });
@@ -83,7 +89,7 @@ namespace RaptorMcp
         {
             Scene s=SceneManager.GetActiveScene();
             return new {
-                version="1.0.1", project=Directory.GetParent(Application.dataPath).FullName,
+                version="1.1.0", project=Directory.GetParent(Application.dataPath).FullName,
                 scene=SceneKey(s), dirty=s.isDirty, playing=Application.isPlaying,
                 unity=Application.unityVersion, toolCount=Tools.Count
             };

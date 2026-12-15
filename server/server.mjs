@@ -22,7 +22,7 @@ function describe(t) {
   if(properties.args?.required.length||properties.args?.oneOf)required.push('args');
   return { name:t.name,description:t.description,
     inputSchema:{type:'object',properties,additionalProperties:false,required},
-    annotations:{readOnlyHint:!write,destructiveHint:!!t.edit,openWorldHint:false} };
+    annotations:{readOnlyHint:!write,destructiveHint:!!t.edit||['light_bake_start','light_bake_cancel'].includes(t.name),openWorldHint:false} };
 }
 function fail(code,message){ throw Object.assign(new Error(message),{code}); }
 async function route(method,p={}) {
@@ -30,7 +30,7 @@ async function route(method,p={}) {
   switch(method) {
     case 'initialize': return {
       protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(p.protocolVersion)?p.protocolVersion:'2025-06-18',
-      serverInfo:{name:'raptor',version:'1.0.1'},capabilities:{tools:{}},
+      serverInfo:{name:'raptor',version:'1.1.0'},capabilities:{tools:{}},
       instructions:'Use catalog, then level_inspect. Wrap operation fields in args. Pass exact project and scene for edits. Use model_rebuild after block edits and check level_validate. Do not auto-save scenes.'};
     case 'ping': return {};
     case 'tools/list': return {tools:[...registry.values()].map(describe)};

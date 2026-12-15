@@ -21,7 +21,9 @@ namespace RaptorMcp
                 throw new InvalidOperationException("Block changed. Request block_geometry again.");
             if (edit)
             {
-                GeoModel(a);
+                var model=GeoModel(a);
+                if(((block.hideFlags|block.gameObject.hideFlags|model.hideFlags|model.gameObject.hideFlags)&HideFlags.NotEditable)!=0)
+                    throw new InvalidOperationException("The block or its model is protected.");
                 if (!string.IsNullOrEmpty(block.InstanceGroup))
                     throw new InvalidOperationException("Make the block unique in RAPTOR before editing.");
             }

@@ -1,0 +1,9 @@
+﻿Source,Literal menu path
+Editor/Hotspot/RaptorHotspotCompanionSweep.cs,Tools/RAPTOR/Maintenance/Repair Tiling Copies
+Editor/Hotspot/RaptorHotspotPickerWindow.cs,Tools/RAPTOR/Hotspot/Patches
+Editor/Hotspot/RaptorHotspotTrimExtractor.cs,Tools/RAPTOR/Hotspot/Make Tiling Copies
+Editor/RaptorBaker.cs,Tools/RAPTOR/Build Selected Model
+Editor/RaptorComponentSync.cs,Tools/RAPTOR/Maintenance/Sync Components Now
+Editor/RaptorSubrectEditor.cs,Tools/RAPTOR/Hotspot/Edit Sheet
+Editor/Suite/RaptorSuiteWindow.cs,Tools/RAPTOR/Open Editor
+RaptorRender/Editor/RaptorRtPreviewWindow.cs,Tools/RAPTOR/Render/Preview Settings

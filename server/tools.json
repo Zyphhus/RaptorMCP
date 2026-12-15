@@ -174,8 +174,20 @@
     "ui": false
   },
   {
+    "name": "entity_inventory",
+    "description": "List active-scene RAPTOR entities including inactive objects, body types and colliders. Includes provider options and editor simulation status. Optional offset and limit (1..100).",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "face_extrude",
     "description": "Extrude target block face index by positive distance metres along local outward normal. Optional revision guard. Requery handles after editing.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "face_grid_cut",
+    "description": "Divide one planar convex quad into a rectangular grid. Supply target, face from block_geometry, cutsX and cutsY (0..16 interior cuts along the face's own two edge directions, at least one nonzero), optional revision. Requery geometry and rebuild model after editing.",
     "edit": true,
     "ui": false
   },
@@ -306,10 +318,28 @@
     "ui": false
   },
   {
+    "name": "light_backends",
+    "description": "Inspect registered RAPTOR light and bake providers, capabilities, active provider and bake status. Does not start a bake.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "light_bake_cancel",
+    "description": "Cancel the current RAPTOR Unity bake, including one started manually. Requires confirm=true and a single loaded scene. Does not restore previous baked files.",
+    "edit": false,
+    "ui": true
+  },
+  {
     "name": "light_bake_check",
     "description": "Inspect active-scene Unity lights and static GI contributors. Returns potential issues for direct light baking. Does not check UVs, third-party bakers or other loaded scenes. Does not start a bake.",
     "edit": false,
     "ui": false
+  },
+  {
+    "name": "light_bake_start",
+    "description": "Start RAPTOR's Unity lightmapper on one clean saved scene. Writes lighting assets outside Undo. Only on explicit request with confirm=true. Poll light_backends for progress. No Bakery or automatic scene saving.",
+    "edit": false,
+    "ui": true
   },
   {
     "name": "light_create",
@@ -402,6 +432,12 @@
     "ui": false
   },
   {
+    "name": "logic_node_arity",
+    "description": "Resize the repeated slots of a variable-width node. Supply logicId or target, node and integer arity. Remove connected wires and clear inline values on discarded slots first.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "logic_node_duplicate",
     "description": "Copy a node with its target and inline values, without wires. Supply logicId or target, node ID and optional graph offset dx, dy (default 300, 0). Returns new id.",
     "edit": true,
@@ -422,6 +458,12 @@
   {
     "name": "logic_owner_create",
     "description": "Create a standalone Logic brain with name and optional position [x,y,z], or add a Logic owner to an existing target. Optional displayName. Returns logicId.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_record_remove",
+    "description": "Remove a standalone graph record by kind (node, comment, variable or timer) and record ID. Disconnect nodes first. Referenced variables and timers are refused. Supply logicId or target.",
     "edit": true,
     "ui": false
   },
@@ -476,6 +518,24 @@
   {
     "name": "logic_variable_edit",
     "description": "Edit variable by record ID. Supply logicId or target and one or more of name, value (initial value of existing type), shown, exposed. References retain their IDs.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_wire_edit",
+    "description": "Edit an execution wire by ID. Supply logicId or target, wire and at least one of delay (seconds) or timesToFire (-1 unlimited, otherwise positive integer). Keeps any parameter.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_wire_inspect",
+    "description": "Read endpoints, timing and ordered graph-space knots by wire ID. Supply logicId or target and wire.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "logic_wire_knot",
+    "description": "Supply logicId or target, wire ID, action (add, move or remove) and zero-based index. Add and move require absolute x and y in graph units. Add inserts before index, or appends at knot count.",
     "edit": true,
     "ui": false
   },
@@ -624,6 +684,12 @@
     "ui": true
   },
   {
+    "name": "primitive_create",
+    "description": "Create a native editable cylinder, cone, sphere or quad. Required shape, optional target model, position (world centre), rotation (Euler degrees), size (local metres), material and name. sides 3..64 for cylinder/cone (default 16), 3..32 for sphere (default 8). Quad is single-sided with size [width,0,depth], default [1,0,1], no sides. Use rotation for vertical surfaces. Rebuild the model after editing.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "prism_create",
     "description": "Create an editable solid convex polygon prism. points ordered [[x,z],...] 3..64 local metres without closing duplicate, height metres upward from position (world base anchor), optional Euler rotation, material, name, target model.",
     "edit": true,
@@ -708,6 +774,12 @@
     "ui": false
   },
   {
+    "name": "suite_api",
+    "description": "Search installed RAPTOR API symbols, signatures and source locations by search text, kind, assembly, offset and limit (1..100). Read only.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "suite_catalog",
     "description": "Find locally saved RAPTOR model prefabs in the active Models folder. Optional search text, offset, limit (1-100).",
     "edit": false,
@@ -762,6 +834,12 @@
     "ui": false
   },
   {
+    "name": "suite_project",
+    "description": "Inspect RAPTOR install and storage paths, player profile dimensions and playtest providers. Does not create folders.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "suite_reparent",
     "description": "Move target to parent preserving world pose via RAPTOR hierarchy and Undo. parent:null explicitly means scene root.",
     "edit": true,
@@ -778,6 +856,12 @@
     "description": "Select a scene object in Unity and RAPTOR. Requires target. UI change only.",
     "edit": false,
     "ui": true
+  },
+  {
+    "name": "suite_shortcuts",
+    "description": "Search RAPTOR commands and current Unity shortcut bindings. Optional search, offset and limit (1..100). Does not invoke or rebind shortcuts.",
+    "edit": false,
+    "ui": false
   },
   {
     "name": "suite_state",

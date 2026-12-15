@@ -4,7 +4,7 @@ Use projects to list open editors and catalog to get the active scene key. All t
 
 ## Verification on Unity 6000.7.0f1 and RAPTOR 1.1.0
 
-140 of 146 editor operations passed a live check across versions 0.1 through 1.0. Each result covers only the exercised case. The two MCP discovery tools are separate.
+All 160 editor operations have had at least one live check across versions 0.1 through 1.1. Each result covers only the exercised case. The two MCP discovery tools are separate.
 
 The 0.2 scratch scene covered a 27 m corridor route, a blocked sight line, PNG output, replacement of 54 material faces, an array of three props, block editing and Logic graph authoring. The original inventory matched after cleanup. Gameplay was not tested.
 
@@ -18,11 +18,13 @@ The 0.6 checks covered palette inspection, orientation-based painting, stale sel
 
 The 0.7 tests exercised native moving parts, graph compilation, link targets and blueprint export, application and detachment. Runtime movement and player interaction still require Play Mode.
 
-The 0.8 tests exercised scene lighting, fog rollback, skybox and sun assignment, reflection probe properties and shared volume profiles. Baked output and Play Mode visuals remain untested.
+The 0.8 tests exercised scene lighting, fog rollback, skybox and sun assignment, reflection probe properties and shared volume profiles. That round excluded baked output and Play Mode visuals.
 
 The 0.9 tests exercised movement, jumping, collision, switch and trigger interactions, reports, checks and cancellation in a separate running project.
 
 The 1.0 tests covered three grid styles, repeatability, site conflicts, routes, blocked passage detection and a separate player reference placement.
+
+The 1.0.1 tests included all six earlier Suite gaps. The 1.1.0 tests covered new commands, including a Unity lighting bake in an isolated project. See [QA.md](QA.md) for scope.
 
 | Tool | Effect | Live check | Usage |
 | --- | --- | --- | --- |
@@ -41,12 +43,12 @@ The 1.0 tests covered three grid styles, repeatability, site conflicts, routes, 
 | `block_transform` | Edit | Passed | Move/rotate/scale target block. Supply position (world) or delta (world), rotation (world Euler), or scale (absolute positive local xyz). Each vector is [x,y,z]. Rebuilds the model. |
 | `blueprint_apply` | Edit | Passed | Copy a current blueprint by guid to a completely empty standalone owner by target or logicId. Brain type must match. Links the new copy, preserving its Logic ID. Does not replace existing content. |
 | `blueprint_catalog` | Read | Passed | List RAPTOR Logic blueprint assets and active-scene copy counts. Optional search by title or path, offset and limit (1..100). |
-| `blueprint_create` | Asset creation | Passed | Export standalone Logic by target or logicId into a new .asset under an existing Assets folder. Use simple names. Leaves the source unlinked. Native self references become portable. External scene references are rejected. File creation persists outside Undo and cannot be batched. |
+| `blueprint_create` | Edit | Passed | Export standalone Logic by target or logicId into a new .asset under an existing Assets folder. Use simple names. Leaves the source unlinked. Native self references become portable. External scene references are rejected. File creation persists outside Undo and cannot be batched. |
 | `blueprint_detach` | Edit | Passed | Make one linked Logic instance independently editable without changing the asset or graph. Supply logicId or target and its current blueprint guid. |
 | `blueprint_inspect` | Read | Passed | Read one RAPTOR Logic blueprint asset by guid from blueprint_catalog. Optional offset and limit (1..100) apply to each graph list. |
 | `blueprint_instances` | Read | Passed | Classify active-scene Logic objects, including inactive objects, as Linked, Modified, Missing or OneOff. behind flags stale linked copies. Optional guid filter, logicId or target, offset and limit. |
 | `bridge_create` | Edit | Passed | Build a horizontal deck with two solid side rails. from and to are world top-surface centreline endpoints. Clear width 3, rail height 1.1, thickness .2 by default. Optional target model, material and wallMaterial for rails. |
-| `checkpoint_create` | Editor | Passed | Capture a mesh model's editable blocks in memory. Supply target model or block. Keeps up to 8 checkpoints until reload. No scene file is saved. Excludes modified, linked and legacy blocks. |
+| `checkpoint_create` | Editor action | Passed | Capture a mesh model's editable blocks in memory. Supply target model or block. Keeps up to 8 checkpoints until reload. No scene file is saved. Excludes modified, linked and legacy blocks. |
 | `checkpoint_diff` | Read | Passed | Compare a model to a checkpoint by target and checkpoint ID. Reports added, missing and changed blocks. |
 | `checkpoint_list` | Read | Passed | List temporary checkpoints in this active scene. |
 | `checkpoint_restore` | Edit | Passed | Restore existing blocks from checkpoint on target model. Preserves later additions. Rejects missing or reparented blocks. Does not restore Logic, props, model transform or assets. Rebuilds with Undo. |
@@ -55,7 +57,9 @@ The 1.0 tests covered three grid styles, repeatability, site conflicts, routes, 
 | `edge_bevel` | Edit | Passed | Round a target block edge [vertexA,vertexB] from block_geometry. distance local metres, segments 1..12 (default 2), profile 0..1 (default 0.5), optional revision. |
 | `edge_split` | Edit | Passed | Insert a vertex along target block edge [vertexA,vertexB] from block_geometry. fraction defaults to 0.5 and must be strictly between 0 and 1. Optional revision. |
 | `elevator_setup` | Edit | Passed | Convert one editable block target into a lift moving vertically by signed height in metres. Optional revision. Returns mover target and logicId. Connect object.moveTo to drive it. |
+| `entity_inventory` | Read | Passed | List active-scene RAPTOR entities including inactive objects, body types and colliders. Includes provider options and editor simulation status. Optional offset and limit (1..100). |
 | `face_extrude` | Edit | Passed | Extrude target block face index by positive distance metres along local outward normal. Optional revision guard. Requery handles after editing. |
+| `face_grid_cut` | Edit | Passed | Divide one planar convex quad into a rectangular grid. Supply target, face from block_geometry, cutsX and cutsY (0..16 interior cuts along the face's own two edge directions, at least one nonzero), optional revision. Requery geometry and rebuild model after editing. |
 | `face_inset` | Edit | Passed | Inset target block face index. Positive distance in local metres, steps 0..8 extra rings (default 0), optional revision. MeshCore may clamp the width. |
 | `face_material` | Edit | Passed | Set material asset path on target block face index or allFaces:true. Optional revision guard. |
 | `face_measure` | Read | Passed | World-space RAPTOR face measurements from editable vertices. Supply target block, face index and optional revision. Area is square metres projected onto the face plane. Edge lengths and perimeter are metres. |
@@ -77,7 +81,10 @@ The 1.0 tests covered three grid styles, repeatability, site conflicts, routes, 
 | `level_validate` | Read | Passed | Check active scene for missing scripts, missing model output/colliders/materials, multiple active controllers or audio listeners, duplicate markers and missing spawn support. Optional limit (max 500). |
 | `level_views` | Read | Passed | Render one 2x2 PNG sheet, iso and top above front and side. Optional target frames its rendered subtree in context. Overall width and height must be even, 128..1024 (default 1024x768). studio defaults to true. Requires built meshes and graphics. |
 | `level_walk` | Read | Passed | Sample 2..128 world feet points along a path. Checks floor support, slope, step height and capsule clearance. Returns first failure. Defaults spacing .25, maxStep .35, maxDrop .5, maxSlope 45 degrees, height 1.8, radius .35. Up to 2048 samples. Edit-time estimate. |
+| `light_backends` | Read | Passed | Inspect registered RAPTOR light and bake providers, capabilities, active provider and bake status. Does not start a bake. |
+| `light_bake_cancel` | Lighting assets | Passed | Cancel the current RAPTOR Unity bake, including one started manually. Requires confirm=true and a single loaded scene. Does not restore previous baked files. |
 | `light_bake_check` | Read | Passed | Inspect active-scene Unity lights and static GI contributors. Returns potential issues for direct light baking. Does not check UVs, third-party bakers or other loaded scenes. Does not start a bake. |
+| `light_bake_start` | Lighting assets | Passed | Start RAPTOR's Unity lightmapper on one clean saved scene. Writes lighting assets outside Undo. Only on explicit request with confirm=true. Poll light_backends for progress. No Bakery or automatic scene saving. |
 | `light_create` | Edit | Passed | Place a RAPTOR light through the active backend. Required position [x,y,z]. Optional target (parent), name, preset (asset path) OR type (point/spot/area), rotation (Euler degrees), intensity, color (#RRGGBB), range, coneAngle. Unity backend defaults to baked. |
 | `light_edit` | Edit | Passed | Edit an existing RAPTOR point/spot Live or Unity light by target. Optional position, rotation (world), color (#RRGGBB), intensity, range, coneAngle (spot only). Does not edit preset assets. |
 | `light_inventory` | Read | Passed | Inspect active-scene Unity Light components, including inactive objects, backend, bake mode and shadow settings. Optional search (path substring), offset, limit. editable indicates support for light_settings. |
@@ -93,10 +100,12 @@ The 1.0 tests covered three grid styles, repeatability, site conflicts, routes, 
 | `logic_inspect` | Read | Passed | Read graph nodes, links, comments, variables and timers for one logicId or target. Optional offset and limit (1-100) page each list independently. |
 | `logic_list` | Read | Passed | List active-scene RAPTOR Logic owners, including inactive objects, stable Logic IDs and graph counts. Optional offset and limit (1-100). |
 | `logic_node_add` | Edit | Passed | Add a native node. Provide logicId or target, kind from logic_catalog, optional graph coordinates x, y, and nodeTarget (variable/timer ID, object logicId or message). Returns id. |
+| `logic_node_arity` | Edit | Passed | Resize the repeated slots of a variable-width node. Supply logicId or target, node and integer arity. Remove connected wires and clear inline values on discarded slots first. |
 | `logic_node_duplicate` | Edit | Passed | Copy a node with its target and inline values, without wires. Supply logicId or target, node ID and optional graph offset dx, dy (default 300, 0). Returns new id. |
 | `logic_node_move` | Edit | Passed | Move one node by dx, dy in graph units. Provide logicId or target, node, dx and dy. |
 | `logic_node_target` | Edit | Passed | Change a node reference. Provide logicId or target, node and nodeTarget (message, variable/timer ID or object logicId). |
 | `logic_owner_create` | Edit | Passed | Create a standalone Logic brain with name and optional position [x,y,z], or add a Logic owner to an existing target. Optional displayName. Returns logicId. |
+| `logic_record_remove` | Edit | Passed | Remove a standalone graph record by kind (node, comment, variable or timer) and record ID. Disconnect nodes first. Referenced variables and timers are refused. Supply logicId or target. |
 | `logic_references` | Read | Passed | Inspect direct object links in node targets and inline Object pins for one Logic owner. Reports missing or ambiguous active-scene destinations. Excludes dynamic values and event routing. |
 | `logic_set_input` | Edit | Passed | Set an unwired input/property. Provide logicId or target, node, pin, type (Number, Truth, Text, Chip, Object, Player, Team, Item), value. Use clear:true to restore its default. |
 | `logic_switch_create` | Edit | Passed | Create a visible cube switch. Supply mover Logic ID and world centre position. Optional name, rotation, size, prompt, range in metres and seconds per move. Switching on sends the mover to end, off to start. |
@@ -106,6 +115,9 @@ The 1.0 tests covered three grid styles, repeatability, site conflicts, routes, 
 | `logic_validate` | Read | Passed | Run RAPTOR graph validation and ID checks against active scene only. Optional logicId or target filter, offset and limit (1-100) for issues. |
 | `logic_variable_add` | Edit | Passed | Declare a variable. Provide logicId or target, name, type (Number, Truth, Text, Object, Player, Team), optional scope (Graph/Object/Level/Player) and value. Returns id. |
 | `logic_variable_edit` | Edit | Passed | Edit variable by record ID. Supply logicId or target and one or more of name, value (initial value of existing type), shown, exposed. References retain their IDs. |
+| `logic_wire_edit` | Edit | Passed | Edit an execution wire by ID. Supply logicId or target, wire and at least one of delay (seconds) or timesToFire (-1 unlimited, otherwise positive integer). Keeps any parameter. |
+| `logic_wire_inspect` | Read | Passed | Read endpoints, timing and ordered graph-space knots by wire ID. Supply logicId or target and wire. |
+| `logic_wire_knot` | Edit | Passed | Supply logicId or target, wire ID, action (add, move or remove) and zero-based index. Add and move require absolute x and y in graph units. Add inserts before index, or appends at knot count. |
 | `material_apply` | Edit | Passed | Apply the exact target and mappings from material_plan with its token. Swaps use original assignments. Rejects stale plans. Rebuilds with Undo. |
 | `material_catalog` | Read | Passed | Search material paths under Assets. Optional search substring, offset, limit (default 50, max 200). |
 | `material_inspect` | Read | Passed | Read a Unity material asset by material path under Assets/ or Packages/. Reports shader, raw RGBA color properties, texture paths, dimensions, tiling and offsets. |
@@ -118,18 +130,19 @@ The 1.0 tests covered three grid styles, repeatability, site conflicts, routes, 
 | `mover_inspect` | Read | Passed | Read a moving part owner target, world start, world end, delta and collision hull count in Edit Mode. |
 | `object_bounds` | Read | Passed | World axis-aligned bounds in metres. For a RAPTOR block or model uses editable vertices including inactive child blocks. For other objects uses child mesh renderer bounds. |
 | `object_gap` | Read | Passed | Measure world axis-aligned bounds separation between target and other. Signed gap vector points toward other. Intersecting boxes do not prove mesh contact. Uses object_bounds sources. |
-| `play_cancel` | Play action | Passed | Stop both the current controller recording and virtual keyboard sequence. Does not rewind gameplay. |
+| `play_cancel` | Editor action | Passed | Stop both the current controller recording and virtual keyboard sequence. Does not rewind gameplay. |
 | `play_check` | Read | Passed | Evaluate a completed movement recording. Supply any of minDistance, maxDistance (horizontal path), minRise, maxDrop (metres), minJumps, minLandings, maxBlocked (seconds), grounded (final). Returns observed values and failures. |
-| `play_input` | Play action | Passed | Play Mode only. Run 1..32 virtual keyboard steps in Unity. Each step has seconds (0.02..30) and keys (W,A,S,D,Space,LeftShift,LeftCtrl,E, or [] to release). Up to 30 seconds total. Drives current game bindings. Stops on scene changes or pause. |
+| `play_input` | Editor action | Passed | Play Mode only. Run 1..32 virtual keyboard steps in Unity. Each step has seconds (0.02..30) and keys (W,A,S,D,Space,LeftShift,LeftCtrl,E, or [] to release). Up to 30 seconds total. Drives current game bindings. Stops on scene changes or pause. |
 | `play_input_status` | Read | Passed | Read virtual keyboard progress and stop reason. Index is zero-based and elapsed is measured in real seconds. |
-| `play_input_stop` | Play action | Passed | Release and remove this bridge's Unity test keyboard immediately. Leaves physical devices alone. |
+| `play_input_stop` | Editor action | Passed | Release and remove this bridge's Unity test keyboard immediately. Leaves physical devices alone. |
 | `play_logic` | Read | Passed | Play Mode only. Read RAPTOR local host status and active-scene Logic objects with world poses. isOn, occupied and moving are null when the corresponding live capability is absent. Optional offset and limit 1..100. |
 | `play_player` | Read | Passed | Play Mode. Inspect active CharacterController position, velocity, grounded state and last movement collisions. Optional target defaults to the sole enabled controller. |
-| `play_record` | Play action | Passed | Play Mode. Begin one controller capture in the active scene. Optional target and seconds of game time (0.25..60, default 5). Overwrites the previous completed report. Stops after 120 real seconds. |
+| `play_record` | Editor action | Passed | Play Mode. Begin one controller capture in the active scene. Optional target and seconds of game time (0.25..60, default 5). Overwrites the previous completed report. Stops after 120 real seconds. |
 | `play_report` | Read | Passed | Play Mode. Read current or completed controller capture. Jumps are upward takeoffs. Blocked seconds estimate side collisions with little planar movement, not player intent. Reports up to 120 trace points. |
-| `play_stop` | Play action | Passed | Play Mode. Stop the active capture and return its report. Leaves input and gameplay unchanged. |
-| `play_test` | Play action | Passed | Start a movement recording and Unity virtual keyboard sequence together in unpaused Play Mode at normal time scale. Optional target controller and settle (0..5 seconds after input, default .4). Use play_report then play_check. |
-| `play_use` | Play action | Passed | Play Mode only. Tap the local RAPTOR host use button once for the control in the player's view. Requires a running, unpaused local host. No hold duration or target override. Read play_logic afterward for state. |
+| `play_stop` | Editor action | Passed | Play Mode. Stop the active capture and return its report. Leaves input and gameplay unchanged. |
+| `play_test` | Editor action | Passed | Start a movement recording and Unity virtual keyboard sequence together in unpaused Play Mode at normal time scale. Optional target controller and settle (0..5 seconds after input, default .4). Use play_report then play_check. |
+| `play_use` | Editor action | Passed | Play Mode only. Tap the local RAPTOR host use button once for the control in the player's view. Requires a running, unpaused local host. No hold duration or target override. Read play_logic afterward for state. |
+| `primitive_create` | Edit | Passed | Create a native editable cylinder, cone, sphere or quad. Required shape, optional target model, position (world centre), rotation (Euler degrees), size (local metres), material and name. sides 3..64 for cylinder/cone (default 16), 3..32 for sphere (default 8). Quad is single-sided with size [width,0,depth], default [1,0,1], no sides. Use rotation for vertical surfaces. Rebuild the model after editing. |
 | `prism_create` | Edit | Passed | Create an editable solid convex polygon prism. points ordered [[x,z],...] 3..64 local metres without closing duplicate, height metres upward from position (world base anchor), optional Euler rotation, material, name, target model. |
 | `prop_array` | Edit | Passed | Place count (1–64) linked prefabs along world step [x,y,z] from position. Supply path, optional rotation, yawStep degrees per item, scale, target parent, staticProp. |
 | `prop_catalog` | Read | Passed | List available placeable prefab/model assets. Optional search (path substring), offset, limit (max 500). |
@@ -144,20 +157,23 @@ The 1.0 tests covered three grid styles, repeatability, site conflicts, routes, 
 | `spawn_inspect` | Read | Passed | Report active scene RAPTOR player references, world spawn poses and nearby ground hits. Optional maxDrop (default 3m). |
 | `spawn_set` | Edit | Passed | Place or move RAPTOR Player Reference. Required world position [x,y,z] at feet. Optional yaw in degrees, snapToGround (default false), maxDrop (default 3m). RAPTOR can generate its marker assets on first use. |
 | `spiral_stairs` | Edit | Passed | Build rising solid wedge steps anchored to the base floor. position is the world circle centre. Centreline radius 3, width 1.5 and total height 3 metres. yaw starts at +Z. Signed sweep defaults to 270 degrees, maximum one turn. steps 2..64. No rails. Check rise and tread before play. |
+| `suite_api` | Read | Passed | Search installed RAPTOR API symbols, signatures and source locations by search text, kind, assembly, offset and limit (1..100). Read only. |
 | `suite_catalog` | Read | Passed | Find locally saved RAPTOR model prefabs in the active Models folder. Optional search text, offset, limit (1-100). |
-| `suite_frame` | UI | Untested | Select and frame target in the RAPTOR scene view, falling back to Unity Scene view. UI change only. |
+| `suite_frame` | Editor action | Passed | Select and frame target in the RAPTOR scene view, falling back to Unity Scene view. UI change only. |
 | `suite_free_spot` | Read | Passed | Find unoccupied room center using RAPTOR footprints. size [width,height,depth], optional position [x,y,z], step, tries and proposed name. |
 | `suite_model_check` | Read | Passed | Read owning RAPTOR model output options, bake state, geometry counts and edit eligibility for target (optional, defaults to RAPTOR placement model). |
-| `suite_model_load` | Edit | Untested | Load an editable model at origin using RAPTOR or select an already loaded model. Pass path from suite_catalog. Local storage only. |
+| `suite_model_load` | Edit | Passed | Load an editable model at origin using RAPTOR or select an already loaded model. Pass path from suite_catalog. Local storage only. |
 | `suite_model_output` | Edit | Passed | Update target model output and rebuild with native undo. options is an object of booleans: generateCollider, mergeCoplanar, optimizeTopology, singleMeshBake. |
 | `suite_modules` | Read | Passed | Inspect registered RAPTOR module status, extension tools and panel diagnostics. |
-| `suite_open` | UI | Untested | Open or focus the RAPTOR editor window. UI change only. |
+| `suite_open` | Editor action | Passed | Open or focus the RAPTOR editor window. UI change only. |
 | `suite_pick` | Read | Passed | Raycast visible RAPTOR surfaces from world origin [x,y,z] along direction [x,y,z]. Returns closest occluder point and distance. No GPU or pointer required. |
-| `suite_reparent` | Edit | Untested | Move target to parent preserving world pose via RAPTOR hierarchy and Undo. parent:null explicitly means scene root. |
+| `suite_project` | Read | Passed | Inspect RAPTOR install and storage paths, player profile dimensions and playtest providers. Does not create folders. |
+| `suite_reparent` | Edit | Passed | Move target to parent preserving world pose via RAPTOR hierarchy and Undo. parent:null explicitly means scene root. |
 | `suite_reparent_check` | Read | Passed | Check RAPTOR hierarchy drop rules for target and parent. Use parent:null explicitly for scene root. |
-| `suite_select` | UI | Untested | Select a scene object in Unity and RAPTOR. Requires target. UI change only. |
+| `suite_select` | Editor action | Passed | Select a scene object in Unity and RAPTOR. Requires target. UI change only. |
+| `suite_shortcuts` | Read | Passed | Search RAPTOR commands and current Unity shortcut bindings. Optional search, offset and limit (1..100). Does not invoke or rebind shortcuts. |
 | `suite_state` | Read | Passed | Inspect active RAPTOR window, panels, viewport, selection and default model without opening anything. |
-| `suite_view` | UI | Untested | Set editor view pivot [x,y,z], optional rotation [pitch,yaw,roll] in degrees, size in metres and orthographic bool. Prefers RAPTOR window. UI only. |
+| `suite_view` | Editor action | Passed | Set editor view pivot [x,y,z], optional rotation [pitch,yaw,roll] in degrees, size in metres and orthographic bool. Prefers RAPTOR window. UI only. |
 | `sun_assign` | Edit | Passed | Assign the active scene directional light target as RenderSettings sun, or clear with clear:true. |
 | `sun_create` | Edit | Passed | Create a native realtime directional light. Optional name, world rotation in degrees (default [50,-30,0]), color #RRGGBB, intensity (1), enabled, shadows none/hard/soft (soft), strength 0..1. Does not assign the environment sun or bake. |
 | `sun_edit` | Edit | Passed | Edit one native directional light by target. Supply rotation in world degrees, color #RRGGBB, intensity, enabled, shadows none/hard/soft or strength 0..1. Preserves bake mode and color temperature. |

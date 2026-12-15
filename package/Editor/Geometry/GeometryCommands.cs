@@ -59,6 +59,8 @@ namespace RaptorMcp
             if (a["target"] != null)
             {
                 var existing = GeoModel(a);
+                if(((existing.hideFlags|existing.gameObject.hideFlags)&HideFlags.NotEditable)!=0)
+                    throw new InvalidOperationException("The model is protected.");
                 if ((existing.transform.lossyScale - Vector3.one).sqrMagnitude > .00001f)
                     throw new ArgumentException("Choose a unit-scale model for metre-based construction.");
                 return existing;

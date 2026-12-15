@@ -1,6 +1,12 @@
-# RAPTOR MCP 1.0.1
+# RAPTOR MCP 1.1.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 146 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 160 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+
+## New in 1.1.0
+
+See the [source audit and next priorities](AUDIT.md) for all 14 additions and the evidence behind them. Search installed APIs with suite_api and current editor bindings with suite_shortcuts.
+
+For a lighting bake, use light_bake_check and light_backends first. Only start a bake when the user wants lighting assets written. Use one saved, clean scene with the Unity backend and pass confirm=true to light_bake_start. Monitor running, progress, summary and blockReason through light_backends. A lighting bake can rebuild models and write or replace assets outside Undo. The connector does not save scenes. light_bake_cancel with confirm=true can stop a manually started Unity bake too. Cancellation cannot restore overwritten assets.
 
 ## Fixes in 1.0.1
 
@@ -111,7 +117,7 @@ Inspect the active scene with atmosphere_inspect, sun_inventory, reflection_inve
 
 Use skybox_set with the material path of an existing Unity Skybox/ shader material. Passing clear:true instead removes the assignment. Camera background settings and RAPTOR-specific sky surfaces may affect visibility. Ambient sky lighting may need a lighting update. Model checkpoints do not capture lighting.
 
-Reflection probes are created in baked mode. Use reflection_edit to set their influence volume, blend and texture resolution. Bake separately. The bridge does not generate baked textures.
+Reflection probes are created in baked mode. Use reflection_edit to set their influence volume, blend and texture resolution. Use the Unity lighting workflow for scene baking. Individual probe texture rendering is separate.
 
 Use volume_profile to inspect a shared VolumeProfile asset. Use volume_create to add a global scene volume on the Default layer. volume_edit can change the assigned profile, priority, weight and enabled state. These tools leave shared profile contents intact. Camera volume masks and post-processing settings determine the rendered effect.
 
