@@ -6,6 +6,18 @@
     "ui": false
   },
   {
+    "name": "block_align",
+    "description": "Move target along world axis x, y or z until its editable mesh bounds anchor (min, center or max, default min) lies at signed world coordinate distance in metres. Rebuilds the model.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "block_array",
+    "description": "Repeat a standalone editable target block along world delta [x,y,z] metres per step. count 2..64 includes the source. Returns items in order, each with target. Rebuilds once.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "block_create",
     "description": "Create an editable RAPTOR block. Optional target model (else new), name, position world centre [x,y,z], rotation world Euler degrees, size [width,height,depth] metres, material asset path. shape box (default), stairs (+Z ascent, steps 2..64), or doorway (opening along Z, doorWidth, doorHeight, archHeight).",
     "edit": true,
@@ -39,6 +51,12 @@
     "name": "block_geometry",
     "description": "Read local metre vertices, face handles, centres, normals and materials of target RAPTOR block. Optional offset (default 0) and limit (default 128, max 512) page both lists.",
     "edit": false,
+    "ui": false
+  },
+  {
+    "name": "block_radial",
+    "description": "Repeat a standalone editable target block around the world Y axis through pivot [x,y,z]. count 2..64 includes source. Optional signed yawStep in degrees per copy, default 360/count. Rotates each copy with the pattern. Rebuilds once.",
+    "edit": true,
     "ui": false
   },
   {
@@ -108,6 +126,12 @@
     "ui": false
   },
   {
+    "name": "level_grid",
+    "description": "Map standing clearance around position [x,y,z] in rows toward +Z, columns toward +X. Odd side 1..41 (default 11), spacing .5. Same floor settings as level_walk. No connectivity test.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "level_inspect",
     "description": "Inventory active scene objects including inactive ones. Optional kind (all, model, block, light, prop, spawn, camera, controller), search (path substring), offset, limit (default 100, max 500). IDs identify GameObjects.",
     "edit": false,
@@ -132,6 +156,18 @@
     "ui": false
   },
   {
+    "name": "level_walk",
+    "description": "Sample 2..128 world feet points along a path. Checks floor support, slope, step height and capsule clearance. Returns first failure. Defaults spacing .25, maxStep .35, maxDrop .5, maxSlope 45 degrees, height 1.8, radius .35. Up to 2048 samples. Edit-time estimate.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "light_bake_check",
+    "description": "Inspect active-scene Unity lights and static GI contributors. Returns potential issues for direct light baking. Does not check UVs, third-party bakers or other loaded scenes. Does not start a bake.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "light_create",
     "description": "Place a RAPTOR light through the active backend. Required position [x,y,z]. Optional target (parent), name, preset (asset path) OR type (point/spot/area), rotation (Euler degrees), intensity, color (#RRGGBB), range, coneAngle. Unity backend defaults to baked.",
     "edit": true,
@@ -144,9 +180,21 @@
     "ui": false
   },
   {
+    "name": "light_inventory",
+    "description": "Inspect active-scene Unity Light components, including inactive objects, backend, bake mode and shadow settings. Optional search (path substring), offset, limit. editable indicates support for light_settings.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "light_presets",
     "description": "List RAPTOR light preset asset paths and parameters. Optional search, offset and limit.",
     "edit": false,
+    "ui": false
+  },
+  {
+    "name": "light_settings",
+    "description": "Adjust a RAPTOR Live or Unity point/spot light by target. Supply at least one of enabled, shadows (none/hard/soft), strength (shadow strength 0..1), bounce (0..8), innerAngle (spot only, degrees up to outer cone). Use batch for multiple lights. Does not bake or change presets.",
+    "edit": true,
     "ui": false
   },
   {
@@ -158,6 +206,12 @@
   {
     "name": "logic_comment_add",
     "description": "Add graph comment. Provide logicId or target, text, optional x, y, width and height in graph units. Returns id.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_comment_edit",
+    "description": "Edit a comment by record ID. Supply logicId or target and one or more of text, x, y, width, height in graph units.",
     "edit": true,
     "ui": false
   },
@@ -181,7 +235,7 @@
   },
   {
     "name": "logic_inspect",
-    "description": "Read graph nodes, links, variables and timers for one logicId or target. Optional offset and limit (1-100) page each list independently.",
+    "description": "Read graph nodes, links, comments, variables and timers for one logicId or target. Optional offset and limit (1-100) page each list independently.",
     "edit": false,
     "ui": false
   },
@@ -194,6 +248,12 @@
   {
     "name": "logic_node_add",
     "description": "Add a native node. Provide logicId or target, kind from logic_catalog, optional graph coordinates x, y, and nodeTarget (variable/timer ID, object logicId or message). Returns id.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_node_duplicate",
+    "description": "Copy a node with its target and inline values, without wires. Supply logicId or target, node ID and optional graph offset dx, dy (default 300, 0). Returns new id.",
     "edit": true,
     "ui": false
   },
@@ -228,6 +288,12 @@
     "ui": false
   },
   {
+    "name": "logic_timer_edit",
+    "description": "Edit timer by record ID. Supply logicId or target and one or more of name, length in seconds, direction (Up/Down). References retain their IDs.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "logic_validate",
     "description": "Run RAPTOR graph validation and ID checks against active scene only. Optional logicId or target filter, offset and limit (1-100) for issues.",
     "edit": false,
@@ -236,6 +302,12 @@
   {
     "name": "logic_variable_add",
     "description": "Declare a variable. Provide logicId or target, name, type (Number, Truth, Text, Object, Player, Team), optional scope (Graph/Object/Level/Player) and value. Returns id.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_variable_edit",
+    "description": "Edit variable by record ID. Supply logicId or target and one or more of name, value (initial value of existing type), shown, exposed. References retain their IDs.",
     "edit": true,
     "ui": false
   },

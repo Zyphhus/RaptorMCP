@@ -5,6 +5,11 @@ const create='target name position rotation material';
 const move='target position rotation scale delta revision';
 const graph='target logicId';
 const fields={
+  level_walk:'points spacing maxStep maxDrop maxSlope height radius',level_grid:'position side spacing maxStep maxDrop maxSlope height radius',
+  block_array:'target revision count delta',block_radial:'target revision count pivot yawStep',block_align:'target revision axis anchor distance',
+  light_inventory:pages,light_bake_check:'',light_settings:'target shadows strength enabled innerAngle bounce',
+  logic_node_duplicate:graph+' node dx dy',logic_variable_edit:graph+' record name value shown exposed',
+  logic_timer_edit:graph+' record name length direction',logic_comment_edit:graph+' record text x y width height',
   hallway_create:'points width height thickness ceiling target material floorMaterial wallMaterial',
   material_usage:'target wholeModel',material_replace:'target wholeModel source material expectedFaces',
   prop_array:'path position step count yawStep scale rotation target staticProp',
@@ -38,6 +43,8 @@ const fields={
   suite_view:'pivot rotation size orthographic'
 };
 const required={
+  level_walk:'points',level_grid:'position',block_array:'target count delta',block_radial:'target count pivot',block_align:'target axis distance',
+  light_settings:'target',logic_node_duplicate:'node',logic_variable_edit:'record',logic_timer_edit:'record',logic_comment_edit:'record',
   hallway_create:'points',material_usage:'target',material_replace:'target source material',
   prop_array:'path position step count',level_clearance:'points',level_trace:'from to',
   block_cut:'target normal',block_detail:'target',edge_split:'target edge',face_split:'target face vertices',
@@ -55,7 +62,10 @@ const required={
 const vector=n=>({type:'array',items:{type:'number'},minItems:n,maxItems:n});
 function shape(name,key) {
   if(key==='value')return {type:['string','number','boolean']};
-  if(key==='direction'&&name==='logic_timer_add')return {type:'string'};
+  if(['enabled','shown','exposed'].includes(key))return {type:'boolean'};
+  if(key==='side')return {type:'integer'};
+  if(['spacing','maxStep','maxSlope','strength','innerAngle','bounce'].includes(key))return {type:'number'};
+  if(key==='direction'&&name.startsWith('logic_timer_'))return {type:'string'};
   if(key==='edge'||key==='vertices')return {type:'array',items:{type:'integer'},minItems:2,maxItems:2};
   if(key==='points'&&name!=='prism_create')return {type:'array',items:vector(3),minItems:2,maxItems:name==='hallway_create'?17:128};
   if(name==='level_preview'&&['width','height'].includes(key))return {type:'integer'};

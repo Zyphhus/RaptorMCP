@@ -13,7 +13,7 @@ namespace RaptorMcp
         {
             Add("logic_catalog", "Inspect optional Logic node types, including input/output port IDs. Optional kind (exact), search (substring), ports bool, offset and limit (1-100).", false, LogicCatalogQuery);
             Add("logic_list", "List active-scene RAPTOR Logic owners, including inactive objects, stable Logic IDs and graph counts. Optional offset and limit (1-100).", false, LogicList);
-            Add("logic_inspect", "Read graph nodes, links, variables and timers for one logicId or target. Optional offset and limit (1-100) page each list independently.", false, LogicInspect);
+            Add("logic_inspect", "Read graph nodes, links, comments, variables and timers for one logicId or target. Optional offset and limit (1-100) page each list independently.", false, LogicInspect);
             Add("logic_validate", "Run RAPTOR graph validation and ID checks against active scene only. Optional logicId or target filter, offset and limit (1-100) for issues.", false, LogicValidate);
         }
 
@@ -94,8 +94,10 @@ namespace RaptorMcp
                     toNode = Text(w,"toNode"), toPin = Text(w,"toPin"),
                     delay = Read(w,"delay"), timesToFire = Read(w,"timesToFire")
                 })),
-                variables = LogicPage(a,Rows(g,"variables").Select(v => new
-                { id = Text(v,"id"), name = Text(v,"name"), type = Text(v,"type"), scope = Text(v,"scope") })),
+                comments = LogicPage(a,Rows(g,"comments").Cast<RaptorLogic.LogicCommentRecord>().Select(c => new
+                { c.id, c.text, c.rect.x, c.rect.y, c.rect.width, c.rect.height })),
+                variables = LogicPage(a,Rows(g,"variables").Cast<RaptorLogic.LogicVariableDecl>().Select(v => new
+                { v.id, v.name, type = v.type.ToString(), scope = v.scope.ToString(), v.shown, v.exposed, initial = LogicValueInfo(v.initial) })),
                 timers = LogicPage(a,Rows(g,"timers").Select(t => new
                 { id = Text(t,"id"), name = Text(t,"name"), length = Read(t,"length"), direction = Text(t,"direction") }))
             };
@@ -126,3 +128,4 @@ namespace RaptorMcp
         }
     }
 }
+

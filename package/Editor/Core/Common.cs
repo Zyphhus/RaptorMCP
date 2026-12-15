@@ -68,7 +68,7 @@ namespace RaptorMcp
                 var call=calls[index];
                 try
                 {
-                    foreach(string field in new[]{"target","parent","logicId","node","nodeTarget","fromNode","toNode","wire"})
+                    foreach(string field in new[]{"target","parent","logicId","node","nodeTarget","fromNode","toNode","wire","record"})
                     {
                         if (call.args[field]?.Type!=JTokenType.String) continue;
                         var value=(string)call.args[field];

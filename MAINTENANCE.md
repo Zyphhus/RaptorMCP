@@ -31,7 +31,11 @@ if ($catalog.tools.Count -gt 0) {
 }
 ```
 
-4. Add a fixture to tests. Run smoke.mjs, then room.mjs and advanced.mjs in separate empty unsaved scenes. Restart the MCP client so it rereads the local schema.
+4. Add a fixture to tests. Run smoke.mjs, then room.mjs, advanced.mjs and expansion.mjs in separate empty unsaved scenes. Restart the MCP client so it rereads the local schema.
+
+## 0.3 feature files
+
+BlockPatterns.cs owns arrays and alignment. Walkability.cs uses the collider filters and sweeps in LevelSpatial.cs. LightingTools.cs handles light properties and bake diagnostics. LogicRecordEdits.cs uses existing graph edit operations. LogicQueries.cs supplies record IDs and edited values for verification.
 
 ## Troubleshooting
 

@@ -46,6 +46,10 @@ namespace RaptorMcp
             RegisterVisuals();
             RegisterLogicWrites();
             RegisterLayouts();
+            RegisterWalkability();
+            RegisterPatterns();
+            RegisterLightingTools();
+            RegisterLogicRecordEdits();
         }
         static void Add(string name, string description, bool edit, Func<JObject,object> handler)
             => Tools.Add(name, new Entry { description=description, edit=edit, execute=handler });
@@ -57,7 +61,7 @@ namespace RaptorMcp
         {
             Scene s=SceneManager.GetActiveScene();
             return new {
-                version="0.2.0", project=Directory.GetParent(Application.dataPath).FullName,
+                version="0.3.0", project=Directory.GetParent(Application.dataPath).FullName,
                 scene=SceneKey(s), dirty=s.isDirty, playing=Application.isPlaying,
                 unity=Application.unityVersion, toolCount=Tools.Count
             };

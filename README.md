@@ -1,6 +1,6 @@
-# RAPTOR MCP 0.2.0
+# RAPTOR MCP 0.3.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 66 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 78 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
 
 ## Using it
 
@@ -27,7 +27,16 @@ Pass the following as the `args` of `batch` in a scratch scene. Distances are me
 
 Batch accepts up to 32 scene edits. A target, parent or Logic ID may refer to a previous step's ID, including `$0.blocks.0.target`. Nested batches and queries are excluded. An error rolls back changes recorded through Unity Undo. File writes, generated assets and third-party side effects can survive Undo. The bridge does not explicitly save your scenes.
 
-## New in 0.2.0
+## New in 0.3.0
+
+- Use block_array and block_radial to repeat an editable block. Count includes the original. Use block_align to position the minimum, centre or maximum of its bounds.
+- Use light_inventory to find editable lights, light_settings to adjust their shadows and spot properties, and light_bake_check to review the active scene before baking. This check does not launch the baker.
+- Duplicate Logic nodes without wires. Update existing timers, variables and comments using the record IDs from logic_inspect.
+- Check a walk with level_walk and map nearby standing space with level_grid. For example, pass `{"position":[0,0,0],"side":11,"spacing":0.5}` to level_grid at a floor centred on the origin. Rows go toward positive Z and columns toward positive X. A dot marks standing space, G missing ground, X an obstruction and S a steep slope.
+
+Walk checks use a sampled floor ray and a capsule sweep between samples. The supplied points represent expected feet positions. Very narrow gaps can fall between samples, and stairs or slopes may block a straight capsule sweep even when a character controller can climb them. Verify movement in Play Mode.
+
+## Added in 0.2.0
 
 - Build right-angle hallways, repeat props and replace a material after checking its face count.
 - Cut blocks, split edges and faces, inset faces, bevel edges and vertices, and adjust smoothing and subdivision. Read fresh geometry after each topology change.
@@ -67,6 +76,8 @@ Run the advanced tests in a separate empty unsaved scene. To include material re
 ```powershell
 node tests/advanced.mjs "D:\Unity\My Project" "unsaved-REPLACE_WITH_SCENE_HANDLE"
 ```
+
+Run `node tests/expansion.mjs "<project>" "<unsaved scene key>"` in another empty disposable scene for the 0.3 checks.
 
 For an upgrade, back up the previous embedded package outside the Unity project and replace it with this release's package folder under Packages/com.jayden.raptor-mcp. Keep the registered server directory in sync with the package. Restart Codex to reload the tools.
 
