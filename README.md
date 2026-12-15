@@ -1,6 +1,6 @@
-# RAPTOR MCP 0.1.0
+# RAPTOR MCP 0.2.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 41 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 66 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
 
 ## Using it
 
@@ -25,11 +25,18 @@ Pass the following as the `args` of `batch` in a scratch scene. Distances are me
 }
 ```
 
-Batch accepts up to 32 scene edits. A target or parent may refer to a previous step's ID, including `$0.blocks.0.target`. Nested batches and queries are excluded. An error rolls back changes recorded through Unity Undo. File writes, generated assets and third-party side effects can survive Undo. The bridge does not explicitly save your scenes.
+Batch accepts up to 32 scene edits. A target, parent or Logic ID may refer to a previous step's ID, including `$0.blocks.0.target`. Nested batches and queries are excluded. An error rolls back changes recorded through Unity Undo. File writes, generated assets and third-party side effects can survive Undo. The bridge does not explicitly save your scenes.
+
+## New in 0.2.0
+
+- Build right-angle hallways, repeat props and replace a material after checking its face count.
+- Cut blocks, split edges and faces, inset faces, bevel edges and vertices, and adjust smoothing and subdivision. Read fresh geometry after each topology change.
+- Inspect a PNG with level_preview, check a sight line with level_trace and sweep a player capsule along a path with level_clearance. These checks complement a Play Mode test.
+- Create a standalone Logic brain, add and position nodes, wire pins, set inputs, and add variables, timers and comments. Use logic_catalog to discover pin IDs. See tests/advanced.mjs for a working event and delay example.
 
 ## Another Unity project
 
-Tested on Windows with Unity 6000.7.0f1, URP, RAPTOR 1.1.0, Unity Pipeline 1.1.0, Newtonsoft JSON 3.2.2 and Node 26. Use a recent Node LTS supporting ECMAScript modules. The package declares its Pipeline and JSON dependencies. You need Unity CLI and the RAPTOR assemblies with their original GUIDs. RAPTOR and any paid content are excluded.
+Tested on Windows with Unity 6000.7.0f1, URP, RAPTOR 1.1.0, Unity Pipeline 1.1.0, Newtonsoft JSON 3.2.2 and Node 26. Use a recent Node LTS supporting ECMAScript modules. The package declares its Pipeline and JSON dependencies. You need Unity CLI and the RAPTOR assemblies including RaptorLogic.Core with their original GUIDs. RAPTOR and any paid content are excluded.
 
 Keep this directory in a stable location. With RAPTOR imported under Assets/RAPTOR, run from PowerShell in this directory.
 
@@ -54,6 +61,14 @@ node tests/room.mjs "D:\Unity\My Project" "unsaved-REPLACE_WITH_SCENE_HANDLE"
 ```
 
 The room fixture tests the default Unity or Live light backend. Specialized third-party backends may reject light edits.
+
+Run the advanced tests in a separate empty unsaved scene. To include material replacement and prop placement, append a PNG output path, two different material asset paths and a prop asset path, in that order. Use a new output filename.
+
+```powershell
+node tests/advanced.mjs "D:\Unity\My Project" "unsaved-REPLACE_WITH_SCENE_HANDLE"
+```
+
+For an upgrade, back up the previous embedded package outside the Unity project and replace it with this release's package folder under Packages/com.jayden.raptor-mcp. Keep the registered server directory in sync with the package. Restart Codex to reload the tools.
 
 ## Maintenance
 

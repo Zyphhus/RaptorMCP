@@ -3,7 +3,22 @@ const pages='search offset limit';
 const light='position rotation intensity color range coneAngle';
 const create='target name position rotation material';
 const move='target position rotation scale delta revision';
+const graph='target logicId';
 const fields={
+  hallway_create:'points width height thickness ceiling target material floorMaterial wallMaterial',
+  material_usage:'target wholeModel',material_replace:'target wholeModel source material expectedFaces',
+  prop_array:'path position step count yawStep scale rotation target staticProp',
+  level_preview:'target view position lookAt width height fov studio',
+  level_clearance:'points radius height skin includeControllers',level_trace:'from to radius includeControllers',
+  block_cut:'target revision point normal keep material',block_detail:'target revision smoothing subdivision',
+  edge_split:'target revision edge fraction',face_split:'target revision face vertices',
+  face_inset:'target revision face distance steps',edge_bevel:'target revision edge distance segments profile',
+  vertex_bevel:'target revision vertex distance',logic_owner_create:'name position displayName target',
+  logic_node_add:graph+' kind x y nodeTarget',logic_node_move:graph+' node dx dy',
+  logic_node_target:graph+' node nodeTarget',logic_connect:graph+' fromNode fromPin toNode toPin',
+  logic_disconnect:graph+' wire',logic_set_input:graph+' node pin type value clear',
+  logic_inputs:graph+' node',logic_variable_add:graph+' name type scope value',
+  logic_timer_add:graph+' name length direction',logic_comment_add:graph+' text x y width height',
   batch:'steps', block_create:create+' size shape steps doorWidth doorHeight archHeight',
   block_duplicate:move+' name',block_edit:'target revision face vertex delta',
   block_geometry:'target revision offset limit',block_transform:move,
@@ -23,6 +38,13 @@ const fields={
   suite_view:'pivot rotation size orthographic'
 };
 const required={
+  hallway_create:'points',material_usage:'target',material_replace:'target source material',
+  prop_array:'path position step count',level_clearance:'points',level_trace:'from to',
+  block_cut:'target normal',block_detail:'target',edge_split:'target edge',face_split:'target face vertices',
+  face_inset:'target face distance',edge_bevel:'target edge distance',vertex_bevel:'target vertex distance',
+  logic_node_add:'kind',logic_node_move:'node dx dy',logic_node_target:'node nodeTarget',
+  logic_connect:'fromNode fromPin toNode toPin',logic_disconnect:'wire',logic_set_input:'node pin',
+  logic_inputs:'node',logic_variable_add:'name type',logic_timer_add:'name length',logic_comment_add:'text',
   batch:'steps',block_duplicate:'target',block_edit:'target delta',block_geometry:'target',
   block_transform:'target',face_extrude:'target face distance',face_material:'target material',
   face_uv:'target face',floor_probe:'position',light_create:'position',light_edit:'target',
@@ -32,6 +54,16 @@ const required={
 };
 const vector=n=>({type:'array',items:{type:'number'},minItems:n,maxItems:n});
 function shape(name,key) {
+  if(key==='value')return {type:['string','number','boolean']};
+  if(key==='direction'&&name==='logic_timer_add')return {type:'string'};
+  if(key==='edge'||key==='vertices')return {type:'array',items:{type:'integer'},minItems:2,maxItems:2};
+  if(key==='points'&&name!=='prism_create')return {type:'array',items:vector(3),minItems:2,maxItems:name==='hallway_create'?17:128};
+  if(name==='level_preview'&&['width','height'].includes(key))return {type:'integer'};
+  if(key==='step'&&name==='prop_array')return vector(3);
+  if(['from','to','point','normal','lookAt'].includes(key))return vector(3);
+  if(['segments','subdivision','expectedFaces','count'].includes(key))return {type:'integer'};
+  if(['width','length','fov','yawStep','smoothing','fraction','profile','x','y','dx','dy','skin'].includes(key))return {type:'number'};
+  if(['clear','studio','wholeModel','includeControllers'].includes(key))return {type:'boolean'};
   if(name==='face_uv' && ['scale','offset'].includes(key))return vector(2);
   if(name==='face_uv'&&key==='rotation'||name==='suite_view'&&key==='size')return {type:'number'};
   if(key==='target')return {type:'string',description:'Current GameObject ID from level_inspect or unambiguous path in the active scene.'};

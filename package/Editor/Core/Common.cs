@@ -13,7 +13,7 @@ namespace RaptorMcp
         {
             Add("material_catalog","Search material paths under Assets. Optional search substring, offset, limit (default 50, max 200).",false,MaterialCatalog);
             Add("floor_probe","Probe a walkable capsule at world position [x,y,z] near feet. Optional radius, height, maxDrop. Checks floor and clearance in Edit Mode.",false,FloorProbe);
-            Add("batch","Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via target or parent like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure.",true,ExecuteBatch);
+            Add("batch","Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via target, parent or Logic IDs like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure.",true,ExecuteBatch);
         }
 
         static object MaterialCatalog(JObject a)
@@ -68,7 +68,7 @@ namespace RaptorMcp
                 var call=calls[index];
                 try
                 {
-                    foreach(string field in new[]{"target","parent"})
+                    foreach(string field in new[]{"target","parent","logicId","node","nodeTarget","fromNode","toNode","wire"})
                     {
                         if (call.args[field]?.Type!=JTokenType.String) continue;
                         var value=(string)call.args[field];

@@ -8,7 +8,8 @@
     "GUID:397ea669cfa6fc641bea09678decab17",
     "Unity.Mathematics",
     "Unity.Pipeline.Attributes",
-    "Unity.Pipeline"
+    "Unity.Pipeline",
+    "GUID:e25f1191e2a449849b11b698eac02212"
   ],
   "includePlatforms": [
     "Editor"

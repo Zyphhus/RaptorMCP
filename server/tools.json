@@ -1,13 +1,25 @@
 [
   {
     "name": "batch",
-    "description": "Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via target or parent like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure.",
+    "description": "Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via target, parent or Logic IDs like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure.",
     "edit": true,
     "ui": false
   },
   {
     "name": "block_create",
     "description": "Create an editable RAPTOR block. Optional target model (else new), name, position world centre [x,y,z], rotation world Euler degrees, size [width,height,depth] metres, material asset path. shape box (default), stairs (+Z ascent, steps 2..64), or doorway (opening along Z, doorWidth, doorHeight, archHeight).",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "block_cut",
+    "description": "Plane-cut target block at local point [x,y,z] metres (default origin) with required normal [x,y,z]. keep=both adds edges, positive/negative keeps that half capped, split creates two capped blocks. Optional material path on caps. Requery geometry after cutting.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "block_detail",
+    "description": "Adjust target RAPTOR block smoothing angle in degrees (smoothing 0..180) or non-destructive subdivision level (subdivision 0..5). Rebuilds the model.",
     "edit": true,
     "ui": false
   },
@@ -36,14 +48,38 @@
     "ui": false
   },
   {
+    "name": "edge_bevel",
+    "description": "Round a target block edge [vertexA,vertexB] from block_geometry. distance local metres, segments 1..12 (default 2), profile 0..1 (default 0.5), optional revision.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "edge_split",
+    "description": "Insert a vertex along target block edge [vertexA,vertexB] from block_geometry. fraction defaults to 0.5 and must be strictly between 0 and 1. Optional revision.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "face_extrude",
     "description": "Extrude target block face index by positive distance metres along local outward normal. Optional revision guard. Requery handles after editing.",
     "edit": true,
     "ui": false
   },
   {
+    "name": "face_inset",
+    "description": "Inset target block face index. Positive distance in local metres, steps 0..8 extra rings (default 0), optional revision. MeshCore may clamp the width.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "face_material",
     "description": "Set material asset path on target block face index or allFaces:true. Optional revision guard.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "face_split",
+    "description": "Connect two non-adjacent vertices on a convex target block face. Supply face index and vertices [a,b] from block_geometry. Optional revision.",
     "edit": true,
     "ui": false
   },
@@ -60,8 +96,32 @@
     "ui": false
   },
   {
+    "name": "hallway_create",
+    "description": "Build a level corridor with editable walls and open ends. points: 2–17 world [x,y,z] positions on the floor centreline, right-angle bends on the same level. Optional target model, width, height, thickness, ceiling, material, floorMaterial, wallMaterial.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "level_clearance",
+    "description": "Sweep an upright player capsule along points (2–128 world feet [x,y,z]). Optional radius (0.35), height (1.8), skin (0.02), includeControllers (false). Reports first solid obstacle. Does not check floor support, stepping or navigation.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "level_inspect",
     "description": "Inventory active scene objects including inactive ones. Optional kind (all, model, block, light, prop, spawn, camera, controller), search (path substring), offset, limit (default 100, max 500). IDs identify GameObjects.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "level_preview",
+    "description": "PNG preview of the active scene. Optional target ID/path frames its rendered subtree in context, view iso/top/front/side (orthographic); position [x,y,z] instead uses perspective and optional lookAt [x,y,z] and vertical fov 20–110. Width and height keys width,height 64–1024. studio bool defaults to true for inspection lights. Requires graphics and built meshes.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "level_trace",
+    "description": "Trace between world from and to [x,y,z] points against active-scene solid colliders. Optional radius 0–100 (default 0 = ray), includeControllers (default false). Returns clear and first hit.",
     "edit": false,
     "ui": false
   },
@@ -96,6 +156,30 @@
     "ui": false
   },
   {
+    "name": "logic_comment_add",
+    "description": "Add graph comment. Provide logicId or target, text, optional x, y, width and height in graph units. Returns id.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_connect",
+    "description": "Create a validated wire without replacing existing inputs. Provide logicId or target, fromNode, fromPin, toNode and toPin. Returns id.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_disconnect",
+    "description": "Remove one wire by wire ID and keep automatic nodes. Provide logicId or target and wire.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_inputs",
+    "description": "Inspect resolved types, default values, current overrides, choices and limits. Provide logicId or target and node.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "logic_inspect",
     "description": "Read graph nodes, links, variables and timers for one logicId or target. Optional offset and limit (1-100) page each list independently.",
     "edit": false,
@@ -108,14 +192,68 @@
     "ui": false
   },
   {
+    "name": "logic_node_add",
+    "description": "Add a native node. Provide logicId or target, kind from logic_catalog, optional graph coordinates x, y, and nodeTarget (variable/timer ID, object logicId or message). Returns id.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_node_move",
+    "description": "Move one node by dx, dy in graph units. Provide logicId or target, node, dx and dy.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_node_target",
+    "description": "Change a node reference. Provide logicId or target, node and nodeTarget (message, variable/timer ID or object logicId).",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_owner_create",
+    "description": "Create a standalone Logic brain with name and optional position [x,y,z], or add a Logic owner to an existing target. Optional displayName. Returns logicId.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_set_input",
+    "description": "Set an unwired input/property. Provide logicId or target, node, pin, type (Number, Truth, Text, Chip, Object, Player, Team, Item), value. Use clear:true to restore its default.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_timer_add",
+    "description": "Declare a timer. Provide logicId or target, name, length in seconds, optional direction (Up/Down). Returns id.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "logic_validate",
     "description": "Run RAPTOR graph validation and ID checks against active scene only. Optional logicId or target filter, offset and limit (1-100) for issues.",
     "edit": false,
     "ui": false
   },
   {
+    "name": "logic_variable_add",
+    "description": "Declare a variable. Provide logicId or target, name, type (Number, Truth, Text, Object, Player, Team), optional scope (Graph/Object/Level/Player) and value. Returns id.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "material_catalog",
     "description": "Search material paths under Assets. Optional search substring, offset, limit (default 50, max 200).",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "material_replace",
+    "description": "Change matching faces in target block or model. source is a key from material_usage or a Unity asset path. material is the replacement asset path. Optional wholeModel, expectedFaces count guard.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "material_usage",
+    "description": "Count faces by material on target block or entire model. Optional wholeModel true for a child.",
     "edit": false,
     "ui": false
   },
@@ -128,6 +266,12 @@
   {
     "name": "prism_create",
     "description": "Create an editable solid convex polygon prism. points ordered [[x,z],...] 3..64 local metres without closing duplicate, height metres upward from position (world base anchor), optional Euler rotation, material, name, target model.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "prop_array",
+    "description": "Place count (1–64) linked prefabs along world step [x,y,z] from position. Supply path, optional rotation, yawStep degrees per item, scale, target parent, staticProp.",
     "edit": true,
     "ui": false
   },
@@ -244,5 +388,11 @@
     "description": "Set editor view pivot [x,y,z], optional rotation [pitch,yaw,roll] in degrees, size in metres and orthographic bool. Prefers RAPTOR window. UI only.",
     "edit": false,
     "ui": true
+  },
+  {
+    "name": "vertex_bevel",
+    "description": "Bevel a target block vertex index from block_geometry by positive distance in local metres. Optional revision.",
+    "edit": true,
+    "ui": false
   }
 ]

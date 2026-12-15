@@ -20,7 +20,7 @@ export async function client() {
   assert.equal(init.serverInfo.name,'raptor');
   server.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
   const {tools}=await request('tools/list');
-  return {tools,close(){server.stdin.end();},async call(name,input={}){
+  return {tools,request,close(){server.stdin.end();},async call(name,input={}){
     const result=await request('tools/call',{name,arguments:input});
     const text=result.content[0].text;
     if(result.isError) throw new Error(text);

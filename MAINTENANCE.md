@@ -11,8 +11,9 @@ The connector runs locally. Each request goes through Codex stdio, Node, the Uni
 | server/unity.mjs | Unity process selection, timeouts and argument forwarding |
 | package/Editor/Core | Command routing, object identity, grouped Undo, batching, floor queries and materials |
 | package/Editor/Geometry | Construction, mesh edits, material and UV work, transforms, convex prisms |
-| package/Editor/Level | Scene inventory, validation, player marker, prop placement and lighting |
-| package/Editor/Suite | RAPTOR window, model options, hierarchy operations and optional Logic adapter |
+| package/Editor/Level | Scene inventory, validation, player marker, prop placement, lighting, preview rendering and collision queries |
+| package/Editor/Suite | RAPTOR window, model options, hierarchy operations and Logic graph inspection and editing |
+| package/Editor/Layouts | Corridor generation, material usage and replacement, prop arrays |
 | tests | MCP client, connection checks and a reproducible scratch-room exercise |
 
 The source of truth for the portable edition is package/. The installer copies it to Packages/com.jayden.raptor-mcp. After modifying that source, sync the changes to the embedded copy you are testing, preserving .meta files. Do not edit Assets/RAPTOR. Recompile and check the Unity Console. Update the catalog snapshot and input schema together after adding or renaming operations.
@@ -30,7 +31,7 @@ if ($catalog.tools.Count -gt 0) {
 }
 ```
 
-4. Add a fixture to tests. Run smoke.mjs, then room.mjs in an empty unsaved scene. Restart the MCP client so it rereads the local schema.
+4. Add a fixture to tests. Run smoke.mjs, then room.mjs and advanced.mjs in separate empty unsaved scenes. Restart the MCP client so it rereads the local schema.
 
 ## Troubleshooting
 
@@ -38,6 +39,6 @@ if ($catalog.tools.Count -gt 0) {
 - If catalog is absent, check package resolution, Unity compilation, the RAPTOR assembly GUIDs and Pipeline version. A script failure in the project can prevent command discovery.
 - A project change, scene switch or script reload can invalidate IDs. Fetch a new catalog, inventory and block revision. Inspect the scene after an interrupted write before retrying.
 - Save decisions belong to the user. RAPTOR can create supporting assets during operations such as placing its first reference. Use a scratch scene for experiments. Undo rollback covers Undo-recorded scene operations only.
-- Geometry uses RAPTOR 1.1.0 editor code beyond its stability-guaranteed surface. After updates, recheck mesh loading, model rebuild, hierarchy handling and the optional Logic schema. Some older blocks need conversion inside RAPTOR first.
-- The tested light-edit path handles native Unity point and spot lights under Live and Unity backends. Logic access here reads, lists and validates graphs. It does not write graphs. Saved model loading assumes local storage. Full baking control, every interactive gesture, arbitrary CSG and multiplayer workflows remain outside this version.
+- Geometry uses RAPTOR 1.1.0 editor code beyond its stability-guaranteed surface. After updates, recheck mesh loading, model rebuild, hierarchy handling and the Logic schema. Some older blocks need conversion inside RAPTOR first.
+- The tested light-edit path handles native Unity point and spot lights under Live and Unity backends. Logic edits target standalone scene graphs. Blueprint editing and runtime execution were outside the test. Refresh the Logic window if it shows stale graph data. Saved model loading assumes local storage. Full baking control, every interactive gesture, arbitrary CSG and multiplayer workflows remain outside this version.
 
