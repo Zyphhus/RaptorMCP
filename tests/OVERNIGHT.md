@@ -1,0 +1,11 @@
+# Unattended Unity regression run
+
+Use a dedicated local Windows project with the QA09.Setup fixture, PlaygroundWalker and RAPTOR already installed. Use a fresh copy with no Library, Temp or other running editor for that project. Keep the real game project separate. The runner replaces Assets/QA.unity in the disposable copy, changes Play Mode and closes that editor on completion. Never point it at production data.
+
+1. Name the temporary project RaptorMcpQAOvernight- followed by digits. Place the text `disposable-qa-only` in a file named `.raptor-overnight` at its root. Use a new output directory outside the project.
+2. Launch the matching Unity editor in batch mode with `-projectPath "<project>" -executeMethod QA09.Setup -logFile "<output>/editor-1.log"`. Keep graphics enabled and record its process ID.
+3. Run `node tests/overnight.mjs "<project>" "<output>" "<absolute path to Unity.exe>" <editor-pid> 6`. The run uses Node, Unity CLI, PowerShell and local MCP subprocesses. No Codex session is required. For a detached job, launch Node with Windows Start-Process, use absolute paths and redirect output and errors to files.
+4. Follow `status.json` and `events.jsonl` in the output directory. Each phase has its own numbered log. An empty file named `STOP` in that directory requests a graceful stop at the next phase boundary. The six-hour deadline is also checked between phases. Allow time to complete a running operation and close the QA editor.
+5. Inspect `summary.json`, failure events and the Unity editor logs. A missing summary plus a stale heartbeat may indicate an interrupted runner. The runner stops after three consecutive failed cycles or high private memory and allows two editor restarts after process exit. A hung editor is left for inspection if normal shutdown fails.
+
+The first cycle and every fourth cycle after it generate eight 20-room layouts. Other phases cover scene reloads, fresh MCP connections, undo and redo, transactional rollback, geometry checks, movement, blocked routes, input cancellation, synthetic backup and restore, and protocol bursts. Start a new run for a clean retest. Reconnection starts a new client and server. This does not simulate every mid-write transport failure. Test results apply to the exact code snapshot used to start the run.
