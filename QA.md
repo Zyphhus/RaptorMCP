@@ -80,3 +80,13 @@ In the isolated project, three rounds each passed 95 check groups across 21 suit
 The first failed link transaction returned an empty string for the previously null group. The response now normalizes both unlinked states to null. A new rollback test covers pair detachment. The snapping tests exercised negative coordinates, midpoint rounding, restricted axes, rotated vertex anchors, reference revisions, point placement, failed batches and prior-result placeholders.
 
 Run groups.mjs, links.mjs, snapping.mjs and topology.mjs in tests with the project path and a fresh empty unsaved scene key for each. Tests do not demonstrate native interactive geometry propagation across every model, nonuniform scale combination or prefab.
+
+## Version 1.3.0
+
+Five isolated regression rounds passed 115, 119, 119, 123 and 123 check groups as the catalog grew. The last two rounds covered 31 suites each. The accelerated transport ran the real Unity handlers with the server schemas. A separate normal CLI building run checked three floors, furnishings, protected stairs and an intentional blockage. The CLI smoke run compared all 218 editor names, exercised 21 reads and checked edit context rejection. No previous operation was removed.
+
+Exploratory tests caught a native four-edge bridge failure and a creation-event issue affecting new Logic IDs. The fixes use the existing boundary loop for a four-edge hole and a scoped ID policy for a newly created gameplay container. Regression cases passed after both fixes.
+
+The scratch editor also exercised Undo and Redo, a paired grid adjustment with restoration, the menu for opening the editor, physics preview and settlement, creation and reloading of a local editable prefab, mesh export, and scene copy recovery. The 130 action IDs resolved to registered menus or shortcuts. The action tests checked dispatch of grid commands and opening the editor. Destructive maintenance was refused without acknowledgment. Dispatch did not verify every possible resulting editor state.
+
+PowerShell and MCP project recovery tests used synthetic files. Tests covered restored content, refusal of existing output, missing confirmation, invalid names, traversal and damaged files. No real project archive, maintenance, scene write or Play Mode run was performed on the live project. All write tests used isolated fixtures.

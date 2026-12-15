@@ -10,7 +10,7 @@ Components/RaptorBrush.cs,0,0,0
 Components/RaptorCompat.cs,0,0,0
 Components/RaptorEmitter.cs,0,0,0
 Components/RaptorEmitterFx.cs,0,0,0
-Components/RaptorEntity.cs,6,0,0
+Components/RaptorEntity.cs,6,1,0
 Components/RaptorGameplayContainer.cs,0,0,0
 Components/RaptorGeometryKind.cs,3,2,0
 Components/RaptorGroup.cs,0,0,0
@@ -36,7 +36,7 @@ Editor/Core/RaptorCredits.cs,27,0,0
 Editor/Core/RaptorDataFolderRow.cs,0,0,0
 Editor/Core/RaptorDrawBounds.cs,0,0,0
 Editor/Core/RaptorFonts.cs,0,0,0
-Editor/Core/RaptorHotspotApi.cs,15,0,0
+Editor/Core/RaptorHotspotApi.cs,15,2,0
 Editor/Core/RaptorLibrary.cs,41,0,0
 Editor/Core/RaptorLibraryEdits.cs,0,0,0
 Editor/Core/RaptorLibrarySettings.cs,0,0,0
@@ -245,7 +245,7 @@ Editor/RaptorGlassTwins.cs,0,0,0
 Editor/RaptorGroupEditor.cs,0,0,0
 Editor/RaptorGuidCache.cs,0,0,0
 Editor/RaptorHotspotAssetWatcher.cs,0,0,0
-Editor/RaptorHotspotAtlas.cs,1,0,0
+Editor/RaptorHotspotAtlas.cs,1,1,0
 Editor/RaptorHotspotAtlasEditor.cs,0,0,0
 Editor/RaptorHotspotIntentCache.cs,0,0,0
 Editor/RaptorHotspotRegistry.cs,0,0,0

@@ -1,6 +1,19 @@
-# RAPTOR MCP 1.2.0
+# RAPTOR MCP 1.3.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 170 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 218 Unity commands, two discovery tools and two offline recovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+
+## New in 1.3.0
+
+Start with projects, catalog, level_inspect and level_validate. See [commands](COMMANDS.md), [audit](AUDIT.md), [test evidence](QA.md) and [project recovery](RECOVERY.md).
+
+- Plan a building with building_plan and args `{"position":[100,0,0],"storeys":3,"style":"mixed"}`. Inspect the site and pass the returned specification fields plus token to building_build. Repeat the specification with building_verify. A 12.4 m square building has 2 to 5 storeys. Furniture styles include workshop and lounge. Use furnish_plan and furnish_build for a separate clear 5 by 6 metre floor area.
+- Read block_geometry and block_topology before editing. Use the latest revision, then model_rebuild and level_validate. Check UVs after welding and normals after mirroring. Use face_plane to get point, normal and direction for block_align_plane. edge_snap aligns endpoints of equal length. It does not weld them.
+- Inspect available types with logic_capability_catalog. Use logic_capability_create or logic_capability_add, then logic_capabilities and logic_capability_edit. Use blueprint_place with a portable blueprint GUID. Use logic_exposed_edit for instance overrides. Check logic_compile and logic_validate.
+- Use entity_inventory before changing body providers. entity_simulate runs bounded editor physics. Its default restores the pose. Use keep=true to commit or entity_settle for a drop.
+- Use model_export_check before model_export. Static prefabs and mesh assets go to Assets/RaptorExports. model_save_as creates an editable local prefab. scene_snapshot explicitly writes a scene copy. scene_recover writes a fresh copy, leaving the current scene open. These asset writes require confirm=true, use a new name and work outside Undo. A failed write may leave a partial folder. Check for existing files before trying again.
+- suite_actions reports the native menu and shortcut IDs recognized on this installation. suite_action requires the exact ID, one open scene and confirm=true. Focus the RAPTOR window first for shortcuts. A dispatch receipt only means the callback returned. The result can still depend on selection, mode, cursor, dialog choices or a further interactive gesture. Check the result separately. Maintenance operations can permanently modify files and additionally require acknowledge equal to the exact ID. Do not run them without explicit authorization.
+- suite_history uses global Unity Undo or Redo. Unsaved user edits are part of that history. suite_grid_step changes the editor preference. Read suite_grid first.
+- Use hotspot_catalog to inspect sheets. hotspot_create writes regular grid sheets on materials without an existing sheet. hotspot_fit maps UV bounds into a patch, without a persistent automatic-fit lock.
 
 ## New in 1.2.0
 
@@ -75,7 +88,7 @@ Batch accepts up to 32 scene edits. A target, parent or Logic ID may refer to a 
 }
 ```
 
-Use 2 to 20 rooms. The current builder makes square rooms, level corridors and full-height openings. It does not automatically furnish rooms, add moving doors, install a runtime controller, or save the scene.
+Use 2 to 20 rooms. The single-floor layout builder makes square rooms, level corridors and full-height openings. It does not automatically furnish rooms, add moving doors, install a runtime controller, or save the scene.
 
 The test script `node tests/layouts.mjs "<project>" "<unsaved scene key>"` needs an empty disposable scene. It also places a Player Reference in that scene. Optional trailing arguments are an output file prefix, floor material path and wall material path. Use a fresh prefix. The test saves JSON and an isometric PNG when a prefix is supplied. Close the scratch scene without saving.
 

@@ -7,6 +7,7 @@ const graph='target logicId';
 const layout='position rooms seed loops style roomSize corridorLength width height thickness ceiling';
 const snap='target vertex revision reference referenceVertex referenceRevision axes spacing origin point';
 const fields={
+  project_backup:'name confirm',project_recover:'name confirm',
   group_create:'members name',group_inspect:'target',group_ungroup:'target',
   block_links:'target',block_linked_copy:'target name position delta revision',block_make_unique:'target revision',
   block_topology:'target revision',edge_dissolve:'target edge revision',block_snap:snap,block_snap_preview:snap,
@@ -80,6 +81,7 @@ const fields={
   suite_view:'pivot rotation size orthographic'
 };
 const required={
+  project_backup:'name confirm',project_recover:'name confirm',
   group_create:'members name',group_inspect:'target',group_ungroup:'target',
   block_links:'target',block_linked_copy:'target',block_make_unique:'target',
   block_topology:'target',edge_dissolve:'target edge',block_snap:'target',block_snap_preview:'target',
@@ -116,7 +118,224 @@ const required={
   suite_pick:'origin direction',suite_reparent:'target parent',suite_reparent_check:'target parent',suite_select:'target'
 };
 const vector=n=>({type:'array',items:{type:'number'},minItems:n,maxItems:n});
+const expansion={
+ "edge_snap": {
+  "fields": "target edge revision reference vertices referenceRevision",
+  "required": "target edge reference vertices"
+ },
+ "block_rotate_to": {
+  "fields": "target revision reference",
+  "required": "target reference"
+ },
+ "face_plane": {
+  "fields": "target revision face",
+  "required": "target face"
+ },
+ "block_align_plane": {
+  "fields": "target revision point normal direction",
+  "required": "target point normal direction"
+ },
+ "edge_arch": {
+  "fields": "target revision edge segments height direction",
+  "required": "target edge height"
+ },
+ "building_plan": {
+  "fields": "position storeys style",
+  "required": "position",
+  "types": {
+   "storeys": "integer"
+  }
+ },
+ "building_build": {
+  "fields": "position storeys style token material floorMaterial wallMaterial furnitureMaterial",
+  "required": "position token",
+  "types": {
+   "storeys": "integer"
+  }
+ },
+ "building_verify": {
+  "fields": "position storeys style",
+  "required": "position",
+  "types": {
+   "storeys": "integer"
+  }
+ },
+ "furnish_plan": {
+  "fields": "position style",
+  "required": "position"
+ },
+ "furnish_build": {
+  "fields": "position style token material",
+  "required": "position token"
+ },
+ "face_extract": {
+  "fields": "target revision face name detach",
+  "required": "target face",
+  "types": {
+   "detach": "boolean"
+  }
+ },
+ "blueprint_place": {
+  "fields": "guid position name",
+  "required": "guid position"
+ },
+ "logic_capability_catalog": {
+  "fields": "kind search offset limit",
+  "required": ""
+ },
+ "logic_capabilities": {
+  "fields": "logicId target",
+  "required": ""
+ },
+ "logic_capability_create": {
+  "fields": "kind position name",
+  "required": "kind position"
+ },
+ "logic_capability_add": {
+  "fields": "logicId target kind",
+  "required": "kind"
+ },
+ "logic_capability_edit": {
+  "fields": "logicId target kind pin value clear",
+  "required": "kind pin"
+ },
+ "logic_exposed_edit": {
+  "fields": "logicId target record value clear",
+  "required": "record"
+ },
+ "face_open": {
+  "fields": "target revision face",
+  "required": "target face"
+ },
+ "hole_fill": {
+  "fields": "target revision edge",
+  "required": "target edge"
+ },
+ "edge_bridge": {
+  "fields": "target revision edge vertices",
+  "required": "target edge vertices"
+ },
+ "edge_collapse": {
+  "fields": "target revision edge",
+  "required": "target edge"
+ },
+ "edge_normals": {
+  "fields": "target revision edge mode",
+  "required": "target edge mode"
+ },
+ "uv_weld": {
+  "fields": "target revision edge face",
+  "required": "target edge face"
+ },
+ "face_hide": {
+  "fields": "target revision face",
+  "required": "target face"
+ },
+ "face_unhide_all": {
+  "fields": "target revision",
+  "required": "target"
+ },
+ "block_mirror": {
+  "fields": "target revision point normal name",
+  "required": "target point normal"
+ },
+ "face_path_extrude": {
+  "fields": "target revision face points",
+  "required": "target face points"
+ },
+ "block_origin": {
+  "fields": "target revision position vertex reference",
+  "required": "target"
+ },
+ "block_freeze": {
+  "fields": "target revision",
+  "required": "target"
+ },
+ "suite_grid": {
+  "fields": "",
+  "required": ""
+ },
+ "suite_grid_step": {
+  "fields": "action confirm",
+  "required": "action confirm"
+ },
+ "hotspot_catalog": {
+  "fields": "guid search offset limit",
+  "required": ""
+ },
+ "hotspot_create": {
+  "fields": "name material rows columns confirm",
+  "required": "name material rows columns confirm",
+  "types": {
+   "rows": "integer",
+   "columns": "integer"
+  }
+ },
+ "hotspot_fit": {
+  "fields": "guid patch target revision face faces",
+  "required": "guid patch target",
+  "types": {
+   "patch": "integer"
+  }
+ },
+ "suite_actions": {
+  "fields": "search",
+  "required": ""
+ },
+ "suite_action": {
+  "fields": "id confirm acknowledge",
+  "required": "id confirm"
+ },
+ "suite_history": {
+  "fields": "action confirm",
+  "required": "action confirm"
+ },
+ "skip_light_volume": {
+  "fields": "target enabled",
+  "required": "target enabled"
+ },
+ "entity_box": {
+  "fields": "position size name",
+  "required": "position"
+ },
+ "entity_body": {
+  "fields": "target body",
+  "required": "target body"
+ },
+ "entity_simulate": {
+  "fields": "target steps keep",
+  "required": "target"
+ },
+ "entity_settle": {
+  "fields": "target",
+  "required": "target"
+ },
+ "model_export_check": {
+  "fields": "target",
+  "required": "target"
+ },
+ "model_export": {
+  "fields": "target name confirm",
+  "required": "target name confirm"
+ },
+ "model_save_as": {
+  "fields": "target name confirm",
+  "required": "target name confirm"
+ },
+ "scene_snapshot": {
+  "fields": "name confirm",
+  "required": "name confirm"
+ },
+ "scene_recover": {
+  "fields": "name confirm",
+  "required": "name confirm"
+ }
+};
+for(const [name,t] of Object.entries(expansion)){ fields[name]=t.fields; if(t.required)required[name]=t.required; }
 function shape(name,key) {
+  const special=expansion[name]?.types?.[key];
+  if(special)return {type:special};
+  if(name==='entity_simulate'&&key==='keep')return {type:'boolean'};
   if(key==='members')return {type:'array',minItems:2,maxItems:64,items:{type:'string'}};
   if(['referenceVertex','referenceRevision'].includes(key))return {type:'integer'};
   if(['sides','arity','index','timesToFire','cutsX','cutsY'].includes(key))return {type:'integer'};

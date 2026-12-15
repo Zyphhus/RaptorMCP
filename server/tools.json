@@ -24,6 +24,12 @@
     "ui": false
   },
   {
+    "name": "block_align_plane",
+    "description": "Place target block pivot at world point and orient local Y along normal and local Z along tangent direction. Optional revision. Does not change the editor grid.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "block_array",
     "description": "Repeat a standalone editable target block along world delta [x,y,z] metres per step. count 2..64 includes the source. Returns items in order, each with target. Rebuilds once.",
     "edit": true,
@@ -60,6 +66,12 @@
     "ui": false
   },
   {
+    "name": "block_freeze",
+    "description": "Bake standalone block local rotation and positive scale into geometry. Preserve pivot, world vertices and face UVs. Optional revision. Rebuilds model.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "block_geometry",
     "description": "Read local metre vertices, face handles, centres, normals and materials of target RAPTOR block. Optional offset (default 0) and limit (default 128, max 512) page both lists.",
     "edit": false,
@@ -84,8 +96,26 @@
     "ui": false
   },
   {
+    "name": "block_mirror",
+    "description": "Create a reflected standalone sibling across a world plane through point with nonzero normal. Required target, point and normal. Optional name and revision. Retains UV values per vertex. Check placement for overlaps.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "block_origin",
+    "description": "Move standalone block pivot to local bounds centre by default, or supply world position, local vertex index or reference object ID for its pivot. Keeps world geometry. Optional revision. Rebuilds model.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "block_radial",
     "description": "Repeat a standalone editable target block around the world Y axis through pivot [x,y,z]. count 2..64 includes source. Optional signed yawStep in degrees per copy, default 360/count. Rotates each copy with the pattern. Rebuilds once.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "block_rotate_to",
+    "description": "Match target block world orientation to reference object ID or path, preserving pivot and scale. Optional revision.",
     "edit": true,
     "ui": false
   },
@@ -150,9 +180,33 @@
     "ui": false
   },
   {
+    "name": "blueprint_place",
+    "description": "Create a new linked Logic instance by guid at world position. Optional name. Copies portable Logic and capabilities, not meshes or external host components.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "bridge_create",
     "description": "Build a horizontal deck with two solid side rails. from and to are world top-surface centreline endpoints. Clear width 3, rail height 1.1, thickness .2 by default. Optional target model, material and wallMaterial for rails.",
     "edit": true,
+    "ui": false
+  },
+  {
+    "name": "building_build",
+    "description": "Build one editable model. Supply building_plan specification and token. Optional material, floorMaterial, wallMaterial and furnitureMaterial. Reject occupied sites and roll back failed route or stair probes.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "building_plan",
+    "description": "Preview a 12.4 m square building at position (ground-floor centre). 2..5 storeys at 3.2 m intervals. style mixed, workshop, lounge or empty. Entrance faces -Z. Suggests a spawn only.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "building_verify",
+    "description": "Repeat building_plan specification to check walk lanes, landing support and stair clearance in current scene. Edit-time estimates for a 1.8 m tall, .35 m radius player with .2 m steps.",
+    "edit": false,
     "ui": false
   },
   {
@@ -192,14 +246,44 @@
     "ui": false
   },
   {
+    "name": "edge_arch",
+    "description": "Bow one exterior right-angle box edge outward into a circular arc in block-local space. Supply target, edge [v0,v1], height in local metres up to half span. Optional segments 2..24, revision, perpendicular outward direction (default corner bisector). Requires two rectangular faces. Rebuild afterward.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "edge_bevel",
     "description": "Round a target block edge [vertexA,vertexB] from block_geometry. distance local metres, segments 1..12 (default 2), profile 0..1 (default 0.5), optional revision.",
     "edit": true,
     "ui": false
   },
   {
+    "name": "edge_bridge",
+    "description": "Bridge two distinct open edges (edge and vertices) on different faces of one block. Use target and optional revision from block_geometry. Edge IDs are pairs of vertex indices. Requery after edits.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "edge_collapse",
+    "description": "Merge connected vertices at their midpoint by collapsing edge. Use only on closed cages. Check resulting shape for intersections. Use target and optional revision from block_geometry. Edge IDs are pairs of vertex indices. Requery after edits.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "edge_dissolve",
     "description": "Merge two coplanar triangles into one convex quad. Supply target, edge [vertex,vertex] and optional revision from block_geometry. Material and shared UV coordinates must match. Rebuild the model afterward.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "edge_normals",
+    "description": "Set smoothing mode default, hard or soft for a shared edge. Rendered smoothing also depends on block settings. Use target and optional revision from block_geometry. Edge IDs are pairs of vertex indices. Requery after edits.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "edge_snap",
+    "description": "Rotate and translate target block so ordered edge [v0,v1] meets vertices [v0,v1] of reference block. Equal world lengths required. Optional revision and referenceRevision. No welding or scale change.",
     "edit": true,
     "ui": false
   },
@@ -216,9 +300,39 @@
     "ui": false
   },
   {
+    "name": "entity_body",
+    "description": "Switch target RAPTOR entity to an offered body type via native providers. Use entity_inventory first.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "entity_box",
+    "description": "Create a static RAPTOR entity with a box collider at position. Optional size and name.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "entity_inventory",
     "description": "List active-scene RAPTOR entities including inactive objects, body types and colliders. Includes provider options and editor simulation status. Optional offset and limit (1..100).",
     "edit": false,
+    "ui": false
+  },
+  {
+    "name": "entity_settle",
+    "description": "Drop a target entity onto nearby collision with RAPTOR settle physics and keep its final pose.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "entity_simulate",
+    "description": "Run bounded editor physics on target entity for 1..400 fixed steps, default 60. keep defaults false and restores the original pose.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "face_extract",
+    "description": "Copy one face of a standalone target into an editable sibling block in place. Pass face index and optional revision, name and detach flag. Default detach=false leaves overlapping polygons until moved. detach=true opens the original at an interior face. Requery geometry.",
+    "edit": true,
     "ui": false
   },
   {
@@ -230,6 +344,12 @@
   {
     "name": "face_grid_cut",
     "description": "Divide one planar convex quad into a rectangular grid. Supply target, face from block_geometry, cutsX and cutsY (0..16 interior cuts along the face's own two edge directions, at least one nonzero), optional revision. Requery geometry and rebuild model after editing.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "face_hide",
+    "description": "Hide face index in native mesh editing. Leaves topology intact. Use target and optional revision from block_geometry. Edge IDs are pairs of vertex indices. Requery after edits.",
     "edit": true,
     "ui": false
   },
@@ -252,8 +372,32 @@
     "ui": false
   },
   {
+    "name": "face_open",
+    "description": "Remove one interior face by face index to create a boundary loop. Use target and optional revision from block_geometry. Edge IDs are pairs of vertex indices. Requery after edits.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "face_path_extrude",
+    "description": "Extrude a planar outer polygon by 2..17 cumulative block-local offsets in metres, points starting at [0,0,0]. Each segment must advance along the original face normal. Fixed orientation and cross-section. Supply target, face, points and optional revision.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "face_plane",
+    "description": "Return world point, outward normal and tangent direction for a planar target block face. Supply face index and optional revision. Use with block_align_plane.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "face_split",
     "description": "Connect two non-adjacent vertices on a convex target block face. Supply face index and vertices [a,b] from block_geometry. Optional revision.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "face_unhide_all",
+    "description": "Clear all hidden face flags on the target. Use target and optional revision from block_geometry. Edge IDs are pairs of vertex indices. Requery after edits.",
     "edit": true,
     "ui": false
   },
@@ -273,6 +417,18 @@
     "name": "fog_edit",
     "description": "Change scene fog. Optional enabled, color #RRGGBB, mode linear/exp/exp2, density 0..1, start and end distances in metres. Does not affect volumetric fog.",
     "edit": true,
+    "ui": false
+  },
+  {
+    "name": "furnish_build",
+    "description": "Repeat furnish_plan specification and token. Optional material. Places furniture in its own editable model and checks the centre aisle.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "furnish_plan",
+    "description": "Preview editable block furniture for a vacant 5 x 6 m floor zone centred on position. Style workshop (default) or lounge. Reserves a central path along Z. Checks support and obstacles.",
+    "edit": false,
     "ui": false
   },
   {
@@ -296,6 +452,30 @@
   {
     "name": "hallway_create",
     "description": "Build a level corridor with editable walls and open ends. points: 2–17 world [x,y,z] positions on the floor centreline, right-angle bends on the same level. Optional target model, width, height, thickness, ceiling, material, floorMaterial, wallMaterial.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "hole_fill",
+    "description": "Cap a boundary loop containing edge using the adjacent material and native grid UVs. Use target and optional revision from block_geometry. Edge IDs are pairs of vertex indices. Requery after edits.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "hotspot_catalog",
+    "description": "List local RAPTOR hotspot sheets by search, offset and limit (1..100). Pass guid to list that sheet's patches.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "hotspot_create",
+    "description": "Create a new regular RAPTOR hotspot sheet in Assets/RaptorSheets. Pass name, material, rows and columns (1..16), confirm=true. Refuses existing material sheets.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "hotspot_fit",
+    "description": "Fit one sheet patch to a face or each of faces independently using current UV bounds. Pass guid, patch (zero-based), target, face or faces and optional revision. Writes static UVs without procedural locks.",
     "edit": true,
     "ui": false
   },
@@ -432,6 +612,36 @@
     "ui": false
   },
   {
+    "name": "logic_capabilities",
+    "description": "Inspect all capability values, defaults and exposed per-object variable overrides by target or logicId.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "logic_capability_add",
+    "description": "Install kind through native RAPTOR on an existing unlinked non-brain owner by target or logicId. Native adapter restrictions apply.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_capability_catalog",
+    "description": "Search capability kinds, placement, prerequisites, typed scalar properties, ranges and choices. Optional kind, search, offset and limit.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "logic_capability_create",
+    "description": "Create an empty gameplay owner with one capability by kind and world position. Optional name. Native adapter restrictions apply. Does not supply missing host components.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_capability_edit",
+    "description": "Change one scalar property of an unlinked owner by target or logicId, capability kind and pin ID. Supply typed value or clear:true to restore the default.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "logic_catalog",
     "description": "Inspect optional Logic node types, including input/output port IDs. Optional kind (exact), search (substring), ports bool, offset and limit (1-100).",
     "edit": false,
@@ -464,6 +674,12 @@
   {
     "name": "logic_disconnect",
     "description": "Remove one wire by wire ID and keep automatic nodes. Provide logicId or target and wire.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "logic_exposed_edit",
+    "description": "Override one exposed Object-scope variable per instance, including linked copies. Supply target or logicId, variable record ID and typed value or clear:true. Leaves the source graph unchanged.",
     "edit": true,
     "ui": false
   },
@@ -642,10 +858,28 @@
     "ui": false
   },
   {
+    "name": "model_export",
+    "description": "Write a static Unity prefab with generated mesh assets and colliders in Assets/RaptorExports. Requires target, fresh name and confirm=true. Outside Undo.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "model_export_check",
+    "description": "Validate target model for native conforming mesh export. Returns sealing, T-junction and material diagnostics.",
+    "edit": false,
+    "ui": false
+  },
+  {
     "name": "model_rebuild",
     "description": "Rebuild a RAPTOR mesh model from target model or child. Returns mesh and collider stats.",
     "edit": true,
     "ui": false
+  },
+  {
+    "name": "model_save_as",
+    "description": "Write editable prefab copy to a new local RAPTOR Models folder. Requires target, fresh name and confirm=true. Outside Undo. Check external asset dependencies separately.",
+    "edit": false,
+    "ui": true
   },
   {
     "name": "mover_edit",
@@ -810,6 +1044,24 @@
     "ui": false
   },
   {
+    "name": "scene_recover",
+    "description": "Copy named snapshot to a new scene under Assets/RaptorRecovered. Supply name and confirm=true. Does not open or overwrite scenes or restore external assets.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "scene_snapshot",
+    "description": "Explicitly write current scene as a new copy under Assets/RaptorSnapshots. Supply fresh name and confirm=true. Does not change active scene path. Shared assets remain shared.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "skip_light_volume",
+    "description": "Set enabled=true to add the RAPTOR Skip Light Volume marker to target, false to remove it.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "skybox_set",
     "description": "Assign a Unity Skybox/ shader material by material path or clear with clear:true. No material edits or rebake.",
     "edit": true,
@@ -831,6 +1083,18 @@
     "name": "spiral_stairs",
     "description": "Build rising solid wedge steps anchored to the base floor. position is the world circle centre. Centreline radius 3, width 1.5 and total height 3 metres. yaw starts at +Z. Signed sweep defaults to 270 degrees, maximum one turn. steps 2..64. No rails. Check rise and tread before play.",
     "edit": true,
+    "ui": false
+  },
+  {
+    "name": "suite_action",
+    "description": "Dispatch one exact id from suite_actions with confirm=true. Native command may open dialogs, modify assets, or await input. Maintenance requires matching acknowledge=id. Requires one loaded scene. Verify outcome separately.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "suite_actions",
+    "description": "List audited native RAPTOR command IDs and dispatch modes. Optional search. Interactive actions use current editor selection, tool, pane and pointer.",
+    "edit": false,
     "ui": false
   },
   {
@@ -856,6 +1120,24 @@
     "description": "Find unoccupied room center using RAPTOR footprints. size [width,height,depth], optional position [x,y,z], step, tries and proposed name.",
     "edit": false,
     "ui": false
+  },
+  {
+    "name": "suite_grid",
+    "description": "Read RAPTOR requested, visual and effective grid spacing, lock state and presets in metres.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "suite_grid_step",
+    "description": "Step the RAPTOR grid one preset larger or smaller. Pass action larger|smaller and confirm=true. Changes editor preferences.",
+    "edit": false,
+    "ui": true
+  },
+  {
+    "name": "suite_history",
+    "description": "Perform one global Unity undo or redo, action undo|redo and confirm=true. Affects the most recent editor change regardless of origin. Requires one loaded scene.",
+    "edit": false,
+    "ui": true
   },
   {
     "name": "suite_model_check",
@@ -980,6 +1262,12 @@
   {
     "name": "uv_project",
     "description": "World planar UVs for 1..128 distinct faces on one editable block. Optional revision guard. axis auto uses the dominant normal per face. x projects ZY, y projects XZ, z projects XY. tileSize metres per repeat (1). Optional world origin, rotation degrees CCW and offset [u,v] repeats. Use the same settings across neighboring blocks.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "uv_weld",
+    "description": "Match UVs across edge. Specify fixed face index. Applies a similarity transform to its same-material neighbor only. Use target and optional revision from block_geometry. Edge IDs are pairs of vertex indices. Requery after edits.",
     "edit": true,
     "ui": false
   },
