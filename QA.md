@@ -72,3 +72,11 @@ The new tests cover generated cylinder, cone, sphere and quad geometry, face cou
 The isolated test started with live lighting. Surface Cache GI was disabled on the test renderer for the bake, then re-enabled. A test sun, two static cubes and separate lighting settings were used. The first Unity bake started and cancelled. A second finished with one lightmap, directional and color textures, lighting data and a reflection texture. Bakery was not tested. No bake, scene save or Play Mode test ran on the user's project during this release.
 
 Run tests/audit.mjs, tests/logic-expansion.mjs and tests/primitives.mjs separately with a project path and a fresh empty unsaved scene key for each. Pass a test material path as the optional last argument to primitives. The automated audit script checks bake refusals. Successful baking requires the separate saved-scene fixture above.
+
+## 1.2.0 geometry release
+
+In the isolated project, three rounds each passed 95 check groups across 21 suites. The test transport used the release schemas and Unity handlers. Additional Unity Undo and Redo actions restored the expected inventories for grouping and ungrouping and membership counts for linked copies and detach operations.
+
+The first failed link transaction returned an empty string for the previously null group. The response now normalizes both unlinked states to null. A new rollback test covers pair detachment. The snapping tests exercised negative coordinates, midpoint rounding, restricted axes, rotated vertex anchors, reference revisions, point placement, failed batches and prior-result placeholders.
+
+Run groups.mjs, links.mjs, snapping.mjs and topology.mjs in tests with the project path and a fresh empty unsaved scene key for each. Tests do not demonstrate native interactive geometry propagation across every model, nonuniform scale combination or prefab.

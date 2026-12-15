@@ -4,7 +4,7 @@ Use projects to list open editors and catalog to get the active scene key. All t
 
 ## Verification on Unity 6000.7.0f1 and RAPTOR 1.1.0
 
-All 160 editor operations have had at least one live check across versions 0.1 through 1.1. Each result covers only the exercised case. The two MCP discovery tools are separate.
+All 170 editor operations have had at least one live check across versions 0.1 through 1.2. Each result covers only the exercised case. The two MCP discovery tools are separate.
 
 The 0.2 scratch scene covered a 27 m corridor route, a blocked sight line, PNG output, replacement of 54 material faces, an array of three props, block editing and Logic graph authoring. The original inventory matched after cleanup. Gameplay was not tested.
 
@@ -26,11 +26,13 @@ The 1.0 tests covered three grid styles, repeatability, site conflicts, routes, 
 
 The 1.0.1 tests included all six earlier Suite gaps. The 1.1.0 tests covered new commands, including a Unity lighting bake in an isolated project. See [QA.md](QA.md) for scope.
 
+The 1.2 tests covered grouping, linked copies, topology, diagonal removal and block snapping.
+
 | Tool | Effect | Live check | Usage |
 | --- | --- | --- | --- |
 | `ambient_edit` | Edit | Passed | Change ambient lighting. mode flat/trilight/skybox. Use skyColor for flat color or upper hemisphere, equatorColor and groundColor for gradient, intensity 0..8 for skybox. |
 | `atmosphere_inspect` | Read | Passed | Read active scene fog, ambient colors, ambient intensity, skybox material and assigned sun and effectiveSun. Colors are #RRGGBB. |
-| `batch` | Edit | Passed | Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via target, parent or Logic IDs like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure. |
+| `batch` | Edit | Passed | Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via members, reference, target, parent or Logic IDs like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure. |
 | `block_align` | Edit | Passed | Move target along world axis x, y or z until its editable mesh bounds anchor (min, center or max, default min) lies at signed world coordinate distance in metres. Rebuilds the model. |
 | `block_array` | Edit | Passed | Repeat a standalone editable target block along world delta [x,y,z] metres per step. count 2..64 includes the source. Returns items in order, each with target. Rebuilds once. |
 | `block_create` | Edit | Passed | Create an editable RAPTOR block. Optional target model (else new), name, position world centre [x,y,z], rotation world Euler degrees, size [width,height,depth] metres, material asset path. shape box (default), stairs (+Z ascent, steps 2..64), or doorway (opening along Z, doorWidth, doorHeight, archHeight). |
@@ -39,7 +41,13 @@ The 1.0.1 tests included all six earlier Suite gaps. The 1.1.0 tests covered new
 | `block_duplicate` | Edit | Passed | Copy a standalone target block within its model, optionally name, position or delta (world, default 1m along X), rotation (world Euler), scale (local absolute). Rebuilds the model. |
 | `block_edit` | Edit | Passed | Move one vertex or all vertices of a face of a target block. Pass vertex or face index from block_geometry and local delta [x,y,z] metres. Optional revision guard. |
 | `block_geometry` | Read | Passed | Read local metre vertices, face handles, centres, normals and materials of target RAPTOR block. Optional offset (default 0) and limit (default 128, max 512) page both lists. |
+| `block_linked_copy` | Edit | Passed | Create a linked sibling of a standalone target block. Optional name, revision and world position or delta (default 1m right). Native RAPTOR syncs geometry. Make unique before MCP mesh edits. |
+| `block_links` | Read | Passed | Inspect native instance membership of target block within its outermost RAPTOR model. An empty group has no members. |
+| `block_make_unique` | Edit | Passed | Detach target block from native linked instances. For a pair, releases both blocks to avoid orphan links. Optional revision guard. |
 | `block_radial` | Edit | Passed | Repeat a standalone editable target block around the world Y axis through pivot [x,y,z]. count 2..64 includes source. Optional signed yawStep in degrees per copy, default 360/count. Rotates each copy with the pattern. Rebuilds once. |
+| `block_snap` | Edit | Passed | Translate target using its pivot or vertex from block_geometry. Destination is world grid (optional spacing and origin, default RAPTOR draw step), world point, or another block reference with optional referenceVertex. axes is a subset of xyz. Optional revision and referenceRevision. Rebuilds the model when moved. |
+| `block_snap_preview` | Read | Passed | Preview only. Translate target using its pivot or vertex from block_geometry. Destination is world grid (optional spacing and origin, default RAPTOR draw step), world point, or another block reference with optional referenceVertex. axes is a subset of xyz. Optional revision and referenceRevision. |
+| `block_topology` | Read | Passed | Inspect a block cage by target and optional revision. Counts edge incidence, winding conflicts, isolated vertices and triangulation problems. Reports up to 32 suspect edges. Does not check self-intersections. |
 | `block_transform` | Edit | Passed | Move/rotate/scale target block. Supply position (world) or delta (world), rotation (world Euler), or scale (absolute positive local xyz). Each vector is [x,y,z]. Rebuilds the model. |
 | `blueprint_apply` | Edit | Passed | Copy a current blueprint by guid to a completely empty standalone owner by target or logicId. Brain type must match. Links the new copy, preserving its Logic ID. Does not replace existing content. |
 | `blueprint_catalog` | Read | Passed | List RAPTOR Logic blueprint assets and active-scene copy counts. Optional search by title or path, offset and limit (1..100). |
@@ -55,6 +63,7 @@ The 1.0.1 tests included all six earlier Suite gaps. The 1.1.0 tests covered new
 | `curved_wall` | Edit | Passed | Build an arc of editable wall sections. position is the world base centre of the circle. Centreline radius 4, thickness .2, height 3 metres. yaw starts at +Z, positive sweep turns toward +X (default 90 degrees, maximum one turn). segments 1..64, at most 45 degrees each. |
 | `door_setup` | Edit | Passed | Convert one editable block target into a sliding door with a world delta [x,y,z] in metres. Optional revision. Returns mover target and logicId. Connect object.moveTo to drive it. |
 | `edge_bevel` | Edit | Passed | Round a target block edge [vertexA,vertexB] from block_geometry. distance local metres, segments 1..12 (default 2), profile 0..1 (default 0.5), optional revision. |
+| `edge_dissolve` | Edit | Passed | Merge two coplanar triangles into one convex quad. Supply target, edge [vertex,vertex] and optional revision from block_geometry. Material and shared UV coordinates must match. Rebuild the model afterward. |
 | `edge_split` | Edit | Passed | Insert a vertex along target block edge [vertexA,vertexB] from block_geometry. fraction defaults to 0.5 and must be strictly between 0 and 1. Optional revision. |
 | `elevator_setup` | Edit | Passed | Convert one editable block target into a lift moving vertically by signed height in metres. Optional revision. Returns mover target and logicId. Connect object.moveTo to drive it. |
 | `entity_inventory` | Read | Passed | List active-scene RAPTOR entities including inactive objects, body types and colliders. Includes provider options and editor simulation status. Optional offset and limit (1..100). |
@@ -67,6 +76,9 @@ The 1.0.1 tests included all six earlier Suite gaps. The 1.1.0 tests covered new
 | `face_uv` | Edit | Passed | Edit target block face UVs. Supply scale [u,v] multiplier, rotation degrees CCW about face UV centroid, offset [u,v] texture repeats. Optional fit:true normalizes bounds first. Optional revision guard. |
 | `floor_probe` | Read | Passed | Probe a walkable capsule at world position [x,y,z] near feet. Optional radius, height, maxDrop. Checks floor and clearance in Edit Mode. |
 | `fog_edit` | Edit | Passed | Change scene fog. Optional enabled, color #RRGGBB, mode linear/exp/exp2, density 0..1, start and end distances in metres. Does not affect volumetric fog. |
+| `group_create` | Edit | Passed | Create a named RAPTOR group from members (2..64 distinct sibling block or group IDs/paths) and name. Uses hierarchy order and the first member's slot. Returns target group ID. |
+| `group_inspect` | Read | Passed | Read a RAPTOR group's target, model, parent, operation and direct members in hierarchy order. |
+| `group_ungroup` | Edit | Passed | Remove an ordinary additive RAPTOR group by target group ID. Promote 1..64 sibling blocks or groups at its slot, preserving world transforms. |
 | `hallway_create` | Edit | Passed | Build a level corridor with editable walls and open ends. points: 2–17 world [x,y,z] positions on the floor centreline, right-angle bends on the same level. Optional target model, width, height, thickness, ceiling, material, floorMaterial, wallMaterial. |
 | `layout_build` | Edit | Passed | Create editable rooms and corridors in a new RAPTOR model. Repeat layout_plan args and token. Optional material, floorMaterial, wallMaterial, roofMaterial. Refuses solid overlaps. Checks every passage and rolls back on failure. Does not place a player. |
 | `layout_plan` | Read | Passed | Preview a seeded single-floor layout at position (room 0 floor centre). style compact/branching/linear, rooms 2..20, seed, loops, roomSize, corridorLength, width, height, thickness, ceiling. Returns token, approximate solid overlaps, room IDs, links and suggested spawn. No edits. |

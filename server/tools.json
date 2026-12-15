@@ -13,7 +13,7 @@
   },
   {
     "name": "batch",
-    "description": "Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via target, parent or Logic IDs like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure.",
+    "description": "Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via members, reference, target, parent or Logic IDs like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure.",
     "edit": true,
     "ui": false
   },
@@ -66,9 +66,45 @@
     "ui": false
   },
   {
+    "name": "block_linked_copy",
+    "description": "Create a linked sibling of a standalone target block. Optional name, revision and world position or delta (default 1m right). Native RAPTOR syncs geometry. Make unique before MCP mesh edits.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "block_links",
+    "description": "Inspect native instance membership of target block within its outermost RAPTOR model. An empty group has no members.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "block_make_unique",
+    "description": "Detach target block from native linked instances. For a pair, releases both blocks to avoid orphan links. Optional revision guard.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "block_radial",
     "description": "Repeat a standalone editable target block around the world Y axis through pivot [x,y,z]. count 2..64 includes source. Optional signed yawStep in degrees per copy, default 360/count. Rotates each copy with the pattern. Rebuilds once.",
     "edit": true,
+    "ui": false
+  },
+  {
+    "name": "block_snap",
+    "description": "Translate target using its pivot or vertex from block_geometry. Destination is world grid (optional spacing and origin, default RAPTOR draw step), world point, or another block reference with optional referenceVertex. axes is a subset of xyz. Optional revision and referenceRevision. Rebuilds the model when moved.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "block_snap_preview",
+    "description": "Preview only. Translate target using its pivot or vertex from block_geometry. Destination is world grid (optional spacing and origin, default RAPTOR draw step), world point, or another block reference with optional referenceVertex. axes is a subset of xyz. Optional revision and referenceRevision.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "block_topology",
+    "description": "Inspect a block cage by target and optional revision. Counts edge incidence, winding conflicts, isolated vertices and triangulation problems. Reports up to 32 suspect edges. Does not check self-intersections.",
+    "edit": false,
     "ui": false
   },
   {
@@ -162,6 +198,12 @@
     "ui": false
   },
   {
+    "name": "edge_dissolve",
+    "description": "Merge two coplanar triangles into one convex quad. Supply target, edge [vertex,vertex] and optional revision from block_geometry. Material and shared UV coordinates must match. Rebuild the model afterward.",
+    "edit": true,
+    "ui": false
+  },
+  {
     "name": "edge_split",
     "description": "Insert a vertex along target block edge [vertexA,vertexB] from block_geometry. fraction defaults to 0.5 and must be strictly between 0 and 1. Optional revision.",
     "edit": true,
@@ -230,6 +272,24 @@
   {
     "name": "fog_edit",
     "description": "Change scene fog. Optional enabled, color #RRGGBB, mode linear/exp/exp2, density 0..1, start and end distances in metres. Does not affect volumetric fog.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "group_create",
+    "description": "Create a named RAPTOR group from members (2..64 distinct sibling block or group IDs/paths) and name. Uses hierarchy order and the first member's slot. Returns target group ID.",
+    "edit": true,
+    "ui": false
+  },
+  {
+    "name": "group_inspect",
+    "description": "Read a RAPTOR group's target, model, parent, operation and direct members in hierarchy order.",
+    "edit": false,
+    "ui": false
+  },
+  {
+    "name": "group_ungroup",
+    "description": "Remove an ordinary additive RAPTOR group by target group ID. Promote 1..64 sibling blocks or groups at its slot, preserving world transforms.",
     "edit": true,
     "ui": false
   },

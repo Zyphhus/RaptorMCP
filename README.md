@@ -1,6 +1,16 @@
-# RAPTOR MCP 1.1.0
+# RAPTOR MCP 1.2.0
 
-A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 160 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+A local Codex connector for editing RAPTOR levels in Unity on Windows. It exposes 170 Unity commands plus two discovery tools. The package contains the bridge source and tests. Install RAPTOR separately for each licensed project.
+
+## New in 1.2.0
+
+Use block_snap_preview to check pivot or vertex alignment before block_snap translates the block. Choose a grid, point or reference. A vertex anchor moves the entire block. The default step comes from the RAPTOR drawing grid. Supplying spacing overrides it for one call. Midpoints round away from the grid origin.
+
+Use group_create with a name and 2 to 64 unlinked sibling members. A batch can reference earlier IDs in the members array and the reference field. Inspect hierarchy order with group_inspect. Use group_ungroup on a plain additive group to promote its children.
+
+Use block_linked_copy for a standalone block, then block_links to inspect native membership. RAPTOR handles shared mesh editing. Use block_make_unique before a connector mesh edit. Detaching one member of a pair releases both.
+
+Use block_topology for boundary and winding diagnostics. It does not detect self-intersections. edge_dissolve only merges two compatible triangles into a convex quad. Rebuild the model after a successful merge.
 
 ## New in 1.1.0
 

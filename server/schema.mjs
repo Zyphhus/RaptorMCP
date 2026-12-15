@@ -5,7 +5,11 @@ const create='target name position rotation material';
 const move='target position rotation scale delta revision';
 const graph='target logicId';
 const layout='position rooms seed loops style roomSize corridorLength width height thickness ceiling';
+const snap='target vertex revision reference referenceVertex referenceRevision axes spacing origin point';
 const fields={
+  group_create:'members name',group_inspect:'target',group_ungroup:'target',
+  block_links:'target',block_linked_copy:'target name position delta revision',block_make_unique:'target revision',
+  block_topology:'target revision',edge_dissolve:'target edge revision',block_snap:snap,block_snap_preview:snap,
   suite_shortcuts:pages,
   primitive_create:create+' shape size sides',
   face_grid_cut:'target face cutsX cutsY revision',suite_project:'',suite_api:pages+' kind assembly',
@@ -76,6 +80,9 @@ const fields={
   suite_view:'pivot rotation size orthographic'
 };
 const required={
+  group_create:'members name',group_inspect:'target',group_ungroup:'target',
+  block_links:'target',block_linked_copy:'target',block_make_unique:'target',
+  block_topology:'target',edge_dissolve:'target edge',block_snap:'target',block_snap_preview:'target',
   primitive_create:'shape',
   face_grid_cut:'target face cutsX cutsY',light_bake_start:'confirm',light_bake_cancel:'confirm',
   logic_record_remove:'kind record',logic_node_arity:'node arity',logic_wire_inspect:'wire',
@@ -110,6 +117,8 @@ const required={
 };
 const vector=n=>({type:'array',items:{type:'number'},minItems:n,maxItems:n});
 function shape(name,key) {
+  if(key==='members')return {type:'array',minItems:2,maxItems:64,items:{type:'string'}};
+  if(['referenceVertex','referenceRevision'].includes(key))return {type:'integer'};
   if(['sides','arity','index','timesToFire','cutsX','cutsY'].includes(key))return {type:'integer'};
   if(key==='delay')return {type:'number'};
   if(key==='confirm')return {type:'boolean'};

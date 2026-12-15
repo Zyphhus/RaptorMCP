@@ -1,6 +1,6 @@
 ﻿Unity command ID,Test profile binding,Status,Related MCP tools,Scope
 Main Menu/Component/RAPTOR/Block,,Related,block_create primitive_create,Create a block or model instead of attaching a component to an existing object.
-Main Menu/Component/RAPTOR/Group,,Gap,,No direct component creation.
+Main Menu/Component/RAPTOR/Group,,Related,group_create group_ungroup,Group siblings and promote children. No arbitrary component attachment.
 Main Menu/Component/RAPTOR/Model,,Related,block_create primitive_create,Create a block or model instead of attaching a component to an existing object.
 Main Menu/Component/RAPTOR/Skip Light Volume,,Gap,,No direct component creation.
 Main Menu/Tools/RAPTOR/Build Selected Model,,Related,model_rebuild,Rebuilds editable output. Persistent model building is separate.
@@ -67,7 +67,7 @@ RAPTOR/Mesh Connect,V,Gap,,Dedicated geometry or mesh-data operation.
 RAPTOR/Mesh Cycle Selection Mode,Space,Interactive,,Interactive mode or sub-element selection.
 RAPTOR/Mesh Default Normals,K,Gap,,Dedicated geometry or mesh-data operation.
 RAPTOR/Mesh Displacement Tool,Shift+D,Gap,,Dedicated geometry or mesh-data operation.
-RAPTOR/Mesh Dissolve Combine,Backspace,Gap,,Dedicated geometry or mesh-data operation.
+RAPTOR/Mesh Dissolve Combine,Backspace,Related,edge_dissolve,Dissolve a diagonal between compatible coplanar triangles.
 RAPTOR/Mesh Edge Arch Tool,Y,Gap,,Dedicated geometry or mesh-data operation.
 RAPTOR/Mesh Edge Mode,2,Interactive,,Interactive mode or sub-element selection.
 RAPTOR/Mesh Extend Detach,N,Gap,,Dedicated geometry or mesh-data operation.
@@ -111,8 +111,8 @@ RAPTOR/Mesh Select Ring Thicken,G,Interactive,,Interactive mode or sub-element s
 RAPTOR/Mesh Set Origin To Target,Alt+O,Gap,,Dedicated geometry or mesh-data operation.
 RAPTOR/Mesh Shrink Selection,Num -,Interactive,,Interactive mode or sub-element selection.
 RAPTOR/Mesh Snap Edge To Edge,I,Gap,,Target-based orientation or snapping.
-RAPTOR/Mesh Snap To Grid,Ctrl+B,Gap,,Grid and snapping.
-RAPTOR/Mesh Snap To Vertex Bridge,B,Gap,,Target-based orientation or snapping.
+RAPTOR/Mesh Snap To Grid,Ctrl+B,Related,block_snap block_snap_preview,Translate whole blocks by pivot or vertex. No vertex deformation or bridging.
+RAPTOR/Mesh Snap To Vertex Bridge,B,Related,block_snap block_snap_preview,Translate whole blocks by pivot or vertex. No vertex deformation or bridging.
 RAPTOR/Mesh Soft Normals,J,Gap,,Dedicated geometry or mesh-data operation.
 RAPTOR/Mesh Split Extract Separate,Alt+N,Gap,,Dedicated geometry or mesh-data operation.
 RAPTOR/Mesh Texture Rotate Left,"Alt+,",Related,face_uv,Set explicit UV values per face.

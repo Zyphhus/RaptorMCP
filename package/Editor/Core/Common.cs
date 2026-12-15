@@ -13,7 +13,7 @@ namespace RaptorMcp
         {
             Add("material_catalog","Search material paths under Assets. Optional search substring, offset, limit (default 50, max 200).",false,MaterialCatalog);
             Add("floor_probe","Probe a walkable capsule at world position [x,y,z] near feet. Optional radius, height, maxDrop. Checks floor and clearance in Edit Mode.",false,FloorProbe);
-            Add("batch","Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via target, parent or Logic IDs like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure.",true,ExecuteBatch);
+            Add("batch","Apply up to 32 scene edits under one Undo group. steps array of {tool,args}. Reference previous outputs via members, reference, target, parent or Logic IDs like $0.model, $1.target, $2.light.id. No nesting, UI or reads. Rolls back Undo-recorded edits on failure.",true,ExecuteBatch);
         }
 
         static object MaterialCatalog(JObject a)
@@ -68,11 +68,11 @@ namespace RaptorMcp
                 var call=calls[index];
                 try
                 {
-                    foreach(string field in new[]{"target","parent","logicId","node","nodeTarget","fromNode","toNode","wire","record","mover"})
+                    JToken ResolveId(JToken id)
                     {
-                        if (call.args[field]?.Type!=JTokenType.String) continue;
-                        var value=(string)call.args[field];
-                        if (!value.StartsWith("$",StringComparison.Ordinal)) continue;
+                        if (id?.Type!=JTokenType.String) return id;
+                        var value=(string)id;
+                        if (!value.StartsWith("$",StringComparison.Ordinal)) return id;
                         var path=value.Substring(1).Split('.');
                         if(path.Length<2 || !int.TryParse(path[0],out int n) || n<0 || n>=index)
                             throw new ArgumentException("Invalid reference: "+value);
@@ -84,8 +84,12 @@ namespace RaptorMcp
                             if(token==null)throw new ArgumentException("Missing result field: "+value);
                         }
                         if(token.Type!=JTokenType.String)throw new ArgumentException("Expected ID string: "+value);
-                        call.args[field]=token.DeepClone();
+                        return token.DeepClone();
                     }
+                    foreach(string field in new[]{"target","parent","logicId","node","nodeTarget","fromNode","toNode","wire","record","mover","reference"})
+                        if(call.args[field]!=null)call.args[field]=ResolveId(call.args[field]);
+                    if(call.args["members"] is JArray members)
+                        for(int m=0;m<members.Count;m++)members[m]=ResolveId(members[m]);
                     object result=call.op.execute(call.args);
                     outputs.Add(result);
                     records.Add(new {index,tool=call.name,result});

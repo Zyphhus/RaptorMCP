@@ -74,6 +74,10 @@ namespace RaptorMcp
             RegisterLogicRecordEdits();
             RegisterMeshExpansion();
             RegisterExtraPrimitives();
+            RegisterGroups();
+            RegisterLinks();
+            RegisterTopology12();
+            RegisterSnapping();
             RegisterSuiteExpansion();
             RegisterLogicExpansion();
             RegisterBakeCommands();
@@ -89,7 +93,7 @@ namespace RaptorMcp
         {
             Scene s=SceneManager.GetActiveScene();
             return new {
-                version="1.1.0", project=Directory.GetParent(Application.dataPath).FullName,
+                version="1.2.0", project=Directory.GetParent(Application.dataPath).FullName,
                 scene=SceneKey(s), dirty=s.isDirty, playing=Application.isPlaying,
                 unity=Application.unityVersion, toolCount=Tools.Count
             };

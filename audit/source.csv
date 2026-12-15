@@ -153,7 +153,7 @@ Editor/Mesh/RaptorMeshBoolean.cs,0,0,0
 Editor/Mesh/RaptorMeshCorners.cs,0,0,0
 Editor/Mesh/RaptorMeshDeadSweep.cs,0,0,0
 Editor/Mesh/RaptorMeshDragPreview.cs,0,0,0
-Editor/Mesh/RaptorMeshEditable.cs,1,0,0
+Editor/Mesh/RaptorMeshEditable.cs,1,1,0
 Editor/Mesh/RaptorMeshEditor.cs,0,0,0
 Editor/Mesh/RaptorMeshGridCut.cs,0,0,0
 Editor/Mesh/RaptorMeshHash.cs,0,0,0
@@ -338,7 +338,7 @@ Editor/Suite/RaptorSuiteAppearance.cs,0,0,0
 Editor/Suite/RaptorSuiteAuthoringContext.cs,4,0,0
 Editor/Suite/RaptorSuiteBakeView.cs,0,0,0
 Editor/Suite/RaptorSuiteBlockout.cs,0,0,0
-Editor/Suite/RaptorSuiteBoxDraw.cs,34,0,0
+Editor/Suite/RaptorSuiteBoxDraw.cs,34,2,0
 Editor/Suite/RaptorSuiteBrand.cs,0,0,0
 Editor/Suite/RaptorSuiteBrandIcons.cs,0,0,0
 Editor/Suite/RaptorSuiteBrowserKit.cs,0,0,0
